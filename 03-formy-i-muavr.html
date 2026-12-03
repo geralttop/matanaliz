@@ -51,6 +51,15 @@
   .plot-card { margin: 1.1rem 0; padding: .85rem; border: 1px solid var(--line); border-radius: .7rem; }
   .plot { display: block; width: min(100%, 29rem); height: auto; margin-inline: auto; }
   .plot-card figcaption { color: var(--dim); font-size: .92rem; margin-top: .5rem; }
+  .plot-card figcaption strong { display: block; margin-bottom: .3rem; }
+  .plot-legend { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin: .55rem 0; }
+  .plot-legend span { display: inline-flex; align-items: center; gap: .35rem; }
+  .plot-legend span::before { content: ""; width: 1.2rem; border-top: .16rem solid currentColor; }
+  .plot-legend .dividend { color: #205bb3; }
+  .plot-legend .divisor { color: #733a85; }
+  .plot-legend .divisor::before { border-top-style: dashed; }
+  .plot-legend .result { color: #087861; }
+  .plot-legend .rotation { color: #93450f; }
   .controls { display: grid; gap: .5rem; max-width: 29rem; margin-inline: auto; }
   .controls label { font-size: .94rem; }
   .range { display: grid; grid-template-columns: 3.1rem minmax(0, 1fr); align-items: center; gap: .5rem; }
@@ -63,8 +72,9 @@
   summary { color: #174a96; font-weight: 650; cursor: pointer; }
   .source { margin-inline: .2rem; color: var(--dim); font-size: .9rem; }
   @media (max-width: 45rem) {
-    .hero-grid, .layout { grid-template-columns: 1fr; }
+    .hero-grid, .layout { grid-template-columns: minmax(0, 1fr); }
     .hero-grid { gap: 1rem; }
+    h2 { overflow-wrap: anywhere; hyphens: auto; }
     nav { position: static; }
     nav ul { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
   }
@@ -145,16 +155,54 @@
   </figure>
 </section>
 <section id="quotient">
-  <h2>Как делить и когда какую форму брать</h2>
+  <h2>Деление в тригонометрической форме</h2>
   <p>Частное <i>q</i> должно удовлетворять равенству <i>qz</i><sub>2</sub> = <i>z</i><sub>1</sub>. Чтобы при умножении на <i>z</i><sub>2</sub> получить длину <i>r</i><sub>1</sub>, длина <i>q</i> должна быть <i>r</i><sub>1</sub>/<i>r</i><sub>2</sub>. Чтобы прибавление <i>φ</i><sub>2</sub> дало <i>φ</i><sub>1</sub>, берём угол <i>φ</i><sub>1</sub> − <i>φ</i><sub>2</sub>.</p>
-  <p class="formula"><i>z</i><sub>1</sub>/<i>z</i><sub>2</sub> = (<i>r</i><sub>1</sub>/<i>r</i><sub>2</sub>)<i>e</i><sup><i>i</i>(<i>φ</i><sub>1</sub> − <i>φ</i><sub>2</sub>)</sup>, &nbsp; <i>z</i><sub>1</sub> ≠ 0, <i>z</i><sub>2</sub> ≠ 0.</p>
+  <p>Если <i>z</i><sub>1</sub> и <i>z</i><sub>2</sub> ненулевые, их модули <i>r</i><sub>1</sub>, <i>r</i><sub>2</sub> положительны, а <i>φ</i><sub>1</sub>, <i>φ</i><sub>2</sub> — их аргументы. Подставляем найденные длину и угол в формулу тригонометрической формы.</p>
+  <div class="formula"><math display="block">
+    <mfrac><msub><mi>z</mi><mn>1</mn></msub><msub><mi>z</mi><mn>2</mn></msub></mfrac><mo>=</mo>
+    <mfrac><msub><mi>r</mi><mn>1</mn></msub><msub><mi>r</mi><mn>2</mn></msub></mfrac>
+    <mrow><mo>[</mo><mi>cos</mi><mo>(</mo><msub><mi>φ</mi><mn>1</mn></msub><mo>−</mo><msub><mi>φ</mi><mn>2</mn></msub><mo>)</mo>
+    <mo>+</mo><mi>i</mi><mi>sin</mi><mo>(</mo><msub><mi>φ</mi><mn>1</mn></msub><mo>−</mo><msub><mi>φ</mi><mn>2</mn></msub><mo>)</mo><mo>]</mo></mrow>
+  </math></div>
+  <p>В показательной форме то же частное записывается как (<i>r</i><sub>1</sub>/<i>r</i><sub>2</sub>)<i>e</i><sup><i>i</i>(<i>φ</i><sub>1</sub> − <i>φ</i><sub>2</sub>)</sup>.</p>
   <p>Если числитель равен нулю и знаменатель ненулевой, частное равно 0. Деление на ноль не определено. Чтобы найти <em>главный</em> аргумент произведения или частного, при необходимости прибавь или вычти полный оборот так, чтобы угол попал в (−π, π].</p>
+  <h3>Типовая задача</h3>
+  <p>Разделим <i>z</i><sub>1</sub> = 4[cos(π/3) + <i>i</i> sin(π/3)] на <i>z</i><sub>2</sub> = 2[cos(π/2) + <i>i</i> sin(π/2)].</p>
+  <ol class="steps">
+    <li>Делим длины: 4/2 = 2.</li>
+    <li>Из угла числителя вычитаем угол знаменателя: π/3 − π/2 = 2π/6 − 3π/6 = −π/6. От направления <i>z</i><sub>1</sub> это поворот на π/2 по часовой стрелке.</li>
+    <li>Подставляем в скобку: <i>q</i> = 2[cos(−π/6) + <i>i</i> sin(−π/6)] = 2[√3/2 − <i>i</i>/2] = √3 − <i>i</i>. Для проверки умножаем на <i>z</i><sub>2</sub> = 2<i>i</i>. Получаем 2 + 2<i>i</i>√3, то есть исходное <i>z</i><sub>1</sub>.</li>
+  </ol>
+  <figure class="plot-card" id="division-figure">
+    <canvas class="plot" width="840" height="640" role="img" aria-label="Деление комплексных чисел на плоскости" hidden></canvas>
+    <div class="controls" hidden>
+      <label for="divisor-size">Модуль делителя <output id="divisor-size-value" for="divisor-size">2</output></label>
+      <input id="divisor-size" type="range" min="1" max="4" step="1" value="2">
+      <label for="divisor-angle">Аргумент делителя <output id="divisor-angle-value" for="divisor-angle">π/2</output></label>
+      <input id="divisor-angle" type="range" min="-6" max="6" step="1" value="3">
+      <button type="button">Вернуть числа из примера</button>
+    </div>
+    <figcaption>
+      <strong data-readout>Модуль частного 4/2 = 2. Угол частного π/3 − (π/2) = −π/6.</strong>
+      <span class="plot-legend"><span class="dividend"><i>z</i>₁ · числитель</span><span class="divisor"><i>z</i>₂ · делитель</span><span class="result"><i>q</i> · частное</span><span class="rotation">поворот на −<i>φ</i>₂</span></span>
+      Предскажи, в какую сторону повернётся стрелка числителя, если угол делителя станет −π/2. Затем проверь.
+    </figcaption>
+  </figure>
   <p class="note">При сложении и вычитании удобно перейти к действительной и мнимой частям. Полярные формы особенно удобны для степеней и для произведений или частных с уже известными углами.</p>
 </section>
 <section id="powers">
   <h2>Формула Муавра</h2>
   <p>Пусть <i>n</i> — положительное целое. При возведении <i>z</i> в степень <i>n</i> множитель <i>r</i> встречается <i>n</i> раз, а угол <i>φ</i> складывается сам с собой <i>n</i> раз. Получаем формулу Муавра.</p>
   <p class="formula"><i>z</i><sup><i>n</i></sup> = <i>r</i><sup><i>n</i></sup>[cos(<i>nφ</i>) + <i>i</i> sin(<i>nφ</i>)] = <i>r</i><sup><i>n</i></sup><i>e</i><sup><i>inφ</i></sup>.</p>
+  <figure class="plot-card" id="power-figure">
+    <canvas class="plot" width="840" height="640" role="img" aria-label="Степени числа 1 + i на комплексной плоскости" hidden></canvas>
+    <div class="controls" hidden>
+      <label for="power-n">Степень <i>n</i> = <output id="power-n-value" for="power-n">3</output></label>
+      <input id="power-n" type="range" min="1" max="4" value="3">
+      <button type="button">Вернуть третью степень</button>
+    </div>
+    <figcaption><strong data-readout>У (1 + i)³ модуль 2√2, аргумент 3π/4, координаты (−2, 2).</strong> Начальное число — 1 + <i>i</i>. Пунктиром показаны предыдущие степени. При каждом шаге длина увеличивается в √2 раз, а угол поворачивается ещё на π/4. Предскажи четвертую степень до перемещения ползунка.</figcaption>
+  </figure>
   <p>Для ненулевого <i>z</i> при <i>n</i> = 0 обе формы дают 1. Если <i>n</i> отрицательное, сначала можно взять обратное число 1/<i>z</i> с модулем 1/<i>r</i> и углом −<i>φ</i>, а затем возвести его в степень |<i>n</i>|. Получится та же формула.</p>
   <h3>Типовая задача</h3>
   <p>Запишем <i>z</i> = −1 + <i>i</i>√3 в обеих формах и вычислим <i>z</i>³.</p>
@@ -172,7 +220,7 @@
     <li>Переведи 4[cos(5π/6) + <i>i</i> sin(5π/6)] в алгебраическую форму.</li>
     <li>Переведи 6<i>e</i><sup>−π<i>i</i>/2</sup> в алгебраическую форму.</li>
     <li>Перемножь 2<i>e</i><sup>π<i>i</i>/6</sup> и 3<i>e</i><sup>π<i>i</i>/3</sup>. Запиши произведение сначала в показательной, затем в алгебраической форме.</li>
-    <li>Раздели 8<i>e</i><sup>π<i>i</i>/3</sup> на 2<i>e</i><sup>−π<i>i</i>/6</sup>. Дай ответ в показательной и алгебраической формах.</li>
+    <li>Раздели 8[cos(π/3) + <i>i</i> sin(π/3)] на 2[cos(−π/6) + <i>i</i> sin(−π/6)]. Дай ответ сначала в тригонометрической, затем в алгебраической форме.</li>
     <li>У числа 2<i>e</i><sup>3π<i>i</i>/4</sup> найди квадрат и главный аргумент квадрата.</li>
     <li>Вычисли (1 + <i>i</i>)<sup>8</sup> по формуле Муавра. Покажи, что происходит с модулем.</li>
     <li>Вычисли (√3 − <i>i</i>)<sup>3</sup>. Дай результат в алгебраической форме.</li>
@@ -187,37 +235,63 @@
       <li>4[cos(−5π/6) + <i>i</i> sin(−5π/6)] = 4<i>e</i><sup>−5π<i>i</i>/6</sup>.</li>
       <li>−2√3 + 2<i>i</i>.</li><li>−6<i>i</i>.</li>
       <li>6<i>e</i><sup>π<i>i</i>/2</sup> = 6<i>i</i>.</li>
-      <li>4<i>e</i><sup>π<i>i</i>/2</sup> = 4<i>i</i>.</li>
+      <li>4[cos(π/2) + <i>i</i> sin(π/2)] = 4<i>i</i>.</li>
       <li>4<i>e</i><sup>3π<i>i</i>/2</sup> = −4<i>i</i>. Главный аргумент −π/2.</li>
       <li>16.</li><li>−8<i>i</i>.</li><li><i>i</i>/2.</li><li>−3 + 2<i>i</i>. В алгебраической форме складываются одноимённые части.</li><li>−1.</li>
     </ol>
   </details>
   <h3>Устная проверка</h3>
-  <ul><li>Как получить тригонометрическую форму из рисунка? Что в этой записи называется модулем?</li><li>Почему в формуле Муавра модуль возводят в степень, а угол умножают на показатель?</li></ul>
+  <ul><li>Как получить тригонометрическую форму из рисунка? Что в этой записи называется модулем?</li><li>Почему при делении из аргумента числителя вычитают аргумент делителя? Объясни по рисунку, куда будет поворот при отрицательном аргументе делителя.</li><li>Почему в формуле Муавра модуль возводят в степень, а угол умножают на показатель?</li></ul>
 </section>
     <p class="source">По программе БГУИР для ПИ, блок «Комплексные числа».</p>
     <p class="lesson-nav"><a href="02-modul-i-argument.html">Лекция 2. Модуль и аргумент</a> <a href="04-kvadratnye-uravneniya.html">Лекция 4. Квадратные уравнения</a></p>
   </main>
 </div>
 <script>
-const plot = document.querySelector('#plot');
-const ctx = plot.getContext('2d');
+const colors = {axis: '#52657e', grid: '#d6e0ed', blue: '#205bb3', teal: '#087861', amber: '#93450f', violet: '#733a85'};
+const formatter = new Intl.NumberFormat('ru', {maximumFractionDigits: 2});
+const format = value => formatter.format(value).replace('-', '−');
+const radians = steps => steps * Math.PI / 12;
 
-if (ctx) {
+function angleText(steps) {
+  if (steps === 0) return '0';
+  const magnitude = Math.abs(steps);
+  const divisor = [12, 6, 4, 3, 2, 1].find(value => magnitude % value === 0);
+  const numerator = magnitude / divisor;
+  const denominator = 12 / divisor;
+  return (steps < 0 ? '−' : '') + (numerator === 1 ? '' : numerator) + 'π' + (denominator === 1 ? '' : '/' + denominator);
+}
+
+function coordinates(length, steps) {
+  const snap = value => Math.abs(value) < 1e-10 ? 0 : value;
+  const angle = radians(steps);
+  return [snap(length * Math.cos(angle)), snap(length * Math.sin(angle))];
+}
+
+function setupDiagram(figure, controlIds, draw) {
+  const plot = figure.querySelector('canvas');
+  const ctx = plot.getContext('2d');
+  if (!ctx) return;
+
+  const inputs = controlIds.map(id => document.getElementById(id));
+  const readout = figure.querySelector('figcaption strong');
   const origin = {x: 210, y: 160};
   const unit = 28;
-  const colors = {axis: '#52657e', grid: '#d6e0ed', blue: '#205bb3', teal: '#087861', amber: '#a14e12'};
-  const format = (value, digits = 2) => new Intl.NumberFormat('ru', {maximumFractionDigits: digits}).format(value).replace('-', '−');
-
+  const point = (length, steps) => {
+    const [x, y] = coordinates(length, steps);
+    return [origin.x + x * unit, origin.y - y * unit];
+  };
   ctx.scale(2, 2);
 
-  function line(x1, y1, x2, y2, color, width = 1) {
+  function line(x1, y1, x2, y2, color, width = 1, dashed = false) {
     ctx.beginPath();
     ctx.strokeStyle = color;
     ctx.lineWidth = width;
+    ctx.setLineDash(dashed ? [5, 4] : []);
     ctx.moveTo(x1, y1);
     ctx.lineTo(x2, y2);
     ctx.stroke();
+    ctx.setLineDash([]);
   }
 
   function label(value, x, y, color = colors.axis) {
@@ -241,79 +315,104 @@ if (ctx) {
     }
     line(85, origin.y, 351, origin.y, colors.axis, 1.5);
     line(origin.x, 283, origin.x, 25, colors.axis, 1.5);
-    line(344, origin.y - 4, 351, origin.y, colors.axis);
-    line(344, origin.y + 4, 351, origin.y, colors.axis);
-    line(origin.x - 4, 32, origin.x, 25, colors.axis);
-    line(origin.x + 4, 32, origin.x, 25, colors.axis);
+    arrowHead(351, origin.y, Math.PI, colors.axis, 8);
+    arrowHead(origin.x, 25, Math.PI / 2, colors.axis, 8);
     label('Re', 358, origin.y + 5);
     label('Im', origin.x + 9, 28);
   }
 
-  function arrow(x, y, color, text) {
-    const px = origin.x + x * unit;
-    const py = origin.y - y * unit;
-    if (x !== 0 || y !== 0) {
-      line(origin.x, origin.y, px, py, color, 3);
-      const direction = Math.atan2(origin.y - py, origin.x - px);
-      for (const offset of [-0.45, 0.45]) {
-        line(px, py, px + 12 * Math.cos(direction + offset), py + 12 * Math.sin(direction + offset), color, 2.6);
-      }
-    } else {
-      ctx.fillStyle = color;
-      ctx.beginPath();
-      ctx.arc(px, py, 4, 0, Math.PI * 2);
-      ctx.fill();
+  function arrowHead(x, y, reverse, color, size = 11) {
+    for (const offset of [-0.45, 0.45]) {
+      line(x, y, x + size * Math.cos(reverse + offset), y + size * Math.sin(reverse + offset), color, 2);
     }
-    label(text, px + 8, py - 9, color);
   }
 
-  function angleArc(angle) {
-    if (angle === 0) return;
+  function arrow(length, steps, color, text, options = {}) {
+    const {dashed = false, offsetX = 8, offsetY = -9} = options;
+    const [x, y] = point(length, steps);
+    line(origin.x, origin.y, x, y, color, dashed ? 2 : 3, dashed);
+    arrowHead(x, y, Math.PI - radians(steps), color, dashed ? 8 : 11);
+    label(text, x + offsetX, y + offsetY, color);
+  }
+
+  function angleArc(from, to, text, radius = 29, labelGap = 15) {
+    if (from === to) return;
     ctx.beginPath();
     ctx.strokeStyle = colors.amber;
     ctx.lineWidth = 2.3;
-    ctx.arc(origin.x, origin.y, 24, 0, -angle, angle > 0);
+    const start = radians(from);
+    const end = radians(to);
+    ctx.arc(origin.x, origin.y, radius, -start, -end, to > from);
     ctx.stroke();
-    label('φ', origin.x + 36 * Math.cos(angle / 2) - 4, origin.y - 36 * Math.sin(angle / 2) + 5, colors.amber);
+    const [tipX, tipY] = point(radius / unit, to);
+    const reverseTangent = -end - Math.sign(to - from) * Math.PI / 2 + Math.PI;
+    arrowHead(tipX, tipY, reverseTangent, colors.amber, 7);
+    const [x, y] = point((radius + labelGap) / unit, (from + to) / 2);
+    label(text, x - 5, y + 5, colors.amber);
   }
 
-  function controls(ids, draw) {
-    const inputs = ids.map(id => document.getElementById(id));
-    const readout = document.querySelector('#readout');
-    const refresh = () => {
-      grid();
-      const description = draw(...inputs.map(input => Number(input.value)));
-      readout.textContent = description;
-      plot.setAttribute('aria-label', description);
-    };
-    for (const input of inputs) input.addEventListener('input', refresh);
-    document.querySelector('#reset').addEventListener('click', () => {
-      for (const input of inputs) input.value = input.defaultValue;
-      refresh();
-    });
+  function refresh() {
+    grid();
+    const description = draw({arrow, angleArc}, ...inputs.map(input => Number(input.value)));
+    readout.textContent = description;
+    plot.setAttribute('aria-label', description);
+  }
+  for (const input of inputs) input.addEventListener('input', refresh);
+  figure.querySelector('button').addEventListener('click', () => {
+    for (const input of inputs) input.value = input.defaultValue;
     refresh();
-    plot.hidden = false;
-    document.querySelector('#controls').hidden = false;
-  }
-
-  const angles = ['−π', '−5π/6', '−2π/3', '−π/2', '−π/3', '−π/6', '0', 'π/6', 'π/3', 'π/2', '2π/3', '5π/6', 'π'];
-
-  controls(['scale', 'turn'], (scale, tick) => {
-    const angle = tick * Math.PI / 6;
-    const length = 2 * scale;
-    const angleText = angles[tick + 6];
-    document.querySelector('#scale-value').value = format(scale);
-    document.querySelector('#turn-value').value = angleText;
-    arrow(2, 0, colors.blue, 'z');
-    angleArc(angle);
-    const snap = number => Math.abs(number) < 1e-10 ? 0 : number;
-    const x = snap(length * Math.cos(angle));
-    const y = snap(length * Math.sin(angle));
-    arrow(x, y, colors.teal, tick === 0 && scale === 1 ? 'z = w' : 'w');
-    if (tick === 0 && scale !== 1) label('z', origin.x + 2 * unit + 8, origin.y + 23, colors.blue);
-    return 'Исходное число z = 2. Произведение w имеет модуль ' + format(length) + ', угол ' + angleText + ' и координаты (' + format(x) + ', ' + format(y) + ').';
   });
+  refresh();
+  plot.hidden = false;
+  figure.querySelector('.controls').hidden = false;
 }
+
+setupDiagram(document.querySelector('#plot').closest('figure'), ['scale', 'turn'], ({arrow, angleArc}, scale, tick) => {
+  const steps = tick * 2;
+  const length = 2 * scale;
+  const angle = angleText(steps);
+  const [x, y] = coordinates(length, steps);
+  document.querySelector('#scale-value').value = format(scale);
+  document.querySelector('#turn-value').value = angle;
+  if (steps === 0 && scale === 1) {
+    arrow(length, steps, colors.teal, 'z = w');
+  } else {
+    arrow(2, 0, colors.blue, 'z', {offsetY: steps === 0 ? 20 : -9});
+    arrow(length, steps, colors.teal, 'w');
+  }
+  angleArc(0, steps, 'φ');
+  return 'Исходное число z = 2. Произведение w имеет модуль ' + format(length) + ', угол ' + angle + ' и координаты (' + format(x) + ', ' + format(y) + ').';
+});
+
+setupDiagram(document.querySelector('#division-figure'), ['divisor-size', 'divisor-angle'], ({arrow, angleArc}, size, tick) => {
+  const dividend = 4;
+  const start = 4;
+  const divisor = tick * 2;
+  const end = start - divisor;
+  const length = dividend / size;
+  document.querySelector('#divisor-size-value').value = format(size);
+  document.querySelector('#divisor-angle-value').value = angleText(divisor);
+  arrow(dividend, start, colors.blue, 'z₁', {offsetX: -26, offsetY: -10});
+  arrow(length, end, colors.teal, 'q', {offsetY: 17});
+  arrow(size, divisor, colors.violet, 'z₂', {dashed: true});
+  angleArc(start, end, '−φ₂', 40);
+  const principal = (end + 11 + 24) % 24 - 11;
+  const wrap = principal === end ? '' : ' Главный аргумент ' + angleText(principal) + '.';
+  return 'Модуль частного 4/' + size + ' = ' + format(length) + '. Угол частного π/3 − (' + angleText(divisor) + ') = ' + angleText(end) + '.' + wrap;
+});
+
+setupDiagram(document.querySelector('#power-figure'), ['power-n'], ({arrow, angleArc}, n) => {
+  const names = ['z', 'z²', 'z³', 'z⁴'];
+  const lengths = ['√2', '2', '2√2', '4'];
+  document.querySelector('#power-n-value').value = n;
+  for (let k = 1; k < n; k += 1) {
+    arrow(Math.SQRT2 ** k, 3 * k, colors.blue, names[k - 1], {dashed: true});
+  }
+  arrow(Math.SQRT2 ** n, 3 * n, colors.teal, names[n - 1]);
+  angleArc(0, 3 * n, 'nφ', 29, 26);
+  const [x, y] = coordinates(Math.SQRT2 ** n, 3 * n);
+  return 'У (1 + i) в степени ' + n + ' модуль ' + lengths[n - 1] + ', аргумент ' + angleText(3 * n) + ', координаты (' + format(x) + ', ' + format(y) + ').';
+});
 </script>
 </body>
 </html>
