@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Одну и ту же точку задают двумя координатами или расстоянием до нуля и углом поворота.">
+<title>Модуль и аргумент · Лекция 2</title>
+<style>
+  :root {
+    color-scheme: light;
+    font: 17px/1.65 system-ui, sans-serif;
+    color: #16253b;
+    background: #f3f6fb;
+    --navy: #10243f;
+    --blue: #205bb3;
+    --mint: #aef6df;
+    --dim: #465972;
+    --line: #d5dfec;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-padding-top: 1rem; }
+  body { margin: 0; }
+  a { color: #174a96; text-underline-offset: .2em; }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+  .wrap { width: min(69rem, 100% - 2.4rem); margin-inline: auto; }
+  .hero { color: white; background: var(--navy); padding: 1.2rem 0 2.8rem; }
+  .hero a { color: #dbeaff; }
+  .hero a:focus-visible { outline-color: var(--mint); }
+  .hero-grid { display: grid; grid-template-columns: 1.75fr 1fr; gap: 2rem; align-items: end; margin-top: 2rem; }
+  .eyebrow { color: var(--mint); font-size: .88rem; font-weight: 700; }
+  h1, h2 { font-family: Georgia, serif; line-height: 1.13; }
+  h1 { font-size: clamp(2.3rem, 7vw, 4.3rem); margin: .55rem 0 .85rem; }
+  h2 { font-size: clamp(1.65rem, 4vw, 2.25rem); margin: 0 0 1rem; }
+  h3 { font-size: 1.1rem; margin: 1.5rem 0 .55rem; line-height: 1.35; }
+  p, ul, ol { margin: .7rem 0; }
+  .intro { color: #dce8f7; max-width: 37rem; }
+  .opening { display: grid; gap: .3rem; border-left: 2px solid var(--mint); padding: .45rem 0 .45rem 1.15rem; }
+  .opening strong { font: 2rem/1.25 Georgia, serif; }
+  .opening span { font-size: .93rem; color: #dce8f7; }
+  .layout { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: clamp(1.3rem, 4vw, 3rem); padding-block: 2rem 3rem; }
+  nav { align-self: start; position: sticky; top: 1rem; font-size: .93rem; }
+  nav ul { list-style: none; padding: 0; display: grid; gap: .55rem; }
+  nav a { display: inline-block; padding-block: .12rem; }
+  section { background: #fff; border: 1px solid var(--line); border-radius: .9rem; padding: clamp(1rem, 4vw, 2rem); margin-bottom: 1.2rem; }
+  section > :last-child { margin-bottom: 0; }
+  .formula { padding: .6rem .85rem; background: #edf3fb; border-radius: .4rem; overflow-x: auto; }
+  math { font-size: 1.18em; }
+  math[display="block"] { margin: .2rem 0; }
+  .note { border-left: .2rem solid #00856e; padding: .35rem .8rem; background: #eaf8f3; }
+  .plot-card { margin: 1.1rem 0; padding: .85rem; border: 1px solid var(--line); border-radius: .7rem; }
+  .plot { display: block; width: min(100%, 29rem); height: auto; margin-inline: auto; }
+  .plot-card figcaption { color: var(--dim); font-size: .92rem; margin-top: .5rem; }
+  .controls { display: grid; gap: .5rem; max-width: 29rem; margin-inline: auto; }
+  .controls label { font-size: .94rem; }
+  .range { display: grid; grid-template-columns: 3.1rem minmax(0, 1fr); align-items: center; gap: .5rem; }
+  input { accent-color: var(--blue); }
+  button { font: inherit; font-size: .9rem; justify-self: start; background: #edf3fb; color: #174a96; padding: .3rem .65rem; border: 1px solid #9eb2cc; border-radius: .35rem; cursor: pointer; }
+  .steps { padding-left: 1.45rem; }
+  .steps li + li { margin-top: .9rem; }
+  .steps li::marker { color: #174a96; font-weight: 700; }
+  details { border: 1px solid var(--line); border-radius: .45rem; padding: .65rem .85rem; margin-top: .7rem; }
+  summary { color: #174a96; font-weight: 650; cursor: pointer; }
+  .source { margin-inline: .2rem; color: var(--dim); font-size: .9rem; }
+  @media (max-width: 45rem) {
+    .hero-grid, .layout { grid-template-columns: 1fr; }
+    .hero-grid { gap: 1rem; }
+    nav { position: static; }
+    nav ul { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
+  }
+  @media print {
+    :root { font-size: 11pt; background: #fff; }
+    .wrap { width: 100%; }
+    .hero, section { background: #fff; color: #000; }
+    .hero { padding: 0 0 .5rem; }
+    .hero-grid { display: block; margin: 0; }
+    .hero a, nav, .controls, .skip-print { display: none !important; }
+    .hero span, .hero .intro { color: #000; }
+    .layout { display: block; padding: 0; }
+    section { padding: .5rem 0; border: none; }
+    h2, h3 { break-after: avoid; }
+    .formula, figure { break-inside: avoid; }
+    figure .plot { width: 16rem; }
+  }
+  .lesson-nav { display: flex; flex-wrap: wrap; gap: .65rem 1.5rem; margin: 1.2rem .2rem; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <a href="index.html">Все лекции</a>
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Лекция 2 · Комплексные числа</span>
+        <h1>Модуль и аргумент</h1>
+        <p class="intro">Одну и ту же точку задают двумя координатами или расстоянием до нуля и углом поворота.</p>
+      </div>
+      <div class="opening"><strong>3 + 4<i>i</i></strong><span>Как далеко точка от нуля и куда направлена стрелка?</span></div>
+    </div>
+  </div>
+</header>
+<div class="layout wrap">
+  <nav aria-label="Оглавление">
+    <strong>В этой лекции</strong>
+    <ul>
+      <li><a href="#length">Модуль</a></li>
+      <li><a href="#angle">Аргумент</a></li>
+      <li><a href="#method">Четверти и оси</a></li>
+      <li><a href="#properties">Свойства модуля</a></li>
+      <li><a href="#practice">Задачи для тетради</a></li>
+    </ul>
+  </nav>
+  <main>
+<section id="length">
+  <h2>Как далеко точка от нуля</h2>
+  <p>Возьми число <i>z</i> = 3 + 4<i>i</i>. На плоскости это точка (3, 4). Из начала координат к ней можно пройти 3 единицы вправо и 4 вверх, а можно провести один прямой отрезок. Какова длина этого отрезка?</p>
+  <p>Начало координат, точка (3, 0) и точка (3, 4) образуют прямоугольный треугольник. Квадрат длины прямого отрезка равен сумме квадратов катетов. Поэтому длина равна √(3² + 4²) = 5.</p>
+  <p>Для любого <i>z</i> = <i>a</i> + <i>bi</i> эти катеты имеют длины |<i>a</i>| и |<i>b</i>|. Квадрат числа совпадает с квадратом его абсолютной величины. Получаем <strong>модуль</strong> комплексного числа.</p>
+  <div class="formula"><math display="block"><mo>|</mo><mi>z</mi><mo>|</mo><mo>=</mo><msqrt><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup></msqrt></math></div>
+  <p>На осях одна из двух длин равна нулю, и формула даёт длину оставшегося отрезка. Обе длины равны нулю только у <i>z</i> = 0. Квадрат модуля уже встречался в делении: <i>z</i>, умноженное на сопряжённое, даёт <i>a</i>² + <i>b</i>² = |<i>z</i>|².</p>
+</section>
+<section id="angle">
+  <h2>Куда направлен отрезок</h2>
+  <p>Для <i>z</i> ≠ 0 проведи стрелку из начала координат к точке (<i>a</i>, <i>b</i>). Поверни положительное направление действительной оси до этой стрелки. Угол поворота <i>φ</i> называется <strong>аргументом</strong> числа. Поворот против часовой стрелки положителен, по часовой — отрицателен.</p>
+  <p>Углы будем измерять в радианах. Полный оборот равен 2π, половина оборота — π, четверть — π/2. После полного дополнительного оборота стрелка смотрит туда же. Поэтому все аргументы имеют вид <i>φ</i> + 2π<i>k</i>, где <i>k</i> — любое целое число.</p>
+  <p>Чтобы назвать один угол, договоримся брать <strong>главный аргумент</strong> Arg&nbsp;<i>z</i> из промежутка (−π, π]. Угол π входит в промежуток, −π исключён. Поэтому у отрицательного вещественного числа главный аргумент равен π. У нуля аргумента нет, поскольку стрелка нулевой длины не задаёт направления.</p>
+  <figure class="plot-card">
+    <canvas id="plot" class="plot" width="840" height="640" role="img" aria-label="Модуль и аргумент на комплексной плоскости" hidden></canvas>
+    <div class="controls" id="controls" hidden>
+      <div class="range"><label for="a"><i>a</i> = <output id="a-value" for="a">3</output></label><input id="a" type="range" min="-4" max="4" value="3"></div>
+      <div class="range"><label for="b"><i>b</i> = <output id="b-value" for="b">4</output></label><input id="b" type="range" min="-4" max="4" value="4"></div>
+      <button id="reset" type="button">Вернуть (3, 4)</button>
+    </div>
+    <figcaption><strong id="readout">Точка (3, 4). Модуль равен 5, главный аргумент примерно 0,93 рад.</strong> Проверь, что произойдёт с углом при переходе из точки (−3, 1) в (−3, −1). Какое значение получается на самой оси?</figcaption>
+  </figure>
+</section>
+<section id="method">
+  <h2>Как найти аргумент по координатам</h2>
+  <p>Если точка лежит в одной из четырёх четвертей, начни с <strong>острого угла</strong> <i>α</i> между стрелкой и ближайшим направлением горизонтальной оси. У прямоугольного треугольника противолежащий катет равен |<i>b</i>|, прилежащий — |<i>a</i>|. Их отношение равно тангенсу <i>α</i>. Арктангенс возвращает угол по известному тангенсу.</p>
+  <p class="formula"><i>α</i> = arctg(|<i>b</i>| / |<i>a</i>|), где <i>a</i> ≠ 0 и <i>b</i> ≠ 0.</p>
+  <ul>
+    <li><strong>I четверть</strong> (<i>a</i> &gt; 0, <i>b</i> &gt; 0) — Arg&nbsp;<i>z</i> = <i>α</i>.</li>
+    <li><strong>II четверть</strong> (<i>a</i> &lt; 0, <i>b</i> &gt; 0) — до половины оборота не хватает <i>α</i>, поэтому угол равен π − <i>α</i>.</li>
+    <li><strong>III четверть</strong> (<i>a</i> &lt; 0, <i>b</i> &lt; 0) — по часовой стрелке до отрицательной оси было бы −π, а точка встречается раньше. Угол равен −π + <i>α</i>.</li>
+    <li><strong>IV четверть</strong> (<i>a</i> &gt; 0, <i>b</i> &lt; 0) — Arg&nbsp;<i>z</i> = −<i>α</i>.</li>
+  </ul>
+  <p><strong>На осях</strong> угол читается с рисунка. Справа — 0, сверху — π/2, слева — π, снизу — −π/2. Проверь оси до вычисления отношения катетов: на вертикальной оси <i>a</i> = 0.</p>
+  <h3>Типовая задача</h3>
+  <p>Найдём модуль и все аргументы числа <i>z</i> = −1 + <i>i</i>√3.</p>
+  <ol class="steps">
+    <li><strong>Длина.</strong> |<i>z</i>| = √((−1)² + (√3)²) = √(1 + 3) = 2.</li>
+    <li><strong>Положение.</strong> Точка левее вертикальной оси и выше горизонтальной. Это II четверть.</li>
+    <li><strong>Острый угол.</strong> Отношение катетов равно √3/1 = √3. Такой тангенс имеет угол π/3.</li>
+    <li><strong>Поворот от положительной оси.</strong> Идём против часовой стрелки почти до π и останавливаемся на π/3 раньше. Arg&nbsp;<i>z</i> = π − π/3 = 2π/3. Все аргументы имеют вид 2π/3 + 2π<i>k</i>, <i>k</i> — целое.</li>
+  </ol>
+  <p class="note">Сначала отметь четверть или ось. По одному отношению <i>b</i>/<i>a</i> четверть определить нельзя: у точек (1, 1) и (−1, −1) отношение одинаково.</p>
+</section>
+<section id="properties">
+  <h2>Что можно узнать, не раскрывая скобки</h2>
+  <ul>
+    <li><strong>Сопряжение сохраняет длину.</strong> Отражение меняет <i>b</i> на −<i>b</i>, а квадрат этой координаты остаётся тем же. Направление угла меняется на противоположное с точностью до полного оборота. На отрицательной действительной оси главный аргумент остаётся π.</li>
+    <li><strong>Модуль произведения равен произведению модулей.</strong> Сопряжённое к произведению получается произведением сопряжённых, что видно после раскрытия скобок. Поэтому квадрат модуля произведения равен произведению квадратов модулей. Берём неотрицательные квадратные корни.</li>
+    <li><strong>Модуль частного равен частному модулей</strong> при ненулевом знаменателе. Если <i>q</i> = <i>z</i><sub>1</sub>/<i>z</i><sub>2</sub>, то <i>qz</i><sub>2</sub> = <i>z</i><sub>1</sub>. Применяем свойство произведения, затем делим на |<i>z</i><sub>2</sub>|.</li>
+    <li><strong>Неравенство треугольника.</strong> |<i>z</i><sub>1</sub> + <i>z</i><sub>2</sub>| ≤ |<i>z</i><sub>1</sub>| + |<i>z</i><sub>2</sub>|. Сумма соответствует двум смещениям подряд. Прямая от начала пути к его концу не длиннее пути из двух отрезков.</li>
+  </ul>
+</section>
+<section id="practice">
+  <h2>Задачи для тетради</h2>
+  <p>В задачах на аргумент набросай оси и отметь четверть или ось. Если просят все аргументы, укажи, какие значения принимает <i>k</i>.</p>
+  <ol class="steps">
+    <li>Найди модули чисел 3 + 4<i>i</i>, −5 − 12<i>i</i> и −7.</li>
+    <li>Найди главные аргументы чисел 5, 4<i>i</i>, −3, −2<i>i</i>. Что получается у 0?</li>
+    <li>Найди модуль и главный аргумент числа 1 + <i>i</i>.</li>
+    <li>Найди модуль и главный аргумент числа −√3 + <i>i</i>.</li>
+    <li>Найди модуль и главный аргумент числа −1 − <i>i</i>√3.</li>
+    <li>Найди модуль, главный аргумент и все аргументы числа √3 − <i>i</i>.</li>
+    <li>У числа <i>z</i> = −2 + 2<i>i</i> найди |<i>z</i>| и Arg&nbsp;<i>z</i>. Затем найди те же величины у сопряжённого числа.</li>
+    <li>Что общего и чем различаются главные аргументы чисел −4 и сопряжённого к нему? Запиши два разных аргумента числа −4.</li>
+    <li>Найди модуль произведения (3 + 4<i>i</i>)(−5 + 12<i>i</i>) без раскрытия скобок.</li>
+    <li>Найди модуль частного (1 − <i>i</i>)/(2 + 2<i>i</i>) без вычисления частного.</li>
+    <li>Отметь на рисунке все точки вида <i>x</i> + 3<i>i</i> с модулем 5. Найди вещественные <i>x</i>.</li>
+    <li>Проверь неравенство треугольника для 1 + <i>i</i> и 1 − <i>i</i>. Нарисуй два смещения подряд и их сумму.</li>
+  </ol>
+  <details><summary>Подсказки к № 5 и № 11</summary><p>№ 5. Сначала найди острый угол, затем отложи нужный поворот по часовой стрелке. № 11. После возведения в квадрат получится уравнение <i>x</i>² + 9 = 25.</p></details>
+  <details><summary>Ответы для сверки</summary>
+    <ol class="steps">
+      <li>5, 13, 7.</li><li>0, π/2, π, −π/2. У нуля аргумента нет.</li>
+      <li>√2, π/4.</li><li>2, 5π/6.</li><li>2, −2π/3.</li><li>2, −π/6, −π/6 + 2π<i>k</i>, <i>k</i> — целое.</li>
+      <li>У обоих модуль 2√2. Главные аргументы 3π/4 и −3π/4 соответственно.</li>
+      <li>Числа совпадают, у обоих главный аргумент π. Два возможных аргумента: π и −π.</li>
+      <li>65.</li><li>1/2.</li><li><i>x</i> = ±4, точки (−4, 3) и (4, 3).</li><li>2 ≤ 2√2. Смещения ведут по точкам (0, 0), (1, 1), (2, 0).</li>
+    </ol>
+  </details>
+  <h3>Устная проверка</h3>
+  <ul><li>Почему модуль можно найти по теореме Пифагора, а для аргумента важны знаки координат?</li><li>Почему у отрицательного вещественного числа угол −π годится как аргумент, но главным считается π?</li></ul>
+</section>
+    <p class="source">По программе БГУИР для ПИ, блок «Комплексные числа».</p>
+    <p class="lesson-nav"><a href="01-kompleksnye-chisla.html">Лекция 1. Алгебраическая форма</a> <a href="03-formy-i-muavr.html">Лекция 3. Формы и формула Муавра</a></p>
+  </main>
+</div>
+<script>
+const plot = document.querySelector('#plot');
+const ctx = plot.getContext('2d');
+
+if (ctx) {
+  const origin = {x: 210, y: 160};
+  const unit = 28;
+  const colors = {axis: '#52657e', grid: '#d6e0ed', blue: '#205bb3', teal: '#087861', amber: '#a14e12'};
+  const format = (value, digits = 2) => new Intl.NumberFormat('ru', {maximumFractionDigits: digits}).format(value).replace('-', '−');
+
+  ctx.scale(2, 2);
+
+  function line(x1, y1, x2, y2, color, width = 1) {
+    ctx.beginPath();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.stroke();
+  }
+
+  function label(value, x, y, color = colors.axis) {
+    ctx.font = 'bold 16px system-ui';
+    ctx.fillStyle = color;
+    ctx.fillText(value, x, y);
+  }
+
+  function grid() {
+    ctx.fillStyle = '#f4f8fd';
+    ctx.fillRect(0, 0, 420, 320);
+    for (let tick = -4; tick <= 4; tick += 1) {
+      const x = origin.x + tick * unit;
+      const y = origin.y - tick * unit;
+      line(x, 37, x, 283, colors.grid);
+      line(85, y, 335, y, colors.grid);
+      if (tick !== 0) {
+        label(format(tick), x - 6, 304);
+        label(format(tick), 57, y + 5);
+      }
+    }
+    line(85, origin.y, 351, origin.y, colors.axis, 1.5);
+    line(origin.x, 283, origin.x, 25, colors.axis, 1.5);
+    line(344, origin.y - 4, 351, origin.y, colors.axis);
+    line(344, origin.y + 4, 351, origin.y, colors.axis);
+    line(origin.x - 4, 32, origin.x, 25, colors.axis);
+    line(origin.x + 4, 32, origin.x, 25, colors.axis);
+    label('Re', 358, origin.y + 5);
+    label('Im', origin.x + 9, 28);
+  }
+
+  function arrow(x, y, color, text) {
+    const px = origin.x + x * unit;
+    const py = origin.y - y * unit;
+    if (x !== 0 || y !== 0) {
+      line(origin.x, origin.y, px, py, color, 3);
+      const direction = Math.atan2(origin.y - py, origin.x - px);
+      for (const offset of [-0.45, 0.45]) {
+        line(px, py, px + 12 * Math.cos(direction + offset), py + 12 * Math.sin(direction + offset), color, 2.6);
+      }
+    } else {
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.arc(px, py, 4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    label(text, px + 8, py - 9, color);
+  }
+
+  function angleArc(angle) {
+    if (angle === 0) return;
+    ctx.beginPath();
+    ctx.strokeStyle = colors.amber;
+    ctx.lineWidth = 2.3;
+    ctx.arc(origin.x, origin.y, 24, 0, -angle, angle > 0);
+    ctx.stroke();
+    label('φ', origin.x + 36 * Math.cos(angle / 2) - 4, origin.y - 36 * Math.sin(angle / 2) + 5, colors.amber);
+  }
+
+  function controls(ids, draw) {
+    const inputs = ids.map(id => document.getElementById(id));
+    const readout = document.querySelector('#readout');
+    const refresh = () => {
+      grid();
+      const description = draw(...inputs.map(input => Number(input.value)));
+      readout.textContent = description;
+      plot.setAttribute('aria-label', description);
+    };
+    for (const input of inputs) input.addEventListener('input', refresh);
+    document.querySelector('#reset').addEventListener('click', () => {
+      for (const input of inputs) input.value = input.defaultValue;
+      refresh();
+    });
+    refresh();
+    plot.hidden = false;
+    document.querySelector('#controls').hidden = false;
+  }
+
+  controls(['a', 'b'], (a, b) => {
+    document.querySelector('#a-value').value = format(a);
+    document.querySelector('#b-value').value = format(b);
+    const x = origin.x + a * unit;
+    const y = origin.y - b * unit;
+    ctx.setLineDash([5, 4]);
+    line(x, y, x, origin.y, colors.axis);
+    line(x, y, origin.x, y, colors.axis);
+    ctx.setLineDash([]);
+
+    const angle = Math.atan2(b, a);
+    if (a !== 0 || b !== 0) angleArc(angle);
+    arrow(a, b, colors.blue, 'z');
+    const coordinate = 'Точка (' + format(a) + ', ' + format(b) + '). ';
+    if (a === 0 && b === 0) return coordinate + 'Модуль равен 0, аргумент не определён.';
+    const axisAngle = a === 0 ? (b > 0 ? 'π/2' : '−π/2') : (a > 0 ? '0' : 'π');
+    const angleText = a === 0 || b === 0 ? 'равен ' + axisAngle : 'примерно ' + format(angle) + ' рад';
+    return coordinate + 'Модуль равен ' + format(Math.hypot(a, b)) + ', главный аргумент ' + angleText + '.';
+  });
+}
+</script>
+</body>
+</html>

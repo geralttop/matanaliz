@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Как перейти от координат к длине и углу, умножать поворотом и находить большие степени.">
+<title>Формы и формула Муавра · Лекция 3</title>
+<style>
+  :root {
+    color-scheme: light;
+    font: 17px/1.65 system-ui, sans-serif;
+    color: #16253b;
+    background: #f3f6fb;
+    --navy: #10243f;
+    --blue: #205bb3;
+    --mint: #aef6df;
+    --dim: #465972;
+    --line: #d5dfec;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-padding-top: 1rem; }
+  body { margin: 0; }
+  a { color: #174a96; text-underline-offset: .2em; }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+  .wrap { width: min(69rem, 100% - 2.4rem); margin-inline: auto; }
+  .hero { color: white; background: var(--navy); padding: 1.2rem 0 2.8rem; }
+  .hero a { color: #dbeaff; }
+  .hero a:focus-visible { outline-color: var(--mint); }
+  .hero-grid { display: grid; grid-template-columns: 1.75fr 1fr; gap: 2rem; align-items: end; margin-top: 2rem; }
+  .eyebrow { color: var(--mint); font-size: .88rem; font-weight: 700; }
+  h1, h2 { font-family: Georgia, serif; line-height: 1.13; }
+  h1 { font-size: clamp(2.3rem, 7vw, 4.3rem); margin: .55rem 0 .85rem; }
+  h2 { font-size: clamp(1.65rem, 4vw, 2.25rem); margin: 0 0 1rem; }
+  h3 { font-size: 1.1rem; margin: 1.5rem 0 .55rem; line-height: 1.35; }
+  p, ul, ol { margin: .7rem 0; }
+  .intro { color: #dce8f7; max-width: 37rem; }
+  .opening { display: grid; gap: .3rem; border-left: 2px solid var(--mint); padding: .45rem 0 .45rem 1.15rem; }
+  .opening strong { font: 2rem/1.25 Georgia, serif; }
+  .opening span { font-size: .93rem; color: #dce8f7; }
+  .layout { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: clamp(1.3rem, 4vw, 3rem); padding-block: 2rem 3rem; }
+  nav { align-self: start; position: sticky; top: 1rem; font-size: .93rem; }
+  nav ul { list-style: none; padding: 0; display: grid; gap: .55rem; }
+  nav a { display: inline-block; padding-block: .12rem; }
+  section { background: #fff; border: 1px solid var(--line); border-radius: .9rem; padding: clamp(1rem, 4vw, 2rem); margin-bottom: 1.2rem; }
+  section > :last-child { margin-bottom: 0; }
+  .formula { padding: .6rem .85rem; background: #edf3fb; border-radius: .4rem; overflow-x: auto; }
+  math { font-size: 1.18em; }
+  math[display="block"] { margin: .2rem 0; }
+  .note { border-left: .2rem solid #00856e; padding: .35rem .8rem; background: #eaf8f3; }
+  .plot-card { margin: 1.1rem 0; padding: .85rem; border: 1px solid var(--line); border-radius: .7rem; }
+  .plot { display: block; width: min(100%, 29rem); height: auto; margin-inline: auto; }
+  .plot-card figcaption { color: var(--dim); font-size: .92rem; margin-top: .5rem; }
+  .controls { display: grid; gap: .5rem; max-width: 29rem; margin-inline: auto; }
+  .controls label { font-size: .94rem; }
+  .range { display: grid; grid-template-columns: 3.1rem minmax(0, 1fr); align-items: center; gap: .5rem; }
+  input { accent-color: var(--blue); }
+  button { font: inherit; font-size: .9rem; justify-self: start; background: #edf3fb; color: #174a96; padding: .3rem .65rem; border: 1px solid #9eb2cc; border-radius: .35rem; cursor: pointer; }
+  .steps { padding-left: 1.45rem; }
+  .steps li + li { margin-top: .9rem; }
+  .steps li::marker { color: #174a96; font-weight: 700; }
+  details { border: 1px solid var(--line); border-radius: .45rem; padding: .65rem .85rem; margin-top: .7rem; }
+  summary { color: #174a96; font-weight: 650; cursor: pointer; }
+  .source { margin-inline: .2rem; color: var(--dim); font-size: .9rem; }
+  @media (max-width: 45rem) {
+    .hero-grid, .layout { grid-template-columns: 1fr; }
+    .hero-grid { gap: 1rem; }
+    nav { position: static; }
+    nav ul { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
+  }
+  @media print {
+    :root { font-size: 11pt; background: #fff; }
+    .wrap { width: 100%; }
+    .hero, section { background: #fff; color: #000; }
+    .hero { padding: 0 0 .5rem; }
+    .hero-grid { display: block; margin: 0; }
+    .hero a, nav, .controls, .skip-print { display: none !important; }
+    .hero span, .hero .intro { color: #000; }
+    .layout { display: block; padding: 0; }
+    section { padding: .5rem 0; border: none; }
+    h2, h3 { break-after: avoid; }
+    .formula, figure { break-inside: avoid; }
+    figure .plot { width: 16rem; }
+  }
+  .lesson-nav { display: flex; flex-wrap: wrap; gap: .65rem 1.5rem; margin: 1.2rem .2rem; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <a href="index.html">Все лекции</a>
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Лекция 3 · Комплексные числа</span>
+        <h1>Формы и формула Муавра</h1>
+        <p class="intro">Как перейти от координат к длине и углу, умножать поворотом и находить большие степени.</p>
+      </div>
+      <div class="opening"><strong>(−1 + <i>i</i>√3)<sup>3</sup></strong><span>Как получить куб через длину и угол?</span></div>
+    </div>
+  </div>
+</header>
+<div class="layout wrap">
+  <nav aria-label="Оглавление">
+    <strong>В этой лекции</strong>
+    <ul>
+      <li><a href="#forms">Две формы записи</a></li>
+      <li><a href="#product">Умножение</a></li>
+      <li><a href="#quotient">Деление и выбор формы</a></li>
+      <li><a href="#powers">Формула Муавра</a></li>
+      <li><a href="#practice">Задачи для тетради</a></li>
+    </ul>
+  </nav>
+  <main>
+<section id="forms">
+  <h2>Как заменить координаты длиной и углом</h2>
+  <p>Представь стрелку длиной 2 из начала координат под углом π/3, то есть 60°. Где её конец? Если взять стрелку длиной 1 под тем же углом, её координаты по определению синуса и косинуса равны cos(π/3) и sin(π/3). Удлинение вдвое удваивает обе координаты.</p>
+  <p>Для ненулевого <i>z</i> = <i>a</i> + <i>bi</i> обозначим его модуль через <i>r</i>, а любой его аргумент через <i>φ</i>. Конец единичной стрелки имеет координаты (cos&nbsp;<i>φ</i>, sin&nbsp;<i>φ</i>). Это верно во всех четвертях, поскольку на единичной окружности косинус — горизонтальная координата, синус — вертикальная.</p>
+  <p class="formula"><i>a</i> = <i>r</i> cos&nbsp;<i>φ</i>, &nbsp; <i>b</i> = <i>r</i> sin&nbsp;<i>φ</i>.</p>
+  <p>Подставим эти выражения в <i>a</i> + <i>bi</i> и вынесем общий множитель <i>r</i>. Получим <strong>тригонометрическую форму</strong>.</p>
+  <p class="formula"><i>z</i> = <i>r</i>(cos&nbsp;<i>φ</i> + <i>i</i> sin&nbsp;<i>φ</i>).</p>
+  <p>У стрелки из примера горизонтальная координата равна 2 · 1/2 = 1, вертикальная — 2 · √3/2 = √3. Получаем число 1 + <i>i</i>√3. Если прибавить к углу полный оборот 2π, косинус и синус сохранятся. У нуля нет определённого аргумента, поэтому работаем с ненулевыми числами.</p>
+  <h3>Показательная форма</h3>
+  <p>По формуле Эйлера <i>e</i><sup><i>iφ</i></sup> = cos&nbsp;<i>φ</i> + <i>i</i> sin&nbsp;<i>φ</i>, где <i>e</i> — основание натурального логарифма. Справа стоит комплексное число с модулем 1 и аргументом <i>φ</i>. Умножив его на длину <i>r</i>, получаем <strong>показательную форму</strong> <i>z</i> = <i>re</i><sup><i>iφ</i></sup>.</p>
+  <p>Например, <i>e</i><sup><i>i</i>π/2</sup> = <i>i</i>, поскольку cos(π/2) = 0 и sin(π/2) = 1. А <i>e</i><sup><i>i</i>π</sup> = −1. Угол в обеих записях берём в радианах.</p>
+</section>
+<section id="product">
+  <h2>Почему при умножении углы складываются</h2>
+  <p>У двух ненулевых чисел <i>z</i><sub>1</sub> и <i>z</i><sub>2</sub> пусть модули <i>r</i><sub>1</sub>, <i>r</i><sub>2</sub> и аргументы <i>φ</i><sub>1</sub>, <i>φ</i><sub>2</sub>. Сначала вынесем из произведения скобок два вещественных множителя <i>r</i><sub>1</sub><i>r</i><sub>2</sub>. Затем раскроем скобки как в первой лекции.</p>
+  <ol class="steps">
+    <li>В действительную часть скобки попадает cos&nbsp;<i>φ</i><sub>1</sub> cos&nbsp;<i>φ</i><sub>2</sub> − sin&nbsp;<i>φ</i><sub>1</sub> sin&nbsp;<i>φ</i><sub>2</sub>. Минус появляется из <i>i</i>² = −1. По формуле косинуса суммы это cos(<i>φ</i><sub>1</sub> + <i>φ</i><sub>2</sub>).</li>
+    <li>Коэффициент при <i>i</i> равен sin&nbsp;<i>φ</i><sub>1</sub> cos&nbsp;<i>φ</i><sub>2</sub> + cos&nbsp;<i>φ</i><sub>1</sub> sin&nbsp;<i>φ</i><sub>2</sub>. По формуле синуса суммы это sin(<i>φ</i><sub>1</sub> + <i>φ</i><sub>2</sub>).</li>
+  </ol>
+  <p class="formula"><i>z</i><sub>1</sub><i>z</i><sub>2</sub> = <i>r</i><sub>1</sub><i>r</i><sub>2</sub>[cos(<i>φ</i><sub>1</sub> + <i>φ</i><sub>2</sub>) + <i>i</i> sin(<i>φ</i><sub>1</sub> + <i>φ</i><sub>2</sub>)] = <i>r</i><sub>1</sub><i>r</i><sub>2</sub><i>e</i><sup><i>i</i>(<i>φ</i><sub>1</sub> + <i>φ</i><sub>2</sub>)</sup>.</p>
+  <p>Геометрически второй множитель изменяет длину первой стрелки в <i>r</i><sub>2</sub> раз и поворачивает её на <i>φ</i><sub>2</sub>. Например, при умножении 2 на <i>i</i> длина остаётся 2, а стрелка поворачивается на π/2. Получаем 2<i>i</i>.</p>
+  <figure class="plot-card">
+    <canvas id="plot" class="plot" width="840" height="640" role="img" aria-label="Умножение комплексных чисел как изменение длины и поворот" hidden></canvas>
+    <div class="controls" id="controls" hidden>
+      <label for="scale">Модуль множителя <output id="scale-value" for="scale">1</output></label>
+      <input id="scale" type="range" min="0.5" max="2" step="0.5" value="1">
+      <label for="turn">Угол множителя <output id="turn-value" for="turn">π/2</output></label>
+      <input id="turn" type="range" min="-6" max="6" step="1" value="3">
+      <button id="reset" type="button">Вернуть множитель <i>i</i></button>
+    </div>
+    <figcaption><strong id="readout">Исходное число 2. Произведение имеет модуль 2 и угол π/2.</strong> Предскажи результат для множителя с модулем 2 и углом −π/2, затем проверь.</figcaption>
+  </figure>
+</section>
+<section id="quotient">
+  <h2>Как делить и когда какую форму брать</h2>
+  <p>Частное <i>q</i> должно удовлетворять равенству <i>qz</i><sub>2</sub> = <i>z</i><sub>1</sub>. Чтобы при умножении на <i>z</i><sub>2</sub> получить длину <i>r</i><sub>1</sub>, длина <i>q</i> должна быть <i>r</i><sub>1</sub>/<i>r</i><sub>2</sub>. Чтобы прибавление <i>φ</i><sub>2</sub> дало <i>φ</i><sub>1</sub>, берём угол <i>φ</i><sub>1</sub> − <i>φ</i><sub>2</sub>.</p>
+  <p class="formula"><i>z</i><sub>1</sub>/<i>z</i><sub>2</sub> = (<i>r</i><sub>1</sub>/<i>r</i><sub>2</sub>)<i>e</i><sup><i>i</i>(<i>φ</i><sub>1</sub> − <i>φ</i><sub>2</sub>)</sup>, &nbsp; <i>z</i><sub>1</sub> ≠ 0, <i>z</i><sub>2</sub> ≠ 0.</p>
+  <p>Если числитель равен нулю и знаменатель ненулевой, частное равно 0. Деление на ноль не определено. Чтобы найти <em>главный</em> аргумент произведения или частного, при необходимости прибавь или вычти полный оборот так, чтобы угол попал в (−π, π].</p>
+  <p class="note">При сложении и вычитании удобно перейти к действительной и мнимой частям. Полярные формы особенно удобны для степеней и для произведений или частных с уже известными углами.</p>
+</section>
+<section id="powers">
+  <h2>Формула Муавра</h2>
+  <p>Пусть <i>n</i> — положительное целое. При возведении <i>z</i> в степень <i>n</i> множитель <i>r</i> встречается <i>n</i> раз, а угол <i>φ</i> складывается сам с собой <i>n</i> раз. Получаем формулу Муавра.</p>
+  <p class="formula"><i>z</i><sup><i>n</i></sup> = <i>r</i><sup><i>n</i></sup>[cos(<i>nφ</i>) + <i>i</i> sin(<i>nφ</i>)] = <i>r</i><sup><i>n</i></sup><i>e</i><sup><i>inφ</i></sup>.</p>
+  <p>Для ненулевого <i>z</i> при <i>n</i> = 0 обе формы дают 1. Если <i>n</i> отрицательное, сначала можно взять обратное число 1/<i>z</i> с модулем 1/<i>r</i> и углом −<i>φ</i>, а затем возвести его в степень |<i>n</i>|. Получится та же формула.</p>
+  <h3>Типовая задача</h3>
+  <p>Запишем <i>z</i> = −1 + <i>i</i>√3 в обеих формах и вычислим <i>z</i>³.</p>
+  <ol class="steps">
+    <li>Модуль равен √(1 + 3) = 2. Точка во II четверти. Острый угол с отрицательной осью равен π/3, значит аргумент от положительной оси равен 2π/3.</li>
+    <li>Тригонометрическая форма: 2[cos(2π/3) + <i>i</i> sin(2π/3)]. Показательная: 2<i>e</i><sup>2π<i>i</i>/3</sup>. Подстановка cos(2π/3) = −1/2 и sin(2π/3) = √3/2 возвращает исходное число.</li>
+    <li>Куб меняет длину на 2³ = 8, а угол на 3 · 2π/3 = 2π. После полного оборота стрелка направлена по положительной действительной оси. Значит <i>z</i>³ = 8.</li>
+  </ol>
+</section>
+<section id="practice">
+  <h2>Задачи для тетради</h2>
+  <ol class="steps">
+    <li>Запиши 1 + <i>i</i> в тригонометрической и показательной формах. Бери главный аргумент.</li>
+    <li>Запиши −2√3 − 2<i>i</i> в обеих формах. Сначала отметь четверть.</li>
+    <li>Переведи 4[cos(5π/6) + <i>i</i> sin(5π/6)] в алгебраическую форму.</li>
+    <li>Переведи 6<i>e</i><sup>−π<i>i</i>/2</sup> в алгебраическую форму.</li>
+    <li>Перемножь 2<i>e</i><sup>π<i>i</i>/6</sup> и 3<i>e</i><sup>π<i>i</i>/3</sup>. Запиши произведение сначала в показательной, затем в алгебраической форме.</li>
+    <li>Раздели 8<i>e</i><sup>π<i>i</i>/3</sup> на 2<i>e</i><sup>−π<i>i</i>/6</sup>. Дай ответ в показательной и алгебраической формах.</li>
+    <li>У числа 2<i>e</i><sup>3π<i>i</i>/4</sup> найди квадрат и главный аргумент квадрата.</li>
+    <li>Вычисли (1 + <i>i</i>)<sup>8</sup> по формуле Муавра. Покажи, что происходит с модулем.</li>
+    <li>Вычисли (√3 − <i>i</i>)<sup>3</sup>. Дай результат в алгебраической форме.</li>
+    <li>Вычисли (1 − <i>i</i>)<sup>−2</sup>. Проверь умножением на (1 − <i>i</i>)².</li>
+    <li>Сложи 2<i>e</i><sup>π<i>i</i>/2</sup> и 3<i>e</i><sup>π<i>i</i></sup>. Выбери удобную форму и объясни свой выбор.</li>
+    <li>Вычисли частное (1 + <i>i</i>)<sup>6</sup>/(√3 + <i>i</i>)<sup>3</sup>. Сначала найди модули и аргументы оснований, затем используй свойства степеней и частного.</li>
+  </ol>
+  <details><summary>Подсказки к № 7 и № 12</summary><p>№ 7. После удвоения угол будет больше π. Вычти полный оборот. № 12. После возведения в степени длины числителя и знаменателя совпадут. Останется определить направление.</p></details>
+  <details><summary>Ответы для сверки</summary>
+    <ol class="steps">
+      <li>√2[cos(π/4) + <i>i</i> sin(π/4)] = √2<i>e</i><sup>π<i>i</i>/4</sup>.</li>
+      <li>4[cos(−5π/6) + <i>i</i> sin(−5π/6)] = 4<i>e</i><sup>−5π<i>i</i>/6</sup>.</li>
+      <li>−2√3 + 2<i>i</i>.</li><li>−6<i>i</i>.</li>
+      <li>6<i>e</i><sup>π<i>i</i>/2</sup> = 6<i>i</i>.</li>
+      <li>4<i>e</i><sup>π<i>i</i>/2</sup> = 4<i>i</i>.</li>
+      <li>4<i>e</i><sup>3π<i>i</i>/2</sup> = −4<i>i</i>. Главный аргумент −π/2.</li>
+      <li>16.</li><li>−8<i>i</i>.</li><li><i>i</i>/2.</li><li>−3 + 2<i>i</i>. В алгебраической форме складываются одноимённые части.</li><li>−1.</li>
+    </ol>
+  </details>
+  <h3>Устная проверка</h3>
+  <ul><li>Как получить тригонометрическую форму из рисунка? Что в этой записи называется модулем?</li><li>Почему в формуле Муавра модуль возводят в степень, а угол умножают на показатель?</li></ul>
+</section>
+    <p class="source">По программе БГУИР для ПИ, блок «Комплексные числа».</p>
+    <p class="lesson-nav"><a href="02-modul-i-argument.html">Лекция 2. Модуль и аргумент</a></p>
+  </main>
+</div>
+<script>
+const plot = document.querySelector('#plot');
+const ctx = plot.getContext('2d');
+
+if (ctx) {
+  const origin = {x: 210, y: 160};
+  const unit = 28;
+  const colors = {axis: '#52657e', grid: '#d6e0ed', blue: '#205bb3', teal: '#087861', amber: '#a14e12'};
+  const format = (value, digits = 2) => new Intl.NumberFormat('ru', {maximumFractionDigits: digits}).format(value).replace('-', '−');
+
+  ctx.scale(2, 2);
+
+  function line(x1, y1, x2, y2, color, width = 1) {
+    ctx.beginPath();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.stroke();
+  }
+
+  function label(value, x, y, color = colors.axis) {
+    ctx.font = 'bold 16px system-ui';
+    ctx.fillStyle = color;
+    ctx.fillText(value, x, y);
+  }
+
+  function grid() {
+    ctx.fillStyle = '#f4f8fd';
+    ctx.fillRect(0, 0, 420, 320);
+    for (let tick = -4; tick <= 4; tick += 1) {
+      const x = origin.x + tick * unit;
+      const y = origin.y - tick * unit;
+      line(x, 37, x, 283, colors.grid);
+      line(85, y, 335, y, colors.grid);
+      if (tick !== 0) {
+        label(format(tick), x - 6, 304);
+        label(format(tick), 57, y + 5);
+      }
+    }
+    line(85, origin.y, 351, origin.y, colors.axis, 1.5);
+    line(origin.x, 283, origin.x, 25, colors.axis, 1.5);
+    line(344, origin.y - 4, 351, origin.y, colors.axis);
+    line(344, origin.y + 4, 351, origin.y, colors.axis);
+    line(origin.x - 4, 32, origin.x, 25, colors.axis);
+    line(origin.x + 4, 32, origin.x, 25, colors.axis);
+    label('Re', 358, origin.y + 5);
+    label('Im', origin.x + 9, 28);
+  }
+
+  function arrow(x, y, color, text) {
+    const px = origin.x + x * unit;
+    const py = origin.y - y * unit;
+    if (x !== 0 || y !== 0) {
+      line(origin.x, origin.y, px, py, color, 3);
+      const direction = Math.atan2(origin.y - py, origin.x - px);
+      for (const offset of [-0.45, 0.45]) {
+        line(px, py, px + 12 * Math.cos(direction + offset), py + 12 * Math.sin(direction + offset), color, 2.6);
+      }
+    } else {
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.arc(px, py, 4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    label(text, px + 8, py - 9, color);
+  }
+
+  function angleArc(angle) {
+    if (angle === 0) return;
+    ctx.beginPath();
+    ctx.strokeStyle = colors.amber;
+    ctx.lineWidth = 2.3;
+    ctx.arc(origin.x, origin.y, 24, 0, -angle, angle > 0);
+    ctx.stroke();
+    label('φ', origin.x + 36 * Math.cos(angle / 2) - 4, origin.y - 36 * Math.sin(angle / 2) + 5, colors.amber);
+  }
+
+  function controls(ids, draw) {
+    const inputs = ids.map(id => document.getElementById(id));
+    const readout = document.querySelector('#readout');
+    const refresh = () => {
+      grid();
+      const description = draw(...inputs.map(input => Number(input.value)));
+      readout.textContent = description;
+      plot.setAttribute('aria-label', description);
+    };
+    for (const input of inputs) input.addEventListener('input', refresh);
+    document.querySelector('#reset').addEventListener('click', () => {
+      for (const input of inputs) input.value = input.defaultValue;
+      refresh();
+    });
+    refresh();
+    plot.hidden = false;
+    document.querySelector('#controls').hidden = false;
+  }
+
+  const angles = ['−π', '−5π/6', '−2π/3', '−π/2', '−π/3', '−π/6', '0', 'π/6', 'π/3', 'π/2', '2π/3', '5π/6', 'π'];
+
+  controls(['scale', 'turn'], (scale, tick) => {
+    const angle = tick * Math.PI / 6;
+    const length = 2 * scale;
+    const angleText = angles[tick + 6];
+    document.querySelector('#scale-value').value = format(scale);
+    document.querySelector('#turn-value').value = angleText;
+    arrow(2, 0, colors.blue, 'z');
+    angleArc(angle);
+    const snap = number => Math.abs(number) < 1e-10 ? 0 : number;
+    const x = snap(length * Math.cos(angle));
+    const y = snap(length * Math.sin(angle));
+    arrow(x, y, colors.teal, tick === 0 && scale === 1 ? 'z = w' : 'w');
+    if (tick === 0 && scale !== 1) label('z', origin.x + 2 * unit + 8, origin.y + 23, colors.blue);
+    return 'Исходное число z = 2. Произведение w имеет модуль ' + format(length) + ', угол ' + angleText + ' и координаты (' + format(x) + ', ' + format(y) + ').';
+  });
+}
+</script>
+</body>
+</html>

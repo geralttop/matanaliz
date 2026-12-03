@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Комплексные числа с нуля: мнимая единица, комплексная плоскость, сопряжение и деление.">
+<title>Комплексные числа · Лекция 1</title>
+<style>
+  :root {
+    color-scheme: light;
+    font: 17px/1.65 system-ui, sans-serif;
+    color: #16253b;
+    background: #f3f6fb;
+    --navy: #10243f;
+    --blue: #205bb3;
+    --mint: #aef6df;
+    --dim: #465972;
+    --line: #d5dfec;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-padding-top: 1rem; }
+  body { margin: 0; }
+  a { color: #174a96; text-underline-offset: .2em; }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+  .wrap { width: min(69rem, 100% - 2.4rem); margin-inline: auto; }
+  .hero { color: white; background: var(--navy); padding: 1.2rem 0 2.8rem; }
+  .hero a { color: #dbeaff; }
+  .hero a:focus-visible { outline-color: var(--mint); }
+  .hero-grid { display: grid; grid-template-columns: 1.75fr 1fr; gap: 2rem; align-items: end; margin-top: 2rem; }
+  .eyebrow { color: var(--mint); font-size: .88rem; font-weight: 700; }
+  h1, h2 { font-family: Georgia, serif; line-height: 1.13; }
+  h1 { font-size: clamp(2.3rem, 7vw, 4.3rem); margin: .55rem 0 .85rem; }
+  h2 { font-size: clamp(1.65rem, 4vw, 2.25rem); margin: 0 0 1rem; }
+  h3 { font-size: 1.1rem; margin: 1.5rem 0 .55rem; line-height: 1.35; }
+  p, ul, ol { margin: .7rem 0; }
+  .intro { color: #dce8f7; max-width: 37rem; }
+  .opening { display: grid; gap: .3rem; border-left: 2px solid var(--mint); padding: .45rem 0 .45rem 1.15rem; }
+  .opening strong { font: 2rem/1.25 Georgia, serif; }
+  .opening span { font-size: .93rem; color: #dce8f7; }
+  .layout { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: clamp(1.3rem, 4vw, 3rem); padding-block: 2rem 3rem; }
+  nav { align-self: start; position: sticky; top: 1rem; font-size: .93rem; }
+  nav ul { list-style: none; padding: 0; display: grid; gap: .55rem; }
+  nav a { display: inline-block; padding-block: .12rem; }
+  section { background: #fff; border: 1px solid var(--line); border-radius: .9rem; padding: clamp(1rem, 4vw, 2rem); margin-bottom: 1.2rem; }
+  section > :last-child { margin-bottom: 0; }
+  .formula { padding: .6rem .85rem; background: #edf3fb; border-radius: .4rem; overflow-x: auto; }
+  math { font-size: 1.18em; }
+  math[display="block"] { margin: .2rem 0; }
+  .note { border-left: .2rem solid #00856e; padding: .35rem .8rem; background: #eaf8f3; }
+  .plot-card { margin: 1.1rem 0; padding: .85rem; border: 1px solid var(--line); border-radius: .7rem; }
+  .plot { display: block; width: min(100%, 29rem); height: auto; margin-inline: auto; }
+  .plot-card figcaption { color: var(--dim); font-size: .92rem; margin-top: .5rem; }
+  .controls { display: grid; gap: .5rem; max-width: 29rem; margin-inline: auto; }
+  .controls label { font-size: .94rem; }
+  .range { display: grid; grid-template-columns: 3.1rem minmax(0, 1fr); align-items: center; gap: .5rem; }
+  input { accent-color: var(--blue); }
+  button { font: inherit; font-size: .9rem; justify-self: start; background: #edf3fb; color: #174a96; padding: .3rem .65rem; border: 1px solid #9eb2cc; border-radius: .35rem; cursor: pointer; }
+  .steps { padding-left: 1.45rem; }
+  .steps li + li { margin-top: .9rem; }
+  .steps li::marker { color: #174a96; font-weight: 700; }
+  details { border: 1px solid var(--line); border-radius: .45rem; padding: .65rem .85rem; margin-top: .7rem; }
+  summary { color: #174a96; font-weight: 650; cursor: pointer; }
+  .source { margin-inline: .2rem; color: var(--dim); font-size: .9rem; }
+  @media (max-width: 45rem) {
+    .hero-grid, .layout { grid-template-columns: 1fr; }
+    .hero-grid { gap: 1rem; }
+    nav { position: static; }
+    nav ul { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
+  }
+  @media print {
+    :root { font-size: 11pt; background: #fff; }
+    .wrap { width: 100%; }
+    .hero, section { background: #fff; color: #000; }
+    .hero { padding: 0 0 .5rem; }
+    .hero-grid { display: block; margin: 0; }
+    .hero a, nav, .controls, .skip-print { display: none !important; }
+    .hero span, .hero .intro { color: #000; }
+    .layout { display: block; padding: 0; }
+    section { padding: .5rem 0; border: none; }
+    h2, h3 { break-after: avoid; }
+    .formula, figure { break-inside: avoid; }
+    figure .plot { width: 16rem; }
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <a href="index.html">Все лекции</a>
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Лекция 1 · Алгебраическая форма</span>
+        <h1>Комплексные числа</h1>
+        <p class="intro">Зачем понадобилось число <i>i</i>, как увидеть его на плоскости и как с ним считать.</p>
+      </div>
+      <div class="opening">
+        <strong><i>x</i><sup>2</sup> + 1 = 0</strong>
+        <span>Какое число даёт −1 при возведении в квадрат?</span>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="layout wrap">
+  <nav aria-label="Оглавление">
+    <strong>В этой лекции</strong>
+    <ul>
+      <li><a href="#unit">Мнимая единица</a></li>
+      <li><a href="#plane">Комплексная плоскость</a></li>
+      <li><a href="#operations">Действия и степени</a></li>
+      <li><a href="#division">Деление</a></li>
+      <li><a href="#practice">Задачи для тетради</a></li>
+    </ul>
+  </nav>
+  <main>
+    <section id="unit">
+      <h2>Откуда берётся <i>i</i></h2>
+      <p>Из уравнения <i>x</i><sup>2</sup> + 1 = 0 получаем <i>x</i><sup>2</sup> = −1. У любого вещественного числа квадрат неотрицателен. Даже если <i>x</i> отрицательное, при умножении <i>x</i> на себя два минуса дают плюс.</p>
+      <p>В комплексных числах вводят <strong>мнимую единицу</strong> <i>i</i> с правилом <i>i</i><sup>2</sup> = −1. Тогда <i>i</i> решает уравнение. Второе решение — −<i>i</i>, поскольку (−<i>i</i>)<sup>2</sup> = <i>i</i><sup>2</sup> = −1.</p>
+      <h3>Как читать запись <i>a</i> + <i>bi</i></h3>
+      <p>Любое комплексное число <i>z</i> можно записать в <strong>алгебраической форме</strong> <i>z</i> = <i>a</i> + <i>bi</i>, где <i>a</i> и <i>b</i> — вещественные числа. Буква <i>b</i> показывает, на сколько умножили <i>i</i>.</p>
+      <ul>
+        <li><i>a</i> — действительная часть, обозначается Re&nbsp;<i>z</i>.</li>
+        <li><i>b</i> — мнимая часть, обозначается Im&nbsp;<i>z</i>.</li>
+      </ul>
+      <p class="note">У числа 2 − 3<i>i</i> действительная часть равна 2, а мнимая равна −3. Само произведение −3<i>i</i> — слагаемое в записи числа.</p>
+      <p>При <i>b</i> = 0 получается обычное вещественное число. При <i>a</i> = 0 остаётся <i>bi</i>. Два комплексных числа равны, когда у них совпадают обе части.</p>
+    </section>
+    <section id="plane">
+      <h2>Одно число — одна точка</h2>
+      <p>У числа <i>a</i> + <i>bi</i> ровно две координаты. Отложи <i>a</i> по горизонтали, <i>b</i> по вертикали. Так число 2 + 3<i>i</i> попадает в точку (2, 3), а вещественное число 2 — в точку (2, 0).</p>
+      <p>Число <i>a</i> − <i>bi</i> называют <strong>сопряжённым</strong> к <i>z</i> = <i>a</i> + <i>bi</i> и обозначают <span style="text-decoration:overline"><i>z</i></span>. При сопряжении горизонтальная координата сохраняется, вертикальная меняет знак. На плоскости это отражение относительно горизонтальной оси.</p>
+      <figure class="plot-card">
+        <canvas class="plot" id="plot" width="920" height="720" role="img" aria-label="Комплексная плоскость. Исходная точка (2, 3), сопряжённая точка (2, −3)." hidden>Точка (2, 3) и её отражение (2, −3) расположены на одной вертикали.</canvas>
+        <div class="controls" id="controls" hidden>
+          <div class="range"><label for="real"><i>a</i> = <output id="real-value" for="real">2</output></label><input id="real" type="range" min="-4" max="4" value="2"></div>
+          <div class="range"><label for="imag"><i>b</i> = <output id="imag-value" for="imag">3</output></label><input id="imag" type="range" min="-4" max="4" value="3"></div>
+          <label><input id="mirror" type="checkbox" checked> Показать сопряжённое число</label>
+          <button id="reset" type="button">Вернуть исходные значения</button>
+        </div>
+        <figcaption><strong id="coordinates">Исходное число (2, 3), сопряжённое (2, −3).</strong> <span class="skip-print" id="prediction" hidden>Предскажи, где окажутся обе точки при <i>b</i> = 0, и проверь на рисунке.</span></figcaption>
+      </figure>
+    </section>
+    <section id="operations">
+      <h2>Как складывать и умножать</h2>
+      <p>При сложении складываем действительные части между собой и коэффициенты при <i>i</i> между собой. На плоскости это сложение горизонтальных и вертикальных смещений.</p>
+      <p class="formula">(2 + 3<i>i</i>) + (1 − 4<i>i</i>) = (2 + 1) + (3 − 4)<i>i</i> = 3 − <i>i</i>.</p>
+      <p>Для вычитания берём разность в каждой из двух частей. При раскрытии скобок с минусом меняются знаки обоих слагаемых во второй скобке.</p>
+      <p class="formula">(2 + 3<i>i</i>) − (1 − 4<i>i</i>) = 2 + 3<i>i</i> − 1 + 4<i>i</i> = 1 + 7<i>i</i>.</p>
+      <h3>При умножении появится <i>i</i><sup>2</sup></h3>
+      <p>Умножь каждое слагаемое первой скобки на каждое слагаемое второй. Произведение (3<i>i</i>)(−4<i>i</i>) даёт −12<i>i</i><sup>2</sup> = +12. Поэтому оно попадёт в действительную часть.</p>
+      <p class="formula">(2 + 3<i>i</i>)(1 − 4<i>i</i>) = 2 − 8<i>i</i> + 3<i>i</i> − 12<i>i</i><sup>2</sup><br>= 2 + 12 + (−8 + 3)<i>i</i> = 14 − 5<i>i</i>.</p>
+      <h3>Большие степени <i>i</i></h3>
+      <p>Получаем <i>i</i><sup>0</sup> = 1, <i>i</i><sup>1</sup> = <i>i</i>, <i>i</i><sup>2</sup> = −1, <i>i</i><sup>3</sup> = −<i>i</i>. Следующая степень <i>i</i><sup>4</sup> = (−1)<sup>2</sup> = 1, поэтому каждые четыре множителя <i>i</i> дают единицу. Например, 23 = 4 · 5 + 3, значит <i>i</i><sup>23</sup> = (<i>i</i><sup>4</sup>)<sup>5</sup> · <i>i</i><sup>3</sup> = −<i>i</i>.</p>
+    </section>
+    <section id="division">
+      <h2>Зачем сопряжение при делении</h2>
+      <p>Возьмём дробь (3 + <i>i</i>)/(1 + 2<i>i</i>). Если бы знаменатель был обычным вещественным числом, мы могли бы поделить на него каждую часть числителя. Сопряжение помогает именно так преобразовать знаменатель.</p>
+      <p>Запишем произвольный знаменатель как <i>c</i> + <i>di</i>, где <i>c</i> и <i>d</i> — вещественные числа. При умножении на сопряжённое два слагаемых с <i>i</i> сокращаются.</p>
+      <p class="formula">(<i>c</i> + <i>di</i>)(<i>c</i> − <i>di</i>) = <i>c</i><sup>2</sup> − <i>cdi</i> + <i>cdi</i> − <i>d</i><sup>2</sup><i>i</i><sup>2</sup><br>= <i>c</i><sup>2</sup> + <i>d</i><sup>2</sup>.</p>
+      <p>Если знаменатель ненулевой, хотя бы один из коэффициентов <i>c</i> и <i>d</i> ненулевой. Тогда сумма квадратов положительна и сопряжённое тоже ненулевое. Можно умножить числитель и знаменатель на одно и то же сопряжённое, сохранив значение дроби.</p>
+      <h3>Типовая задача</h3>
+      <p>Запиши частное в форме <i>a</i> + <i>bi</i>.</p>
+      <ol class="steps">
+        <li>У знаменателя 1 + 2<i>i</i> сопряжённое равно 1 − 2<i>i</i>. Умножаем на него обе части дроби.
+          <div class="formula"><math display="block"><mfrac><mrow><mn>3</mn><mo>+</mo><mi>i</mi></mrow><mrow><mn>1</mn><mo>+</mo><mn>2</mn><mi>i</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mo>(</mo><mn>3</mn><mo>+</mo><mi>i</mi><mo>)</mo><mo>(</mo><mn>1</mn><mo>−</mo><mn>2</mn><mi>i</mi><mo>)</mo></mrow><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mn>2</mn><mi>i</mi><mo>)</mo><mo>(</mo><mn>1</mn><mo>−</mo><mn>2</mn><mi>i</mi><mo>)</mo></mrow></mfrac></math></div>
+        </li>
+        <li>Знаменатель равен 1<sup>2</sup> + 2<sup>2</sup> = 5. В числителе раскрываем скобки и используем <i>i</i><sup>2</sup> = −1.
+          <div class="formula">(3 + <i>i</i>)(1 − 2<i>i</i>) = 3 − 6<i>i</i> + <i>i</i> − 2<i>i</i><sup>2</sup> = 5 − 5<i>i</i>.</div>
+        </li>
+        <li>Делим обе части числителя на 5 и получаем 1 − <i>i</i>. Для проверки умножаем результат на исходный знаменатель.
+          <div class="formula">(1 − <i>i</i>)(1 + 2<i>i</i>) = 1 + 2<i>i</i> − <i>i</i> − 2<i>i</i><sup>2</sup> = 3 + <i>i</i>.</div>
+        </li>
+      </ol>
+      <p class="note">Если в знаменателе есть слагаемое с <i>i</i>, бери сопряжённое к знаменателю. Если знаменатель — ненулевое вещественное число, сразу дели на него оба слагаемых числителя.</p>
+    </section>
+    <section id="practice">
+      <h2>Задачи для тетради</h2>
+      <p>Решай по порядку. В задачах на вычисление записывай промежуточные шаги, а ответы открывай после своей попытки.</p>
+
+      <h3>Части числа и комплексная плоскость</h3>
+      <ol class="steps">
+        <li>Назови действительную и мнимую части каждого числа: −3 + 5<i>i</i>, 7, −2<i>i</i>.</li>
+        <li>Нарисуй комплексную плоскость. Отметь число −2 + 3<i>i</i>, сопряжённое к нему и вещественное число 3. Подпиши координаты точек.</li>
+        <li>Найди вещественные <i>x</i> и <i>y</i>, при которых (<i>x</i> − 2) + (<i>y</i> + 1)<i>i</i> = 4 − 3<i>i</i>.</li>
+      </ol>
+
+      <h3>Действия и степени</h3>
+      <ol class="steps" start="4">
+        <li>Сложи (3 − 2<i>i</i>) + (−5 + 7<i>i</i>).</li>
+        <li>Вычисли (1 + 4<i>i</i>) − (−2 + 3<i>i</i>). Покажи, как раскрыл вторую скобку.</li>
+        <li>Раскрой скобки в (2 − 3<i>i</i>)(4 + <i>i</i>) и запиши результат в виде <i>a</i> + <i>bi</i>.</li>
+        <li>Вычисли <i>i</i><sup>18</sup>, <i>i</i><sup>31</sup> и <i>i</i><sup>44</sup>. Для каждой степени запиши остаток показателя при делении на 4.</li>
+        <li>Запиши число, сопряжённое к −3 + 4<i>i</i>, и найди их произведение. Покажи, какие слагаемые сокращаются.</li>
+      </ol>
+
+      <h3>Деление и смешанная задача</h3>
+      <p>Запиши каждое частное в виде <i>a</i> + <i>bi</i>. Покажи, как получил вещественный знаменатель.</p>
+      <ol class="steps" start="9">
+        <li><math><mfrac><mrow><mn>4</mn><mo>−</mo><mi>i</mi></mrow><mrow><mn>2</mn><mo>+</mo><mi>i</mi></mrow></mfrac></math></li>
+        <li><math><mfrac><mrow><mn>1</mn><mo>+</mo><mn>5</mn><mi>i</mi></mrow><mrow><mn>3</mn><mo>−</mo><mn>2</mn><mi>i</mi></mrow></mfrac></math></li>
+        <li><math><mfrac><mrow><mn>3</mn><mo>−</mo><mn>2</mn><mi>i</mi></mrow><mi>i</mi></mfrac></math></li>
+        <li><math><mfrac><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mn>2</mn><mi>i</mi><mo>)</mo><mo>(</mo><mn>2</mn><mo>−</mo><mi>i</mi><mo>)</mo></mrow><mrow><mn>1</mn><mo>+</mo><mi>i</mi></mrow></mfrac></math> <span>Проверь ответ умножением на исходный знаменатель.</span></li>
+      </ol>
+      <details><summary>Подсказки к № 9 и № 11</summary>
+        <p><strong>№ 9.</strong> У 2 + <i>i</i> сопряжённое 2 − <i>i</i>. После домножения посчитай знаменатель отдельно.</p>
+        <p><strong>№ 11.</strong> Запиши знаменатель как 0 + 1<i>i</i> и найди сопряжённое.</p>
+      </details>
+      <details><summary>Ответы для сверки</summary>
+        <ol class="steps">
+          <li>(−3, 5), (7, 0), (0, −2), где в каждой паре сначала действительная, затем мнимая часть.</li>
+          <li>(−2, 3), (−2, −3), (3, 0).</li>
+          <li><i>x</i> = 6, <i>y</i> = −4.</li>
+          <li>−2 + 5<i>i</i>.</li>
+          <li>3 + <i>i</i>.</li>
+          <li>11 − 10<i>i</i>.</li>
+          <li>−1, −<i>i</i>, 1. Остатки 2, 3, 0.</li>
+          <li>Сопряжённое −3 − 4<i>i</i>, произведение 25.</li>
+          <li>7/5 − (6/5)<i>i</i>.</li>
+          <li>−7/13 + (17/13)<i>i</i>.</li>
+          <li>−2 − 3<i>i</i>.</li>
+          <li>7/2 − (1/2)<i>i</i>.</li>
+        </ol>
+      </details>
+
+      <h3>Устная проверка</h3>
+      <ul>
+        <li>Почему при сопряжении точка отражается относительно действительной оси? Когда она остаётся на месте?</li>
+        <li>Почему произведение числа на сопряжённое вещественное? Когда это произведение равно нулю?</li>
+      </ul>
+    </section>
+    <p class="source">По программе БГУИР для ПИ, блок «Комплексные числа». <a href="02-modul-i-argument.html">Лекция 2. Модуль и аргумент</a></p>
+  </main>
+</div>
+<script>
+  const plot = document.querySelector('#plot');
+  const context = plot.getContext('2d');
+  if (context) {
+    const real = document.querySelector('#real');
+    const imag = document.querySelector('#imag');
+    const mirror = document.querySelector('#mirror');
+    const reset = document.querySelector('#reset');
+    const coordinates = document.querySelector('#coordinates');
+    const realValue = document.querySelector('#real-value');
+    const imagValue = document.querySelector('#imag-value');
+    const format = number => String(number).replace('-', '−');
+
+    context.scale(2, 2);
+    const originX = 230;
+    const originY = 180;
+    const unit = 32;
+    function line(x1, y1, x2, y2, color) {
+      context.beginPath();
+      context.strokeStyle = color;
+      context.moveTo(x1, y1);
+      context.lineTo(x2, y2);
+      context.stroke();
+    }
+
+    function point(x, y, label, color, hollow = false) {
+      context.beginPath();
+      context.arc(x, y, hollow ? 8 : 5.5, 0, 2 * Math.PI);
+      context.fillStyle = color;
+      context.strokeStyle = color;
+      if (hollow) {
+        context.stroke();
+      } else {
+        context.fill();
+      }
+      context.font = 'bold 17px system-ui';
+      const labelY = y < 52 ? y + 24 : y - 11;
+      context.fillText(label, x + 12, labelY);
+    }
+
+    function draw() {
+      const a = Number(real.value);
+      const b = Number(imag.value);
+      const x = originX + a * unit;
+      const y = originY - b * unit;
+      const reflectedY = originY + b * unit;
+      const coordinateText = '(' + format(a) + ', ' + format(b) + ')';
+      const reflectedText = '(' + format(a) + ', ' + format(-b) + ')';
+      realValue.value = format(a);
+      imagValue.value = format(b);
+
+      let description = 'Исходное число ' + coordinateText;
+      if (mirror.checked) {
+        description += b === 0 ? '. Сопряжённое совпадает с ним' : ', сопряжённое ' + reflectedText;
+      }
+      coordinates.textContent = description + '.';
+      plot.setAttribute('aria-label', 'Комплексная плоскость. ' + coordinates.textContent);
+
+      context.fillStyle = '#f4f8fd';
+      context.fillRect(0, 0, 460, 360);
+      context.fillStyle = '#465972';
+      context.font = '14px system-ui';
+      context.lineWidth = 1;
+      for (let tick = -4; tick <= 4; tick += 1) {
+        const gridX = originX + tick * unit;
+        const gridY = originY - tick * unit;
+        line(gridX, 38, gridX, 319, '#d5dfec');
+        line(84, gridY, 376, gridY, '#d5dfec');
+        if (tick !== 0) {
+          context.fillText(format(tick), gridX - 5, 339);
+          context.fillText(format(tick), 59, gridY + 5);
+        }
+      }
+      context.lineWidth = 1.8;
+      line(84, originY, 385, originY, '#465972');
+      line(originX, 319, originX, 28, '#465972');
+      line(378, originY - 4, 385, originY, '#465972');
+      line(378, originY + 4, 385, originY, '#465972');
+      line(originX - 4, 35, originX, 28, '#465972');
+      line(originX + 4, 35, originX, 28, '#465972');
+      context.fillText('Re', 391, originY + 5);
+      context.fillText('Im', originX + 8, 30);
+      if (mirror.checked && b !== 0) {
+        context.setLineDash([4, 4]);
+        line(x, y, x, reflectedY, '#7a4d8e');
+        context.setLineDash([]);
+        point(x, reflectedY, 'z̄', '#793f86', true);
+      }
+      point(x, y, mirror.checked && b === 0 ? 'z = z̄' : 'z', '#205bb3');
+    }
+
+    for (const slider of [real, imag]) {
+      slider.addEventListener('input', draw);
+    }
+    mirror.addEventListener('change', draw);
+    reset.addEventListener('click', () => {
+      real.value = 2;
+      imag.value = 3;
+      mirror.checked = true;
+      draw();
+    });
+    draw();
+    plot.hidden = false;
+    document.querySelector('#prediction').hidden = false;
+    document.querySelector('#controls').hidden = false;
+  }
+</script>
+</body>
+</html>
