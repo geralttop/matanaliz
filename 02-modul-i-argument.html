@@ -83,6 +83,13 @@
     figure .plot { width: 16rem; }
   }
   .lesson-nav { display: flex; flex-wrap: wrap; gap: .65rem 1.5rem; margin: 1.2rem .2rem; }
+  .quadrant-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin: 1rem 0; }
+  .quadrant { margin: 0; padding: .65rem; border: 1px solid var(--line); border-radius: .65rem; }
+  .quadrant canvas { display: block; width: 100%; max-width: 19rem; height: auto; margin: .4rem auto; }
+  .quadrant figcaption { color: var(--dim); font-size: .92rem; }
+  .quadrant figcaption strong { display: block; color: #16253b; }
+  @media (max-width: 36rem) { .quadrant-grid { grid-template-columns: 1fr; } }
+  @media print { .quadrant-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .quadrant { break-inside: avoid; } }
 </style>
 </head>
 <body>
@@ -138,12 +145,27 @@
   <h2>Как найти аргумент по координатам</h2>
   <p>Если точка лежит в одной из четырёх четвертей, начни с <strong>острого угла</strong> <i>α</i> между стрелкой и ближайшим направлением горизонтальной оси. У прямоугольного треугольника противолежащий катет равен |<i>b</i>|, прилежащий — |<i>a</i>|. Их отношение равно тангенсу <i>α</i>. Арктангенс возвращает угол по известному тангенсу.</p>
   <p class="formula"><i>α</i> = arctg(|<i>b</i>| / |<i>a</i>|), где <i>a</i> ≠ 0 и <i>b</i> ≠ 0.</p>
-  <ul>
-    <li><strong>I четверть</strong> (<i>a</i> &gt; 0, <i>b</i> &gt; 0) — Arg&nbsp;<i>z</i> = <i>α</i>.</li>
-    <li><strong>II четверть</strong> (<i>a</i> &lt; 0, <i>b</i> &gt; 0) — до половины оборота не хватает <i>α</i>, поэтому угол равен π − <i>α</i>.</li>
-    <li><strong>III четверть</strong> (<i>a</i> &lt; 0, <i>b</i> &lt; 0) — по часовой стрелке до отрицательной оси было бы −π, а точка встречается раньше. Угол равен −π + <i>α</i>.</li>
-    <li><strong>IV четверть</strong> (<i>a</i> &gt; 0, <i>b</i> &lt; 0) — Arg&nbsp;<i>z</i> = −<i>α</i>.</li>
-  </ul>
+  <h3 id="quadrants">Один острый угол в четырёх четвертях</h3>
+  <p>Сравни четыре точки с координатами ±1. У каждой острый угол с ближайшим горизонтальным лучом равен 45° (π/4). <strong>Пунктир</strong> показывает этот угол <i>α</i>. <strong>Сплошная дуга со стрелкой</strong> показывает поворот <i>φ</i> = Arg&nbsp;<i>z</i>. Проследи его от луча, который смотрит вправо, до синей стрелки <i>z</i>. В верхней половине поворот идёт против часовой стрелки, в нижней — по часовой.</p>
+  <div class="quadrant-grid">
+    <figure class="quadrant">
+      <figcaption><strong>I четверть · (1, 1)</strong> От правого луча поднимаемся на 45°. Поэтому <i>φ</i> = <i>α</i> = 45° = π/4.</figcaption>
+      <canvas data-arg-x="1" data-arg-y="1" width="560" height="400" role="img" aria-label="Дуги углов альфа и фи лежат между правым лучом и точкой в первой четверти." hidden></canvas>
+    </figure>
+    <figure class="quadrant">
+      <figcaption><strong>II четверть · (−1, 1)</strong> До левого луча было бы 180°. Встречаем точку на 45° раньше. Поэтому <i>φ</i> = π − <i>α</i> = 135° = 3π/4.</figcaption>
+      <canvas data-arg-x="-1" data-arg-y="1" width="560" height="400" role="img" aria-label="Сплошная дуга идёт от правого луча против часовой стрелки до точки. Пунктир занимает последние 45 градусов до левого луча." hidden></canvas>
+    </figure>
+    <figure class="quadrant">
+      <figcaption><strong>III четверть · (−1, −1)</strong> До левого луча по часовой было бы −180°. Поворачиваем на 45° меньше по величине. Поэтому <i>φ</i> = −π + <i>α</i> = −135° = −3π/4.</figcaption>
+      <canvas data-arg-x="-1" data-arg-y="-1" width="560" height="400" role="img" aria-label="Сплошная дуга идёт от правого луча по часовой стрелке до точки. Пунктир занимает оставшиеся 45 градусов до левого луча." hidden></canvas>
+    </figure>
+    <figure class="quadrant">
+      <figcaption><strong>IV четверть · (1, −1)</strong> От правого луча опускаемся на 45°. Поэтому <i>φ</i> = −<i>α</i> = −45° = −π/4.</figcaption>
+      <canvas data-arg-x="1" data-arg-y="-1" width="560" height="400" role="img" aria-label="Дуги углов альфа и фи лежат между правым лучом и точкой в четвёртой четверти. Стрелка фи идёт по часовой." hidden></canvas>
+    </figure>
+  </div>
+  <p class="note">В III четверти к той же точке можно прийти поворотом против часовой стрелки на 225°. Это тоже аргумент. Главный аргумент должен лежать в промежутке (−180°, 180°], поэтому вычитаем полный оборот: 225° − 360° = −135°.</p>
   <p><strong>На осях</strong> угол читается с рисунка. Справа — 0, сверху — π/2, слева — π, снизу — −π/2. Проверь оси до вычисления отношения катетов: на вертикальной оси <i>a</i> = 0.</p>
   <h3>Типовая задача</h3>
   <p>Найдём модуль и все аргументы числа <i>z</i> = −1 + <i>i</i>√3.</p>
@@ -314,6 +336,77 @@ if (ctx) {
     const angleText = a === 0 || b === 0 ? 'равен ' + axisAngle : 'примерно ' + format(angle) + ' рад';
     return coordinate + 'Модуль равен ' + format(Math.hypot(a, b)) + ', главный аргумент ' + angleText + '.';
   });
+}
+
+for (const diagram of document.querySelectorAll('[data-arg-x]')) {
+  const drawing = diagram.getContext('2d');
+  if (!drawing) continue;
+
+  drawing.scale(2, 2);
+  const x = Number(diagram.dataset.argX);
+  const y = Number(diagram.dataset.argY);
+  const phi = Math.atan2(y, x);
+  const reference = x > 0 ? 0 : y * Math.PI;
+  const origin = [140, 100];
+  const point = (radius, angle) => [origin[0] + radius * Math.cos(angle), origin[1] - radius * Math.sin(angle)];
+
+  function segment(from, to, color, width) {
+    drawing.beginPath();
+    drawing.strokeStyle = color;
+    drawing.lineWidth = width;
+    drawing.moveTo(...from);
+    drawing.lineTo(...to);
+    drawing.stroke();
+  }
+
+  function arc(radius, start, end, color, dashed = false) {
+    drawing.beginPath();
+    drawing.strokeStyle = color;
+    drawing.lineWidth = 2.5;
+    drawing.setLineDash(dashed ? [4, 3] : []);
+    drawing.arc(...origin, radius, -start, -end, end > start);
+    drawing.stroke();
+    drawing.setLineDash([]);
+  }
+
+  function printLabel(text, [px, py], color) {
+    drawing.font = 'bold 15px system-ui';
+    drawing.fillStyle = color;
+    drawing.fillText(text, px, py);
+  }
+
+  const axis = '#52657e';
+  const blue = '#205bb3';
+  const purple = '#733a85';
+  const orange = '#a14e12';
+  drawing.fillStyle = '#f4f8fd';
+  drawing.fillRect(0, 0, 280, 200);
+  segment([21, 100], [250, 100], axis, 1.4);
+  segment(origin, [250, 100], axis, 2.4);
+  segment([140, 181], [140, 19], axis, 1.4);
+  segment([243, 96], [250, 100], axis, 1.5);
+  segment([243, 104], [250, 100], axis, 1.5);
+  printLabel('Re', [253, 105], axis);
+  printLabel('Im', [145, 24], axis);
+
+  const tip = point(99, phi);
+  segment(origin, tip, blue, 2.7);
+  for (const offset of [-0.42, 0.42]) {
+    segment(tip, [tip[0] - 11 * Math.cos(phi + offset), tip[1] + 11 * Math.sin(phi + offset)], blue, 2.7);
+  }
+  printLabel('z', point(115, phi), blue);
+  arc(37, reference, phi, purple, true);
+  const [alphaX, alphaY] = point(49, (reference + phi) / 2);
+  printLabel('α', [alphaX - 4, alphaY + 5], purple);
+  arc(65, 0, phi, orange);
+  const arcTip = point(65, phi);
+  const reverseTangent = -phi - Math.sign(phi) * Math.PI / 2 + Math.PI;
+  for (const offset of [-0.45, 0.45]) {
+    segment(arcTip, [arcTip[0] + 10 * Math.cos(reverseTangent + offset), arcTip[1] + 10 * Math.sin(reverseTangent + offset)], orange, 2.5);
+  }
+  const [phiX, phiY] = point(80, phi / 2);
+  printLabel('φ', [phiX - 4, phiY + 5], orange);
+  diagram.hidden = false;
 }
 </script>
 </body>

@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Как читать предел по графику, сравнивать подход слева и справа и раскрывать простые неопределённости.">
+<title>Предел функции · Лекция 6</title>
+<style>
+  :root {
+    color-scheme: light;
+    font: 17px/1.65 system-ui, sans-serif;
+    color: #16253b;
+    background: #f3f6fb;
+    --navy: #10243f;
+    --blue: #205bb3;
+    --mint: #aef6df;
+    --dim: #465972;
+    --line: #d5dfec;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-padding-top: 1rem; }
+  body { margin: 0; }
+  a { color: #174a96; text-underline-offset: .2em; }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+  .wrap { width: min(69rem, 100% - 2.4rem); margin-inline: auto; }
+  .hero { color: white; background: var(--navy); padding: 1.2rem 0 2.8rem; }
+  .hero a { color: #dbeaff; }
+  .hero a:focus-visible { outline-color: var(--mint); }
+  .hero-grid { display: grid; grid-template-columns: 1.75fr 1fr; gap: 2rem; align-items: end; margin-top: 2rem; }
+  .eyebrow { color: var(--mint); font-size: .88rem; font-weight: 700; }
+  h1, h2 { font-family: Georgia, serif; line-height: 1.13; }
+  h1 { font-size: clamp(2.3rem, 7vw, 4.3rem); margin: .55rem 0 .85rem; }
+  h2 { font-size: clamp(1.65rem, 4vw, 2.25rem); margin: 0 0 1rem; }
+  h3 { font-size: 1.1rem; margin: 1.5rem 0 .55rem; line-height: 1.35; }
+  p, ul, ol { margin: .7rem 0; }
+  .intro { color: #dce8f7; max-width: 37rem; }
+  .opening { display: grid; gap: .3rem; border-left: 2px solid var(--mint); padding: .45rem 0 .45rem 1.15rem; }
+  .opening strong { font: 2rem/1.25 Georgia, serif; }
+  .opening span { font-size: .93rem; color: #dce8f7; }
+  .layout { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: clamp(1.3rem, 4vw, 3rem); padding-block: 2rem 3rem; }
+  nav { align-self: start; position: sticky; top: 1rem; font-size: .93rem; }
+  nav ul { list-style: none; padding: 0; display: grid; gap: .55rem; }
+  nav a { display: inline-block; padding-block: .12rem; }
+  section { background: #fff; border: 1px solid var(--line); border-radius: .9rem; padding: clamp(1rem, 4vw, 2rem); margin-bottom: 1.2rem; }
+  section > :last-child { margin-bottom: 0; }
+  .formula { padding: .6rem .85rem; background: #edf3fb; border-radius: .4rem; overflow-x: auto; }
+  math { font-size: 1.18em; }
+  math[display="block"] { margin: .2rem 0; }
+  .note { border-left: .2rem solid #00856e; padding: .35rem .8rem; background: #eaf8f3; }
+  .plot-card { margin: 1.1rem 0; padding: .85rem; border: 1px solid var(--line); border-radius: .7rem; }
+  .plot { display: block; width: min(100%, 29rem); height: auto; margin-inline: auto; }
+  .plot-card figcaption { color: var(--dim); font-size: .92rem; margin-top: .5rem; }
+  .controls { display: grid; gap: .5rem; max-width: 29rem; margin-inline: auto; }
+  .controls label { font-size: .94rem; }
+  .range { display: grid; grid-template-columns: 3.1rem minmax(0, 1fr); align-items: center; gap: .5rem; }
+  input { accent-color: var(--blue); }
+  button { font: inherit; font-size: .9rem; justify-self: start; background: #edf3fb; color: #174a96; padding: .3rem .65rem; border: 1px solid #9eb2cc; border-radius: .35rem; cursor: pointer; }
+  .steps { padding-left: 1.45rem; }
+  .steps li + li { margin-top: .9rem; }
+  .steps li::marker { color: #174a96; font-weight: 700; }
+  details { border: 1px solid var(--line); border-radius: .45rem; padding: .65rem .85rem; margin-top: .7rem; }
+  summary { color: #174a96; font-weight: 650; cursor: pointer; }
+  .source { margin-inline: .2rem; color: var(--dim); font-size: .9rem; }
+  @media (max-width: 45rem) {
+    .hero-grid, .layout { grid-template-columns: 1fr; }
+    .hero-grid { gap: 1rem; }
+    nav { position: static; }
+    nav ul { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
+  }
+  @media print {
+    :root { font-size: 11pt; background: #fff; }
+    .wrap { width: 100%; }
+    .hero, section { background: #fff; color: #000; }
+    .hero { padding: 0 0 .5rem; }
+    .hero-grid { display: block; margin: 0; }
+    .hero a, nav, .controls, .skip-print { display: none !important; }
+    .hero span, .hero .intro { color: #000; }
+    .layout { display: block; padding: 0; }
+    section { padding: .5rem 0; border: none; }
+    h2, h3 { break-after: avoid; }
+    .formula, figure { break-inside: avoid; }
+    figure .plot { width: 16rem; }
+  }
+  .lesson-nav { display: flex; flex-wrap: wrap; gap: .65rem 1.5rem; margin: 1.2rem .2rem; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <a href="index.html">Все лекции</a>
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Лекция 6 · Предел и непрерывность</span>
+        <h1>Предел функции</h1>
+        <p class="intro">Как читать предел по графику, сравнивать подход слева и справа и раскрывать простые неопределённости.</p>
+      </div>
+      <div class="opening"><strong>(<i>x</i>² − 4)/(<i>x</i> − 2)</strong><span>К чему стремится дробь, когда x приближается к 2?</span></div>
+    </div>
+  </div>
+</header>
+<div class="layout wrap">
+  <nav aria-label="Оглавление">
+    <strong>В этой лекции</strong>
+    <ul>
+      <li><a href="#point">Предел на графике</a></li>
+      <li><a href="#definition">Определение и две стороны</a></li>
+      <li><a href="#methods">Приёмы вычисления</a></li>
+      <li><a href="#infinity">Предел на бесконечности</a></li>
+      <li><a href="#practice">Задачи для тетради</a></li>
+    </ul>
+  </nav>
+  <main>
+<section id="point">
+  <h2>К чему приближается график у дырки</h2>
+  <p>Возьмём функцию <i>f</i>(<i>x</i>) = (<i>x</i>² − 4)/(<i>x</i> − 2). Число <i>x</i> — вход, <i>f</i>(<i>x</i>) — значение функции. При <i>x</i> = 2 знаменатель равен нулю, поэтому в этой точке исходная дробь не определена. Посмотрим, что происходит при приближении к 2.</p>
+  <p>Числитель раскладывается как разность квадратов: <i>x</i>² − 4 = (<i>x</i> − 2)(<i>x</i> + 2). При <i>x</i> ≠ 2 общий множитель ненулевой, поэтому его можно сократить. Для всех таких <i>x</i> дробь равна <i>x</i> + 2. На графике это прямая с выколотой точкой (2, 4).</p>
+  <ul>
+    <li>Слева: при <i>x</i> = 1,9 значение равно 3,9, при <i>x</i> = 1,99 — 3,99.</li>
+    <li>Справа: при <i>x</i> = 2,1 значение равно 4,1, при <i>x</i> = 2,01 — 4,01.</li>
+  </ul>
+  <p>С обеих сторон значения приближаются к 4. Запишем это так:</p>
+  <div class="formula"><math display="block"><munder><mi>lim</mi><mrow><mi>x</mi><mo>→</mo><mn>2</mn></mrow></munder><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn></mrow><mrow><mi>x</mi><mo>−</mo><mn>2</mn></mrow></mfrac><mo>=</mo><mn>4</mn></math></div>
+  <figure class="plot-card">
+    <canvas class="plot" id="plot" width="840" height="560" role="img" aria-label="График функции с выколотой точкой и приближением с обеих сторон" hidden></canvas>
+    <div class="controls" id="controls" hidden>
+      <label for="parameter">Расстояние <i>h</i> до 2 = <output id="parameter-value" for="parameter">0,8</output></label>
+      <input id="parameter" type="range" min="5" max="100" step="5" value="80">
+      <button id="reset" type="button">Вернуть <i>h</i> = 0,8</button>
+    </div>
+    <figcaption><strong id="readout">Слева f(1,2) = 3,2. Справа f(2,8) = 4,8.</strong> Уменьшай расстояние <i>h</i>. Точки идут к выколотой точке с двух сторон. В самой точке <i>x</i> = 2 дробь по-прежнему не определена.</figcaption>
+  </figure>
+</section>
+<section id="definition">
+  <h2>Что значит «достаточно близко»</h2>
+  <p>В лекции о последовательностях точность <i>ε</i> задавала полосу допустимых значений, а номер <i>N</i> говорил, как далеко уйти по списку. Здесь тоже выбираем полосу вокруг предполагаемого предела <i>L</i>, но вместо номера ищем расстояние <i>δ</i> от <i>x</i> до точки <i>a</i>. Буква <i>δ</i> читается «дельта».</p>
+  <p class="note"><strong>Определение.</strong> Предел функции при <i>x</i> → <i>a</i> равен <i>L</i>, если для каждого <i>ε</i> &gt; 0 можно выбрать <i>δ</i> &gt; 0 так, что для всех <i>x</i> из области определения с 0 &lt; |<i>x</i> − <i>a</i>| &lt; <i>δ</i> выполняется |<i>f</i>(<i>x</i>) − <i>L</i>| &lt; <i>ε</i>. Здесь рассматриваем точку, к которой можно подходить из области определения с обеих сторон.</p>
+  <p>Неравенство 0 &lt; |<i>x</i> − <i>a</i>| исключает саму точку <i>a</i>. В примере после сокращения получаем |<i>f</i>(<i>x</i>) − 4| = |<i>x</i> + 2 − 4| = |<i>x</i> − 2| при <i>x</i> ≠ 2. Поэтому для любого <i>ε</i> достаточно взять <i>δ</i> = <i>ε</i>. Например, если значения должны отличаться от 4 меньше чем на 0,01, берём <i>x</i> на расстоянии меньше 0,01 от 2.</p>
+  <h3>Когда подход слева и справа даёт разные числа</h3>
+  <p><strong>Левый предел</strong> учитывает только <i>x</i> &lt; <i>a</i>, <strong>правый</strong> — только <i>x</i> &gt; <i>a</i>. Если область определения подходит к <i>a</i> с обеих сторон, конечный двусторонний предел существует ровно тогда, когда оба односторонних предела существуют и совпадают.</p>
+  <p>У функции |<i>x</i>|/<i>x</i> для отрицательных <i>x</i> имеем |<i>x</i>| = −<i>x</i>, поэтому дробь равна −1. Для положительных она равна 1. Значит, при подходе к 0 левый предел равен −1, правый — 1. Двустороннего предела нет.</p>
+</section>
+<section id="methods">
+  <h2>Как выбрать первый шаг</h2>
+  <ol class="steps">
+    <li><strong>Попробуй подставить.</strong> Для многочленов и их частных, у которых знаменатель при подстановке ненулевой, это даёт предел. Например, при <i>x</i> → 2 дробь (<i>x</i> + 3)/(<i>x</i> + 1) стремится к 5/3.</li>
+    <li><strong>Если оба выражения стремятся к нулю, ищи преобразование.</strong> Запись «0/0» означает, что правило предела частного здесь неприменимо. Для дробей из многочленов ищи общий множитель, как в первом примере. Если разность содержит корень, полезно домножить числитель и знаменатель на сумму с тем же корнем.</li>
+    <li><strong>Проверь обе стороны, если есть модуль или разные формулы.</strong> Замени модуль выражением с правильным знаком на каждой стороне. Затем вычисли левый и правый пределы отдельно.</li>
+  </ol>
+  <h3>Пример с корнем</h3>
+  <p>Найдём предел (√(<i>x</i> + 1) − 1)/<i>x</i> при <i>x</i> → 0. При прямой подстановке и числитель, и знаменатель обращаются в ноль. Возле 0 выражение под корнем положительно. При <i>x</i> ≠ 0 умножаем обе части дроби на ненулевое √(<i>x</i> + 1) + 1.</p>
+  <p class="formula">(√(<i>x</i> + 1) − 1) · (√(<i>x</i> + 1) + 1) = (<i>x</i> + 1) − 1 = <i>x</i>.</p>
+  <p>В новой дроби сокращаем <i>x</i> и получаем 1/(√(<i>x</i> + 1) + 1). При <i>x</i> → 0 знаменатель стремится к 2, поэтому предел равен 1/2.</p>
+</section>
+<section id="infinity">
+  <h2>Что значит предел на бесконечности</h2>
+  <p>Запись <i>x</i> → +∞ означает, что <i>x</i> становится больше любого заданного порога. Для конечного предела <i>L</i> требуется, чтобы при любой <i>ε</i> &gt; 0 нашёлся порог, после которого все значения функции отличаются от <i>L</i> меньше чем на <i>ε</i>. При <i>x</i> → −∞ ищем такой порог влево, чтобы условие выполнялось для всех достаточно отрицательных <i>x</i>.</p>
+  <p>Например, при <i>x</i> → +∞ дробь (4<i>x</i> − 1)/(2<i>x</i> + 3) стремится к 2. Делим числитель и знаменатель на ненулевое <i>x</i>, получаем (4 − 1/<i>x</i>)/(2 + 3/<i>x</i>). Слагаемые с 1/<i>x</i> стремятся к нулю, предел знаменателя равен 2.</p>
+  <p>Запись <i>f</i>(<i>x</i>) → +∞ описывает рост <em>значений</em> функции. Например, при <i>x</i> → 0 с любой стороны 1/<i>x</i>² становится больше любого <i>M</i> &gt; 0. Достаточно потребовать 0 &lt; |<i>x</i>| &lt; 1/√<i>M</i>. В этом примере <i>x</i> приближается к конечной точке, а значения растут без границы.</p>
+</section>
+<section id="practice">
+  <h2>Задачи для тетради</h2>
+  <p>Для каждого предела укажи, с чего начал и почему это допустимо. При сокращении отметь, какие значения <i>x</i> исключены.</p>
+  <ol class="steps">
+    <li>Найди предел 3<i>x</i> − 1 при <i>x</i> → 2 подстановкой.</li>
+    <li>Найди предел (<i>x</i>² + 1)/(<i>x</i> + 3) при <i>x</i> → 1.</li>
+    <li>Найди предел (<i>x</i>² − 9)/(<i>x</i> − 3) при <i>x</i> → 3. Укажи координаты выколотой точки.</li>
+    <li>Найди предел (<i>x</i>² − 5<i>x</i> + 6)/(<i>x</i> − 2) при <i>x</i> → 2.</li>
+    <li>Найди предел (√(<i>x</i> + 4) − 2)/<i>x</i> при <i>x</i> → 0.</li>
+    <li>Найди левый и правый пределы |<i>x</i> − 1|/(<i>x</i> − 1) при <i>x</i> → 1. Есть ли двусторонний предел?</li>
+    <li>Пусть <i>f</i>(<i>x</i>) = <i>x</i> + 1 при <i>x</i> &lt; 0, <i>f</i>(0) = 8 и <i>f</i>(<i>x</i>) = 1 − <i>x</i> при <i>x</i> &gt; 0. Найди оба односторонних предела и двусторонний предел при <i>x</i> → 0.</li>
+    <li>Для <i>f</i>(<i>x</i>) = 3<i>x</i> + 1 при <i>x</i> → 2 выбери <i>δ</i> для произвольного <i>ε</i> &gt; 0. Начни с вычисления |<i>f</i>(<i>x</i>) − 7|.</li>
+    <li>Найди предел (5<i>x</i> + 2)/(2<i>x</i> − 7) при <i>x</i> → +∞.</li>
+    <li>Найди предел (3<i>x</i> − 1)/(<i>x</i>² + 2) при <i>x</i> → −∞.</li>
+    <li>Найди односторонние пределы 1/<i>x</i> при <i>x</i> → 0. Учитывай знак дроби.</li>
+    <li>Найди предел (<i>x</i>² − 1)/|<i>x</i> − 1| при <i>x</i> → 1 или объясни, почему предела нет.</li>
+  </ol>
+  <details><summary>Подсказки к № 5 и № 12</summary><p>№ 5. Домножь дробь на (√(<i>x</i> + 4) + 2)/(√(<i>x</i> + 4) + 2). № 12. Разложи числитель на два множителя и посмотри отдельно, чему равно (<i>x</i> − 1)/|<i>x</i> − 1| по разные стороны от 1.</p></details>
+  <details><summary>Ответы для сверки</summary><ol class="steps">
+    <li>5.</li><li>1/2.</li><li>6, выколота точка (3, 6).</li><li>−1.</li><li>1/4.</li><li>Слева −1, справа 1, двустороннего предела нет.</li><li>Оба односторонних предела равны 1, двусторонний тоже 1.</li><li>Подойдёт <i>δ</i> = <i>ε</i>/3.</li><li>5/2.</li><li>0.</li><li>Слева −∞, справа +∞.</li><li>Слева −2, справа 2, двустороннего предела нет.</li>
+  </ol></details>
+  <h3>Устная проверка</h3>
+  <ul><li>Почему функция с выколотой точкой может иметь предел в этой точке?</li><li>Что контролируют <i>ε</i> и <i>δ</i>? Почему нельзя считать «0/0» результатом вычисления?</li></ul>
+</section>
+    <p class="source">По программе БГУИР для ПИ, блок «Предел и непрерывность».</p>
+    <p class="lesson-nav"><a href="05-predel-posledovatelnosti.html">Лекция 5. Предел последовательности</a></p>
+  </main>
+</div>
+<script>
+const plot = document.querySelector('#plot');
+const ctx = plot.getContext('2d');
+if (ctx) {
+  const parameter = document.querySelector('#parameter');
+  const output = document.querySelector('#parameter-value');
+  const readout = document.querySelector('#readout');
+  const blue = '#205bb3';
+  const teal = '#087861';
+  const amber = '#a14e12';
+  const ink = '#465972';
+  const surface = '#f4f8fd';
+  const format = value => new Intl.NumberFormat('ru', {maximumFractionDigits: 3}).format(value).replace('-', '−');
+
+  ctx.scale(2, 2);
+
+  function line(x1, y1, x2, y2, color = ink, width = 1, dashed = false) {
+    ctx.beginPath();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.setLineDash(dashed ? [5, 4] : []);
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  function label(text, x, y, color = ink) {
+    ctx.fillStyle = color;
+    ctx.font = 'bold 15px system-ui';
+    ctx.fillText(text, x, y);
+  }
+
+  function dot(x, y, color, radius = 5, hollow = false) {
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, 2 * Math.PI);
+    ctx.fillStyle = hollow ? surface : color;
+    ctx.fill();
+    if (hollow) {
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+  }
+
+  function render() {
+    ctx.fillStyle = surface;
+    ctx.fillRect(0, 0, 420, 280);
+    const description = draw(Number(parameter.value));
+    readout.textContent = description;
+    plot.setAttribute('aria-label', description);
+  }
+
+  function draw(hundredths) {
+    const h = hundredths / 100;
+    const x = value => 216 + (value - 2) * 102;
+    const y = value => 137 - (value - 4) * 71;
+    output.value = format(h);
+    for (const tick of [1, 2, 3]) {
+      line(x(tick), 35, x(tick), 243, '#d5dfec');
+      label(format(tick), x(tick) - 5, 263);
+    }
+    for (const tick of [3, 4, 5]) {
+      line(56, y(tick), 370, y(tick), '#d5dfec');
+      label(format(tick), 32, y(tick) + 5);
+    }
+    line(56, 243, 376, 243);
+    line(56, 243, 56, 32);
+    label('x', 385, 246);
+    label('f(x)', 28, 25);
+    line(56, y(4), x(2), y(4), ink, 1.3, true);
+    line(x(2), y(4), x(2), 243, ink, 1.3, true);
+    line(x(0.64), y(2.64), x(3.36), y(5.36), blue, 2.4);
+
+    const close = h < 0.12;
+    for (const [index, sign] of [-1, 1].entries()) {
+      const from = 2 + sign * h;
+      const to = 4 + sign * h;
+      const color = index === 0 ? amber : teal;
+      line(x(from), y(to), x(from), 243, color, 1, true);
+      dot(x(from), y(to), color, close ? 4 : 5);
+      label(index === 0 ? 'слева' : 'справа', x(from) + (index === 0 ? -49 : 9), y(to) + (index === 0 ? 16 : -10), color);
+    }
+    dot(x(2), y(4), blue, 6, true);
+    return 'Слева f(' + format(2 - h) + ') = ' + format(4 - h) + '. Справа f(' + format(2 + h) + ') = ' + format(4 + h) + '. Точка (2; 4) выколота.';
+  }
+
+  parameter.addEventListener('input', render);
+  document.querySelector('#reset').addEventListener('click', () => {
+    parameter.value = parameter.defaultValue;
+    render();
+  });
+  render();
+  plot.hidden = false;
+  document.querySelector('#controls').hidden = false;
+}
+</script>
+</body>
+</html>

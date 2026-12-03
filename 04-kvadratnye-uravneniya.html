@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Как получить корни, когда дискриминант отрицательный или комплексный.">
+<title>Квадратные уравнения · Лекция 4</title>
+<style>
+  :root {
+    color-scheme: light;
+    font: 17px/1.65 system-ui, sans-serif;
+    color: #16253b;
+    background: #f3f6fb;
+    --navy: #10243f;
+    --blue: #205bb3;
+    --mint: #aef6df;
+    --dim: #465972;
+    --line: #d5dfec;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-padding-top: 1rem; }
+  body { margin: 0; }
+  a { color: #174a96; text-underline-offset: .2em; }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+  .wrap { width: min(69rem, 100% - 2.4rem); margin-inline: auto; }
+  .hero { color: white; background: var(--navy); padding: 1.2rem 0 2.8rem; }
+  .hero a { color: #dbeaff; }
+  .hero a:focus-visible { outline-color: var(--mint); }
+  .hero-grid { display: grid; grid-template-columns: 1.75fr 1fr; gap: 2rem; align-items: end; margin-top: 2rem; }
+  .eyebrow { color: var(--mint); font-size: .88rem; font-weight: 700; }
+  h1, h2 { font-family: Georgia, serif; line-height: 1.13; }
+  h1 { font-size: clamp(2.3rem, 7vw, 4.3rem); margin: .55rem 0 .85rem; }
+  h2 { font-size: clamp(1.65rem, 4vw, 2.25rem); margin: 0 0 1rem; }
+  h3 { font-size: 1.1rem; margin: 1.5rem 0 .55rem; line-height: 1.35; }
+  p, ul, ol { margin: .7rem 0; }
+  .intro { color: #dce8f7; max-width: 37rem; }
+  .opening { display: grid; gap: .3rem; border-left: 2px solid var(--mint); padding: .45rem 0 .45rem 1.15rem; }
+  .opening strong { font: 2rem/1.25 Georgia, serif; }
+  .opening span { font-size: .93rem; color: #dce8f7; }
+  .layout { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: clamp(1.3rem, 4vw, 3rem); padding-block: 2rem 3rem; }
+  nav { align-self: start; position: sticky; top: 1rem; font-size: .93rem; }
+  nav ul { list-style: none; padding: 0; display: grid; gap: .55rem; }
+  nav a { display: inline-block; padding-block: .12rem; }
+  section { background: #fff; border: 1px solid var(--line); border-radius: .9rem; padding: clamp(1rem, 4vw, 2rem); margin-bottom: 1.2rem; }
+  section > :last-child { margin-bottom: 0; }
+  .formula { padding: .6rem .85rem; background: #edf3fb; border-radius: .4rem; overflow-x: auto; }
+  math { font-size: 1.18em; }
+  math[display="block"] { margin: .2rem 0; }
+  .note { border-left: .2rem solid #00856e; padding: .35rem .8rem; background: #eaf8f3; }
+  .plot-card { margin: 1.1rem 0; padding: .85rem; border: 1px solid var(--line); border-radius: .7rem; }
+  .plot { display: block; width: min(100%, 29rem); height: auto; margin-inline: auto; }
+  .plot-card figcaption { color: var(--dim); font-size: .92rem; margin-top: .5rem; }
+  .controls { display: grid; gap: .5rem; max-width: 29rem; margin-inline: auto; }
+  .controls label { font-size: .94rem; }
+  .range { display: grid; grid-template-columns: 3.1rem minmax(0, 1fr); align-items: center; gap: .5rem; }
+  input { accent-color: var(--blue); }
+  button { font: inherit; font-size: .9rem; justify-self: start; background: #edf3fb; color: #174a96; padding: .3rem .65rem; border: 1px solid #9eb2cc; border-radius: .35rem; cursor: pointer; }
+  .steps { padding-left: 1.45rem; }
+  .steps li + li { margin-top: .9rem; }
+  .steps li::marker { color: #174a96; font-weight: 700; }
+  details { border: 1px solid var(--line); border-radius: .45rem; padding: .65rem .85rem; margin-top: .7rem; }
+  summary { color: #174a96; font-weight: 650; cursor: pointer; }
+  .source { margin-inline: .2rem; color: var(--dim); font-size: .9rem; }
+  @media (max-width: 45rem) {
+    .hero-grid, .layout { grid-template-columns: 1fr; }
+    .hero-grid { gap: 1rem; }
+    nav { position: static; }
+    nav ul { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
+  }
+  @media print {
+    :root { font-size: 11pt; background: #fff; }
+    .wrap { width: 100%; }
+    .hero, section { background: #fff; color: #000; }
+    .hero { padding: 0 0 .5rem; }
+    .hero-grid { display: block; margin: 0; }
+    .hero a, nav, .controls, .skip-print { display: none !important; }
+    .hero span, .hero .intro { color: #000; }
+    .layout { display: block; padding: 0; }
+    section { padding: .5rem 0; border: none; }
+    h2, h3 { break-after: avoid; }
+    .formula, figure { break-inside: avoid; }
+    figure .plot { width: 16rem; }
+  }
+  .lesson-nav { display: flex; flex-wrap: wrap; gap: .65rem 1.5rem; margin: 1.2rem .2rem; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <a href="index.html">Все лекции</a>
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Лекция 4 · Комплексные числа</span>
+        <h1>Квадратные уравнения</h1>
+        <p class="intro">Как получить корни, когда дискриминант отрицательный или комплексный.</p>
+      </div>
+      <div class="opening"><strong><i>z</i>² = −9</strong><span>Какие два числа дают −9 в квадрате?</span></div>
+    </div>
+  </div>
+</header>
+<div class="layout wrap">
+  <nav aria-label="Оглавление">
+    <strong>В этой лекции</strong>
+    <ul>
+      <li><a href="#square">Квадратный корень</a></li>
+      <li><a href="#discriminant">Дискриминант</a></li>
+      <li><a href="#example">Разбор уравнения</a></li>
+      <li><a href="#practice">Задачи для тетради</a></li>
+    </ul>
+  </nav>
+  <main>
+<section id="square">
+  <h2>Два числа, у которых квадрат равен −9</h2>
+  <p>Начнём с уравнения <i>z</i>² = −9. В первой лекции мы ввели мнимую единицу <i>i</i> с правилом <i>i</i>² = −1. Значит, (3<i>i</i>)² = 9 · (−1) = −9. У числа −3<i>i</i> тот же квадрат.</p>
+  <p>Почему других решений нет? Перенесём всё влево и разложим разность квадратов: <i>z</i>² − (3<i>i</i>)² = (<i>z</i> − 3<i>i</i>)(<i>z</i> + 3<i>i</i>). Если произведение равно нулю, хотя бы один множитель равен нулю. Иначе можно было бы поделить на первый ненулевой множитель и получить, что второй всё-таки нулевой.</p>
+  <p class="note">Если <i>d</i> &gt; 0, уравнение <i>w</i>² = −<i>d</i> имеет решения <i>w</i> = ±<i>i</i>√<i>d</i>. Символ √<i>d</i> здесь означает обычный положительный вещественный корень.</p>
+</section>
+<section id="discriminant">
+  <h2>Откуда берётся дискриминант</h2>
+  <p>Решаем <i>az</i>² + <i>bz</i> + <i>c</i> = 0 относительно комплексного числа <i>z</i>. Коэффициенты <i>a</i>, <i>b</i> и <i>c</i> заданы, <i>a</i> ≠ 0. Начнём с вещественных коэффициентов.</p>
+  <ol class="steps">
+    <li>Умножаем обе части на ненулевое 4<i>a</i> и переносим постоянный член. Получаем 4<i>a</i>²<i>z</i>² + 4<i>abz</i> = −4<i>ac</i>.</li>
+    <li>Прибавляем <i>b</i>² к обеим частям. Слева теперь квадрат суммы, поскольку удвоенное произведение 2<i>az</i> и <i>b</i> равно 4<i>abz</i>.</li>
+  </ol>
+  <p class="formula">(2<i>az</i> + <i>b</i>)² = <i>b</i>² − 4<i>ac</i> = <i>D</i>.</p>
+  <p>Число <i>D</i> называют <strong>дискриминантом</strong>. Нужно найти число <i>w</i> с квадратом <i>D</i>. Тогда 2<i>az</i> + <i>b</i> равно <i>w</i> или −<i>w</i>. Вычитаем <i>b</i> и делим на 2<i>a</i>.</p>
+  <div class="formula"><math display="block"><mi>z</mi><mo>=</mo><mfrac><mrow><mo>−</mo><mi>b</mi><mo>±</mo><mi>w</mi></mrow><mrow><mn>2</mn><mi>a</mi></mrow></mfrac><mo>,</mo><mspace width="1em"/><msup><mi>w</mi><mn>2</mn></msup><mo>=</mo><mi>D</mi></math></div>
+  <ul>
+    <li><i>D</i> &gt; 0. Берём <i>w</i> = √<i>D</i>. Оба корня вещественные и разные.</li>
+    <li><i>D</i> = 0. Берём <i>w</i> = 0. Оба знака дают одно значение −<i>b</i>/(2<i>a</i>), корень кратности два.</li>
+    <li><i>D</i> &lt; 0. Берём <i>w</i> = <i>i</i>√(−<i>D</i>). При вещественных коэффициентах получаются числа с одинаковой действительной частью и противоположными мнимыми частями, то есть сопряжённая пара.</li>
+  </ul>
+  <figure class="plot-card">
+    <canvas class="plot" id="plot" width="840" height="560" role="img" aria-label="Корни уравнения на комплексной плоскости" hidden></canvas>
+    <div class="controls" id="controls" hidden>
+      <label for="parameter">Свободный член <i>q</i> = <output id="parameter-value" for="parameter">2</output></label>
+      <input id="parameter" type="range" min="-3" max="5" step="0.25" value="2">
+      <button id="reset" type="button">Вернуть <i>q</i> = 2</button>
+    </div>
+    <figcaption><strong id="readout">При q = 2 корни уравнения z² − 2z + q = 0 равны 1 + i и 1 − i.</strong> Центр пары остаётся в точке 1. Предскажи, где окажутся корни при <i>q</i> = 1 и при <i>q</i> = 0, затем проверь.</figcaption>
+  </figure>
+</section>
+<section id="example">
+  <h2>Типовая задача</h2>
+  <p>Решим уравнение 2<i>z</i>² − 4<i>z</i> + 10 = 0. Сначала выпишем <i>a</i> = 2, <i>b</i> = −4, <i>c</i> = 10.</p>
+  <ol class="steps">
+    <li><i>D</i> = (−4)² − 4 · 2 · 10 = 16 − 80 = −64. Знак подсказывает, что появится <i>i</i>.</li>
+    <li><i>w</i> = 8<i>i</i>, поскольку (8<i>i</i>)² = −64. Подставляем: <i>z</i> = (4 ± 8<i>i</i>)/4 = 1 ± 2<i>i</i>. Знаменатель делит обе части числителя.</li>
+    <li>Проверим первый корень. Для <i>z</i> = 1 + 2<i>i</i> получаем <i>z</i>² = −3 + 4<i>i</i>. Тогда 2<i>z</i>² − 4<i>z</i> + 10 = (−6 − 4 + 10) + (8 − 8)<i>i</i> = 0. Второй корень сопряжённый. Сопряжение этой подстановки даёт ноль и для второго корня, потому что коэффициенты вещественные.</li>
+  </ol>
+  <h3>Если коэффициенты комплексные</h3>
+  <p>Вывод через полный квадрат сохраняется. Для комплексного <i>D</i> ищем <i>w</i> из <i>w</i>² = <i>D</i>. Если <i>D</i> ≠ 0, запиши <i>D</i> в показательной форме <i>re</i><sup><i>iφ</i></sup>, где <i>r</i> — его модуль, а <i>φ</i> — один аргумент. По формуле Муавра у корня в квадрате модуль возводится в квадрат, а угол удваивается. Поэтому подойдёт <i>w</i> = √<i>r</i> · <i>e</i><sup><i>iφ</i>/2</sup>. Второй вариант −<i>w</i> повёрнут на π и имеет тот же квадрат. В формуле для <i>z</i> эти два варианта уже учтены знаком ±.</p>
+  <p>Например, у <i>z</i>² − 2<i>z</i> + 1 − 2<i>i</i> = 0 дискриминант равен 8<i>i</i>. Это число с модулем 8 и углом π/2. Делим угол пополам и получаем <i>w</i> = √8 · <i>e</i><sup>π<i>i</i>/4</sup> = 2 + 2<i>i</i>. Тогда <i>z</i> = (2 ± (2 + 2<i>i</i>))/2, то есть корни 2 + <i>i</i> и −<i>i</i>.</p>
+</section>
+<section id="practice">
+  <h2>Задачи для тетради</h2>
+  <p>Там, где требуется решить квадратное уравнение, выпиши дискриминант или покажи, как выделил полный квадрат.</p>
+  <ol class="steps">
+    <li>Реши <i>z</i>² = −16. Проверь оба корня возведением в квадрат.</li>
+    <li>Реши <i>z</i>² + 4 = 0 и нанеси корни на комплексную плоскость.</li>
+    <li>Реши <i>z</i>² − 5<i>z</i> + 6 = 0.</li>
+    <li>Реши <i>z</i>² − 6<i>z</i> + 9 = 0. Укажи кратность корня.</li>
+    <li>Реши <i>z</i>² + 2<i>z</i> + 5 = 0. Проверь подстановкой один из корней.</li>
+    <li>Реши 3<i>z</i>² − 6<i>z</i> + 15 = 0. Раздели уравнение на 3 перед вычислениями.</li>
+    <li>Реши 2<i>z</i>² + 4<i>z</i> + 5 = 0. Оставь корень в точном виде.</li>
+    <li>Подбери вещественное <i>q</i>, чтобы корнем <i>z</i>² − 2<i>z</i> + <i>q</i> = 0 было 1 + 3<i>i</i>. Найди второй корень.</li>
+    <li>Реши <i>w</i>² = 2<i>i</i> через модуль и аргумент.</li>
+    <li>Реши <i>w</i>² = −2<i>i</i>. Покажи, в какой четверти находится корень, полученный делением главного аргумента пополам.</li>
+    <li>Реши <i>z</i>² + 2<i>z</i> + 1 + 2<i>i</i> = 0. Можно опереться на № 10 и выделить полный квадрат.</li>
+    <li>Придумай уравнение с вещественными коэффициентами и старшим коэффициентом 1, у которого корень 2 − 3<i>i</i>. Запиши второй корень и раскрой произведение двух линейных множителей.</li>
+  </ol>
+  <details><summary>Подсказки к № 8 и № 12</summary><p>№ 8. Перепиши левую часть как (<i>z</i> − 1)² + <i>q</i> − 1. № 12. Второй корень сопряжённый. Если корни <i>z</i><sub>1</sub> и <i>z</i><sub>2</sub>, перемножь (<i>z</i> − <i>z</i><sub>1</sub>) и (<i>z</i> − <i>z</i><sub>2</sub>).</p></details>
+  <details><summary>Ответы для сверки</summary><ol class="steps">
+    <li>±4<i>i</i>.</li><li>±2<i>i</i>, точки (0, 2) и (0, −2).</li><li>2 и 3.</li><li>3, кратность два.</li><li>−1 ± 2<i>i</i>.</li><li>1 ± 2<i>i</i>.</li><li>−1 ± <i>i</i>√6/2.</li><li><i>q</i> = 10, второй корень 1 − 3<i>i</i>.</li><li>±(1 + <i>i</i>).</li><li>±(1 − <i>i</i>), корень 1 − <i>i</i> лежит в IV четверти.</li><li>−<i>i</i> и −2 + <i>i</i>.</li><li>Второй корень 2 + 3<i>i</i>. Уравнение <i>z</i>² − 4<i>z</i> + 13 = 0.</li>
+  </ol></details>
+  <h3>Устная проверка</h3>
+  <ul><li>Почему у отрицательного дискриминанта появляется мнимая часть? При каком условии корни образуют сопряжённую пару?</li><li>Почему в формуле корней достаточно найти один квадратный корень из дискриминанта?</li></ul>
+</section>
+    <p class="source">По программе БГУИР для ПИ, блок «Комплексные числа».</p>
+    <p class="lesson-nav"><a href="03-formy-i-muavr.html">Лекция 3. Формы и формула Муавра</a> <a href="05-predel-posledovatelnosti.html">Лекция 5. Предел последовательности</a></p>
+  </main>
+</div>
+<script>
+const plot = document.querySelector('#plot');
+const ctx = plot.getContext('2d');
+if (ctx) {
+  const parameter = document.querySelector('#parameter');
+  const output = document.querySelector('#parameter-value');
+  const readout = document.querySelector('#readout');
+  const blue = '#205bb3';
+  const teal = '#087861';
+  const amber = '#a14e12';
+  const ink = '#465972';
+  const surface = '#f4f8fd';
+  const format = value => new Intl.NumberFormat('ru', {maximumFractionDigits: 3}).format(value).replace('-', '−');
+
+  ctx.scale(2, 2);
+
+  function line(x1, y1, x2, y2, color = ink, width = 1, dashed = false) {
+    ctx.beginPath();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.setLineDash(dashed ? [5, 4] : []);
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  function label(text, x, y, color = ink) {
+    ctx.fillStyle = color;
+    ctx.font = 'bold 15px system-ui';
+    ctx.fillText(text, x, y);
+  }
+
+  function dot(x, y, color, radius = 5, hollow = false) {
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, 2 * Math.PI);
+    ctx.fillStyle = hollow ? surface : color;
+    ctx.fill();
+    if (hollow) {
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+  }
+
+  function render() {
+    ctx.fillStyle = surface;
+    ctx.fillRect(0, 0, 420, 280);
+    const description = draw(Number(parameter.value));
+    readout.textContent = description;
+    plot.setAttribute('aria-label', description);
+  }
+
+  function draw(q) {
+    output.value = format(q);
+    const x = value => 184 + value * 41;
+    const y = value => 138 - value * 41;
+    for (let tick = -2; tick <= 4; tick += 1) {
+      line(x(tick), 37, x(tick), 239, '#d5dfec');
+      label(format(tick), x(tick) - 5, 261);
+    }
+    for (let tick = -2; tick <= 2; tick += 1) {
+      line(86, y(tick), 371, y(tick), '#d5dfec');
+      label(format(tick), 61, y(tick) + 5);
+    }
+    line(86, y(0), 373, y(0), ink, 1.5);
+    line(x(0), 239, x(0), 29, ink, 1.5);
+    label('Re', 380, y(0) + 5);
+    label('Im', x(0) + 8, 27);
+    const distance = Math.sqrt(Math.abs(1 - q));
+    let roots;
+    if (q < 1) {
+      roots = [[1 - distance, 0], [1 + distance, 0]];
+    } else if (q > 1) {
+      roots = [[1, distance], [1, -distance]];
+    } else {
+      roots = [[1, 0]];
+    }
+    if (roots.length === 2) {
+      line(x(roots[0][0]), y(roots[0][1]), x(roots[1][0]), y(roots[1][1]), teal, 1.4, true);
+    }
+    for (const [index, [a, b]] of roots.entries()) {
+      dot(x(a), y(b), blue);
+      label(roots.length === 1 ? 'z₁ = z₂' : index === 0 ? 'z₁' : 'z₂', x(a) + 8, y(b) - 9, blue);
+    }
+    const prefix = 'q = ' + format(q) + ', D = ' + format(4 * (1 - q)) + '. ';
+    if (q === 1) return prefix + 'Двойной корень z = 1.';
+    return prefix + roots.map(([a, b], index) => 'z' + (index === 0 ? '₁' : '₂') + ': (' + format(a) + '; ' + format(b) + ')').join(', ') + '.';
+  }
+
+  parameter.addEventListener('input', render);
+  document.querySelector('#reset').addEventListener('click', () => {
+    parameter.value = parameter.defaultValue;
+    render();
+  });
+  render();
+  plot.hidden = false;
+  document.querySelector('#controls').hidden = false;
+}
+</script>
+</body>
+</html>
