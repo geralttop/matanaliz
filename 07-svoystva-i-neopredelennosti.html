@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Когда предел можно вычислить по частям и какое преобразование выбрать, если вышло 0/0 или ∞ − ∞.">
+<title>Свойства пределов и неопределённости · Лекция 7</title>
+<style>
+  :root {
+    color-scheme: light;
+    font: 17px/1.65 system-ui, sans-serif;
+    color: #16253b;
+    background: #f3f6fb;
+    --navy: #10243f;
+    --blue: #205bb3;
+    --mint: #aef6df;
+    --dim: #465972;
+    --line: #d5dfec;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-padding-top: 1rem; }
+  body { margin: 0; }
+  a { color: #174a96; text-underline-offset: .2em; }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+  .wrap { width: min(69rem, 100% - 2.4rem); margin-inline: auto; }
+  .hero { color: white; background: var(--navy); padding: 1.2rem 0 2.8rem; }
+  .hero a { color: #dbeaff; }
+  .hero a:focus-visible { outline-color: var(--mint); }
+  .hero-grid { display: grid; grid-template-columns: 1.75fr 1fr; gap: 2rem; align-items: end; margin-top: 2rem; }
+  .eyebrow { color: var(--mint); font-size: .88rem; font-weight: 700; }
+  h1, h2 { font-family: Georgia, serif; line-height: 1.13; }
+  h1 { font-size: clamp(1.85rem, 5.4vw, 3.65rem); margin: .55rem 0 .85rem; }
+  h2 { font-size: clamp(1.65rem, 4vw, 2.25rem); margin: 0 0 1rem; }
+  h3 { font-size: 1.1rem; margin: 1.5rem 0 .55rem; line-height: 1.35; }
+  p, ul, ol { margin: .7rem 0; }
+  .intro { color: #dce8f7; max-width: 37rem; }
+  .opening { display: grid; gap: .3rem; border-left: 2px solid var(--mint); padding: .45rem 0 .45rem 1.15rem; }
+  .opening strong { font: 2rem/1.25 Georgia, serif; }
+  .opening span { font-size: .93rem; color: #dce8f7; }
+  .layout { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: clamp(1.3rem, 4vw, 3rem); padding-block: 2rem 3rem; }
+  nav { align-self: start; position: sticky; top: 1rem; font-size: .93rem; }
+  nav ul { list-style: none; padding: 0; display: grid; gap: .55rem; }
+  nav a { display: inline-block; padding-block: .12rem; }
+  section { background: #fff; border: 1px solid var(--line); border-radius: .9rem; padding: clamp(1rem, 4vw, 2rem); margin-bottom: 1.2rem; }
+  section > :last-child { margin-bottom: 0; }
+  .formula { padding: .6rem .85rem; background: #edf3fb; border-radius: .4rem; overflow-x: auto; }
+  math { font-size: 1.18em; }
+  math[display="block"] { margin: .2rem 0; }
+  .note { border-left: .2rem solid #00856e; padding: .35rem .8rem; background: #eaf8f3; }
+  .plot-card { margin: 1.1rem 0; padding: .85rem; border: 1px solid var(--line); border-radius: .7rem; }
+  .plot { display: block; width: min(100%, 29rem); height: auto; margin-inline: auto; }
+  .plot-card figcaption { color: var(--dim); font-size: .92rem; margin-top: .5rem; }
+  .controls { display: grid; gap: .5rem; max-width: 29rem; margin-inline: auto; }
+  .controls label { font-size: .94rem; }
+  .range { display: grid; grid-template-columns: 3.1rem minmax(0, 1fr); align-items: center; gap: .5rem; }
+  input { accent-color: var(--blue); }
+  button { font: inherit; font-size: .9rem; justify-self: start; background: #edf3fb; color: #174a96; padding: .3rem .65rem; border: 1px solid #9eb2cc; border-radius: .35rem; cursor: pointer; }
+  .steps { padding-left: 1.45rem; }
+  .steps li + li { margin-top: .9rem; }
+  .steps li::marker { color: #174a96; font-weight: 700; }
+  details { border: 1px solid var(--line); border-radius: .45rem; padding: .65rem .85rem; margin-top: .7rem; }
+  summary { color: #174a96; font-weight: 650; cursor: pointer; }
+  .source { margin-inline: .2rem; color: var(--dim); font-size: .9rem; }
+  @media (max-width: 45rem) {
+    .hero-grid, .layout { grid-template-columns: minmax(0, 1fr); }
+    .hero-grid { gap: 1rem; }
+    nav { position: static; }
+    nav ul { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
+  }
+  @media print {
+    :root { font-size: 11pt; background: #fff; }
+    .wrap { width: 100%; }
+    .hero, section { background: #fff; color: #000; }
+    .hero { padding: 0 0 .5rem; }
+    .hero-grid { display: block; margin: 0; }
+    .hero a, nav, .controls, .skip-print { display: none !important; }
+    .hero span, .hero .intro { color: #000; }
+    .layout { display: block; padding: 0; }
+    section { padding: .5rem 0; border: none; }
+    h2, h3 { break-after: avoid; }
+    .formula, figure { break-inside: avoid; }
+    figure .plot { width: 16rem; }
+  }
+  .lesson-nav { display: flex; flex-wrap: wrap; gap: .65rem 1.5rem; margin: 1.2rem .2rem; }
+
+
+  h1, h2 { overflow-wrap: anywhere; hyphens: auto; }
+  .plot-card figcaption strong { display: block; margin-bottom: .35rem; }
+  .controls select { width: fit-content; max-width: 100%; padding: .25rem .45rem; border: 1px solid #9eb2cc; border-radius: .35rem; background: white; color: inherit; font: inherit; }
+  .controls input, .controls button, .controls select { min-height: 1.6rem; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <a href="index.html">Все лекции</a>
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Лекция 7 · Предел и непрерывность</span>
+        <h1>Свойства пределов и неопределённости</h1>
+        <p class="intro">Когда предел можно вычислить по частям и какое преобразование выбрать, если вышло 0/0 или ∞ − ∞.</p>
+      </div>
+      <div class="opening"><strong>0/0</strong><span>Почему одна и та же форма может дать разные пределы?</span></div>
+    </div>
+  </div>
+</header>
+<div class="layout wrap">
+  <nav aria-label="Оглавление">
+    <strong>В этой лекции</strong>
+    <ul>
+      <li><a href="#properties">Свойства и зажатая функция</a></li>
+      <li><a href="#forms">Семь форм</a></li>
+      <li><a href="#example">Разность с корнем</a></li>
+      <li><a href="#practice">Задачи для тетради</a></li>
+    </ul>
+  </nav>
+  <main>
+<section id="properties">
+  <h2>Когда с пределами можно считать как с числами</h2>
+  <p>Пусть при <i>x</i> → <i>a</i> функция <i>f</i>(<i>x</i>) стремится к конечному числу <i>A</i>, а <i>g</i>(<i>x</i>) — к конечному <i>B</i>. Тогда предел суммы равен <i>A</i> + <i>B</i>, разности — <i>A</i> − <i>B</i>, произведения — <i>AB</i>. Для частного получаем <i>A</i>/<i>B</i>, если <i>B</i> ≠ 0. Постоянный множитель можно вынести за знак предела. Эти правила работают и на бесконечности, и для односторонних пределов.</p>
+  <p>Почему важно <i>B</i> ≠ 0? Если <i>g</i>(<i>x</i>) стремится, например, к 2, то достаточно близко к <i>a</i> она отличается от 2 меньше чем на 1. Значит, знаменатель остаётся между 1 и 3. Деление устойчиво, поскольку знаменатель отделён от нуля.</p>
+  <ul class="steps">
+    <li><strong>Единственность.</strong> Если бы было два разных предела, вокруг них можно было бы взять непересекающиеся полосы. Достаточно близко к <i>a</i> значения должны были бы попадать сразу в обе.</li>
+    <li><strong>Локальная ограниченность и знак.</strong> Рядом с точкой предела значения находятся, например, в полосе от <i>A</i> − 1 до <i>A</i> + 1. Если <i>A</i> ≠ 0, можно взять более узкую полосу радиуса |<i>A</i>|/2: все значения в ней имеют знак <i>A</i>. Речь о значениях около точки, сама точка может быть исключена.</li>
+    <li><strong>Сравнение.</strong> Если вблизи точки <i>f</i>(<i>x</i>) ≤ <i>g</i>(<i>x</i>) и оба предела конечны, то <i>A</i> ≤ <i>B</i>. Например, если бы <i>A</i> &gt; <i>B</i>, достаточно узкие полосы расположили бы все близкие значения <i>f</i> выше значений <i>g</i>, вопреки условию.</li>
+  </ul>
+  <h3>Предел между двумя известными</h3>
+  <p>Если рядом с точкой <i>u</i>(<i>x</i>) ≤ <i>f</i>(<i>x</i>) ≤ <i>v</i>(<i>x</i>) и обе крайние функции стремятся к одному числу <i>L</i>, то и средняя стремится к <i>L</i>. Когда обе границы уже вошли в любую заданную полосу вокруг <i>L</i>, средняя функция внутри автоматически. Это <strong>теорема о зажатой функции</strong>.</p>
+  <p>Например, −<i>x</i>² ≤ <i>x</i>² sin(1/<i>x</i>) ≤ <i>x</i>² при <i>x</i> ≠ 0. Синус остаётся между −1 и 1, а обе крайние функции стремятся к 0. Поэтому предел средней равен 0.</p>
+</section>
+<section id="forms">
+  <h2>Что означает неопределённость</h2>
+  <p>Рассмотри <i>x</i>²/<i>x</i>, <i>x</i>/<i>x</i> и <i>x</i>/<i>x</i>² при <i>x</i> → 0 справа. Везде числитель и знаменатель стремятся к 0. После сокращения получаем соответственно <i>x</i>, 1 и 1/<i>x</i>. Пределы равны 0, 1 и +∞. Запись 0/0 сообщает, почему прямое правило частного не сработало. Дальше нужно посмотреть, как именно меняются числитель и знаменатель.</p>
+  <figure class="plot-card" id="comparison">
+    <canvas class="plot" width="840" height="560" role="img" aria-label="Три разных результата при форме ноль делённое на ноль" hidden></canvas>
+    <div class="controls" hidden>
+      <label for="compare-input">Точка <i>x</i> = <output id="compare-value">0,5</output></label>
+      <input id="compare-input" type="range" min="10" max="100" step="5" value="50">
+      <button type="button">Вернуть <i>x</i> = 0,5</button>
+    </div>
+    <figcaption><strong data-readout>При x = 0,5 значения трёх дробей после сокращения равны 0,5, 1 и 2.</strong> Двигай точку к нулю. Три графика на одной шкале показывают, в какую сторону идут значения.</figcaption>
+  </figure>
+  <h3>Семь форм и подступы к ним</h3>
+  <ul class="steps">
+    <li><strong>0/0.</strong> Ищи общий множитель. Для разности с корнем попробуй домножить числитель и знаменатель на сопряжённое выражение, то есть поменяй знак между слагаемыми разности.</li>
+    <li><strong>∞/∞.</strong> В дроби из многочленов раздели обе части на старшую степень в знаменателе. Например, (6<i>x</i>² − 1)/(2<i>x</i>² + 1) → 3 при <i>x</i> → +∞.</li>
+    <li><strong>∞ − ∞.</strong> Приведи дроби к общему знаменателю или рационализируй разность. Здесь речь о вычитании двух величин, стремящихся к одной и той же бесконечности.</li>
+    <li><strong>0 · ∞.</strong> Перепиши произведение как частное. Например, при <i>x</i> → +∞ выражение <i>x</i> · 1/(<i>x</i> + 2) становится дробью <i>x</i>/(<i>x</i> + 2).</li>
+    <li><strong>1<sup>∞</sup>, 0<sup>0</sup>, ∞<sup>0</sup>.</strong> Если основание <i>f</i> положительно в рассматриваемой области, можно записать <i>f</i><sup><i>g</i></sup> = exp(<i>g</i> ln <i>f</i>). Тогда сначала исследуем произведение в показателе. Случай 1<sup>∞</sup> подробно разберём в следующей лекции.</li>
+  </ul>
+</section>
+<section id="example">
+  <h2>Как избавиться от разности двух больших чисел</h2>
+  <p>Найдём предел √(<i>x</i>² + 3<i>x</i>) − <i>x</i> при <i>x</i> → +∞. Оба слагаемых растут без границы. В разности может остаться конечное число, потому что главные части сокращаются.</p>
+  <ol class="steps">
+    <li>Домножаем на (√(<i>x</i>² + 3<i>x</i>) + <i>x</i>)/(√(<i>x</i>² + 3<i>x</i>) + <i>x</i>). При больших положительных <i>x</i> знаменатель положителен. В числителе разность квадратов: <i>x</i>² + 3<i>x</i> − <i>x</i>² = 3<i>x</i>.</li>
+    <li>Делим дробь на <i>x</i> в числителе и знаменателе. При <i>x</i> &gt; 0 квадратный корень из <i>x</i>² равен <i>x</i>. Получаем 3/(√(1 + 3/<i>x</i>) + 1).</li>
+    <li>Теперь знаменатель стремится к 2. Применяем правило частного и получаем <strong>3/2</strong>. При <i>x</i> → −∞ надо было бы отдельно учесть √<i>x</i>² = |<i>x</i>|.</li>
+  </ol>
+</section>
+<section id="practice">
+  <h2>Задачи для тетради</h2>
+  <p>Сначала записывай, что происходит с частями выражения. Затем выбери преобразование и укажи, почему его можно сделать в этой области.</p>
+  <ol class="steps">
+    <li>Пусть <i>f</i> → 2 и <i>g</i> → −3. Найди пределы 3<i>f</i> − 2<i>g</i> и <i>fg</i>.</li>
+    <li>Найди предел <i>x</i>³/<i>x</i>² при <i>x</i> → 0. Где можно сокращать?</li>
+    <li>Найди предел (<i>x</i>² − 1)/(<i>x</i> − 1) при <i>x</i> → 1.</li>
+    <li>Найди предел (√(<i>x</i> + 9) − 3)/<i>x</i> при <i>x</i> → 0.</li>
+    <li>Найди предел (6<i>x</i>² − 1)/(2<i>x</i>² + <i>x</i> + 1) при <i>x</i> → +∞.</li>
+    <li>Найди предел √(<i>x</i>² + 5<i>x</i>) − <i>x</i> при <i>x</i> → +∞.</li>
+    <li>Найди предел <i>x</i> · 1/(<i>x</i> + 2) при <i>x</i> → +∞.</li>
+    <li>Найди предел 1/<i>x</i> − 1/[<i>x</i>(<i>x</i> + 1)] при <i>x</i> → 0 справа.</li>
+    <li>Найди предел <i>x</i>² cos(1/<i>x</i>) при <i>x</i> → 0 с помощью двух ограничивающих функций.</li>
+    <li>Если <i>f</i>(<i>x</i>) → −4 при <i>x</i> → 0, может ли <i>f</i> быть положительной сколь угодно близко к 0 при <i>x</i> ≠ 0?</li>
+    <li>Вблизи точки <i>f</i> ≤ <i>g</i>. Могут ли их пределы равняться соответственно 2 и 1?</li>
+    <li>Определи формы без вычисления пределов: (1 + <i>x</i>)<sup>1/<i>x</i></sup> и <i>x</i><sup><i>x</i></sup> при <i>x</i> → 0 справа, затем <i>x</i><sup>1/<i>x</i></sup> при <i>x</i> → +∞.</li>
+  </ol>
+  <details><summary>Подсказки к № 6 и № 8</summary><p>№ 6. Домножь на сумму и используй <i>x</i> &gt; 0. № 8. Общий знаменатель — <i>x</i>(<i>x</i> + 1).</p></details>
+  <details><summary>Ответы для сверки</summary><ol class="steps">
+    <li>12 и −6.</li><li>0, сокращаем при <i>x</i> ≠ 0.</li><li>2.</li><li>1/6.</li><li>3.</li><li>5/2.</li><li>1.</li><li>1.</li><li>0, границы −<i>x</i>² и <i>x</i>².</li><li>Нет. Достаточно близко значения, например, лежат между −6 и −2.</li><li>Нет, должно быть 2 ≤ 1.</li><li>1<sup>∞</sup>, 0<sup>0</sup>, ∞<sup>0</sup>.</li>
+  </ol></details>
+  <h3>Устная проверка</h3>
+  <ul><li>Что нужно проверить перед применением правила предела частного? Приведи два примера 0/0 с разными ответами.</li><li>Сформулируй теорему о зажатой функции. Почему двух разных пределов у одной функции в одном и том же направлении быть не может?</li></ul>
+</section>
+    <p class="source">По программе БГУИР для ПИ, раздел «Предел и непрерывность».</p>
+    <p class="lesson-nav"><a href="06-predel-funktsii.html">Лекция 6. Предел функции</a> <a href="08-zamechatelnye-predely.html">Лекция 8. Замечательные пределы</a></p>
+  </main>
+</div>
+<script>
+const blue = '#205bb3';
+const teal = '#087861';
+const amber = '#93450f';
+const violet = '#733a85';
+const ink = '#465972';
+const grid = '#d5dfec';
+const bg = '#f4f8fd';
+const number = (value, digits = 3) => new Intl.NumberFormat('ru', {maximumFractionDigits: digits}).format(value).replace('-', '−');
+
+function setupPlot(id, options, draw) {
+  const figure = document.getElementById(id);
+  const canvas = figure.querySelector('canvas');
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const control = figure.querySelector('input, select');
+  const valueLabel = figure.querySelector('.controls output');
+  const readout = figure.querySelector('[data-readout]');
+  const reset = figure.querySelector('button');
+  const width = canvas.width / 2;
+  const height = canvas.height / 2;
+  const [xmin, xmax, ymin, ymax] = options.bounds;
+  const [xTicks, yTicks] = options.ticks;
+  const pad = {left: 55, right: 37, top: 21, bottom: 33};
+  let sx = (width - pad.left - pad.right) / (xmax - xmin);
+  let sy = (height - pad.top - pad.bottom) / (ymax - ymin);
+  if (options.equal) {
+    const scale = Math.min(sx, sy);
+    pad.left += (sx - scale) * (xmax - xmin) / 2;
+    pad.top += (sy - scale) * (ymax - ymin) / 2;
+    sx = scale;
+    sy = scale;
+  }
+  const point = (x, y) => [pad.left + (x - xmin) * sx, pad.top + (ymax - y) * sy];
+  ctx.scale(2, 2);
+
+  function path(points, color, lineWidth = 1.5, dashed = false) {
+    ctx.beginPath();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = lineWidth;
+    ctx.setLineDash(dashed ? [5, 4] : []);
+    ctx.moveTo(...point(...points[0]));
+    for (const xy of points.slice(1)) ctx.lineTo(...point(...xy));
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  function fill(points, color) {
+    ctx.beginPath();
+    ctx.moveTo(...point(...points[0]));
+    for (const xy of points.slice(1)) ctx.lineTo(...point(...xy));
+    ctx.closePath();
+    ctx.fillStyle = color;
+    ctx.fill();
+  }
+
+  function label(text, x, y, dx = 0, dy = 0, color = ink, align = 'left') {
+    const [px, py] = point(x, y);
+    ctx.fillStyle = color;
+    ctx.font = 'bold 15px system-ui';
+    ctx.textAlign = align;
+    ctx.fillText(text, px + dx, py + dy);
+    ctx.textAlign = 'left';
+  }
+
+  function dot(x, y, color, hollow = false, radius = 4.6) {
+    ctx.beginPath();
+    ctx.arc(...point(x, y), radius, 0, 2 * Math.PI);
+    ctx.fillStyle = hollow ? bg : color;
+    ctx.fill();
+    if (hollow) {
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+  }
+
+  function axes() {
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, width, height);
+    for (const x of xTicks) {
+      path([[x, ymin], [x, ymax]], grid, 1);
+      label(number(x), x, ymin, 0, 19, ink, 'center');
+    }
+    for (const y of yTicks) {
+      path([[xmin, y], [xmax, y]], grid, 1);
+      label(number(y), xmin, y, -8, 4, ink, 'right');
+    }
+    const xZero = Math.max(xmin, 0);
+    const yZero = Math.max(ymin, 0);
+    path([[xmin, yZero], [xmax, yZero]], ink);
+    path([[xZero, ymin], [xZero, ymax]], ink);
+    label(options.xLabel || 'x', xmax, yZero, 8, -4);
+    label(options.yLabel || 'y', xZero, ymax, 8, -5);
+  }
+
+  function refresh() {
+    axes();
+    const result = draw({path, fill, label, dot}, control.value);
+    if (valueLabel) valueLabel.value = result.value;
+    readout.textContent = result.text;
+    canvas.setAttribute('aria-label', result.text);
+  }
+
+  control.addEventListener('input', refresh);
+  if (reset) {
+    reset.addEventListener('click', () => {
+      control.value = control.defaultValue;
+      refresh();
+    });
+  }
+  refresh();
+  canvas.hidden = false;
+  figure.querySelector('.controls').hidden = false;
+}
+
+setupPlot('comparison', {bounds: [0, 1.04, 0, 10.5], ticks: [[0, 0.25, 0.5, 0.75, 1], [0, 1, 5, 10]], yLabel: 'f(x)'}, ({path, label, dot}, value) => {
+  const x = Number(value) / 100;
+  const reciprocal = Array.from({length: 101}, (_, i) => {
+    const step = 0.1 + 0.9 * i / 100;
+    return [step, 1 / step];
+  });
+  path(reciprocal, violet, 2.6);
+  path([[0,0],[1,1]], blue, 2.6);
+  path([[0,1],[1,1]], teal, 2.5, true);
+  dot(0, 0, blue, true);
+  dot(0, 1, teal, true);
+  path([[x,0],[x,1/x]], amber, 1.2, true);
+  dot(x, 1/x, violet);
+  dot(x, 1, teal, x === 1, 6);
+  dot(x, x, blue, false, 3.5);
+  label('1/x', 0.19, 5.2, 10, -8, violet);
+  label('1', 0.84, 1, 0, -8, teal);
+  label('x', 0.87, 0.6, 0, 6, blue);
+  return {value: number(x), text: 'При x = ' + number(x) + ': x²/x = ' + number(x) + ', x/x = 1, x/x² = ' + number(1/x) + '.'};
+});
+</script>
+</body>
+</html>

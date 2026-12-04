@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Как проверять функцию в точке и почему непрерывность на отрезке гарантирует промежуточные значения.">
+<title>Непрерывность · Лекция 9</title>
+<style>
+  :root {
+    color-scheme: light;
+    font: 17px/1.65 system-ui, sans-serif;
+    color: #16253b;
+    background: #f3f6fb;
+    --navy: #10243f;
+    --blue: #205bb3;
+    --mint: #aef6df;
+    --dim: #465972;
+    --line: #d5dfec;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-padding-top: 1rem; }
+  body { margin: 0; }
+  a { color: #174a96; text-underline-offset: .2em; }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+  .wrap { width: min(69rem, 100% - 2.4rem); margin-inline: auto; }
+  .hero { color: white; background: var(--navy); padding: 1.2rem 0 2.8rem; }
+  .hero a { color: #dbeaff; }
+  .hero a:focus-visible { outline-color: var(--mint); }
+  .hero-grid { display: grid; grid-template-columns: 1.75fr 1fr; gap: 2rem; align-items: end; margin-top: 2rem; }
+  .eyebrow { color: var(--mint); font-size: .88rem; font-weight: 700; }
+  h1, h2 { font-family: Georgia, serif; line-height: 1.13; }
+  h1 { font-size: clamp(1.85rem, 5.4vw, 3.65rem); margin: .55rem 0 .85rem; }
+  h2 { font-size: clamp(1.65rem, 4vw, 2.25rem); margin: 0 0 1rem; }
+  h3 { font-size: 1.1rem; margin: 1.5rem 0 .55rem; line-height: 1.35; }
+  p, ul, ol { margin: .7rem 0; }
+  .intro { color: #dce8f7; max-width: 37rem; }
+  .opening { display: grid; gap: .3rem; border-left: 2px solid var(--mint); padding: .45rem 0 .45rem 1.15rem; }
+  .opening strong { font: 2rem/1.25 Georgia, serif; }
+  .opening span { font-size: .93rem; color: #dce8f7; }
+  .layout { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: clamp(1.3rem, 4vw, 3rem); padding-block: 2rem 3rem; }
+  nav { align-self: start; position: sticky; top: 1rem; font-size: .93rem; }
+  nav ul { list-style: none; padding: 0; display: grid; gap: .55rem; }
+  nav a { display: inline-block; padding-block: .12rem; }
+  section { background: #fff; border: 1px solid var(--line); border-radius: .9rem; padding: clamp(1rem, 4vw, 2rem); margin-bottom: 1.2rem; }
+  section > :last-child { margin-bottom: 0; }
+  .formula { padding: .6rem .85rem; background: #edf3fb; border-radius: .4rem; overflow-x: auto; }
+  math { font-size: 1.18em; }
+  math[display="block"] { margin: .2rem 0; }
+  .note { border-left: .2rem solid #00856e; padding: .35rem .8rem; background: #eaf8f3; }
+  .plot-card { margin: 1.1rem 0; padding: .85rem; border: 1px solid var(--line); border-radius: .7rem; }
+  .plot { display: block; width: min(100%, 29rem); height: auto; margin-inline: auto; }
+  .plot-card figcaption { color: var(--dim); font-size: .92rem; margin-top: .5rem; }
+  .controls { display: grid; gap: .5rem; max-width: 29rem; margin-inline: auto; }
+  .controls label { font-size: .94rem; }
+  .range { display: grid; grid-template-columns: 3.1rem minmax(0, 1fr); align-items: center; gap: .5rem; }
+  input { accent-color: var(--blue); }
+  button { font: inherit; font-size: .9rem; justify-self: start; background: #edf3fb; color: #174a96; padding: .3rem .65rem; border: 1px solid #9eb2cc; border-radius: .35rem; cursor: pointer; }
+  .steps { padding-left: 1.45rem; }
+  .steps li + li { margin-top: .9rem; }
+  .steps li::marker { color: #174a96; font-weight: 700; }
+  details { border: 1px solid var(--line); border-radius: .45rem; padding: .65rem .85rem; margin-top: .7rem; }
+  summary { color: #174a96; font-weight: 650; cursor: pointer; }
+  .source { margin-inline: .2rem; color: var(--dim); font-size: .9rem; }
+  @media (max-width: 45rem) {
+    .hero-grid, .layout { grid-template-columns: minmax(0, 1fr); }
+    .hero-grid { gap: 1rem; }
+    nav { position: static; }
+    nav ul { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
+  }
+  @media print {
+    :root { font-size: 11pt; background: #fff; }
+    .wrap { width: 100%; }
+    .hero, section { background: #fff; color: #000; }
+    .hero { padding: 0 0 .5rem; }
+    .hero-grid { display: block; margin: 0; }
+    .hero a, nav, .controls, .skip-print { display: none !important; }
+    .hero span, .hero .intro { color: #000; }
+    .layout { display: block; padding: 0; }
+    section { padding: .5rem 0; border: none; }
+    h2, h3 { break-after: avoid; }
+    .formula, figure { break-inside: avoid; }
+    figure .plot { width: 16rem; }
+  }
+  .lesson-nav { display: flex; flex-wrap: wrap; gap: .65rem 1.5rem; margin: 1.2rem .2rem; }
+
+
+  h1, h2 { overflow-wrap: anywhere; hyphens: auto; }
+  .plot-card figcaption strong { display: block; margin-bottom: .35rem; }
+  .controls select { width: fit-content; max-width: 100%; padding: .25rem .45rem; border: 1px solid #9eb2cc; border-radius: .35rem; background: white; color: inherit; font: inherit; }
+  .controls input, .controls button, .controls select { min-height: 1.6rem; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <a href="index.html">Все лекции</a>
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Лекция 9 · Предел и непрерывность</span>
+        <h1>Непрерывность</h1>
+        <p class="intro">Как проверять функцию в точке и почему непрерывность на отрезке гарантирует промежуточные значения.</p>
+      </div>
+      <div class="opening"><strong><i>f</i>(<i>a</i>)</strong><span>Когда значение в точке совпадает с пределом?</span></div>
+    </div>
+  </div>
+</header>
+<div class="layout wrap">
+  <nav aria-label="Оглавление">
+    <strong>В этой лекции</strong>
+    <ul>
+      <li><a href="#point">Непрерывность в точке</a></li>
+      <li><a href="#methods">Проверка формул</a></li>
+      <li><a href="#interval">Непрерывность на отрезке</a></li>
+      <li><a href="#practice">Задачи для тетради</a></li>
+    </ul>
+  </nav>
+  <main>
+<section id="point">
+  <h2>Когда предел совпадает со значением</h2>
+  <p>В шестой лекции прямая с выколотой точкой показала, что значения могут приближаться к одному числу, даже если в самой точке функция не задана. Для <strong>непрерывности</strong> важно, что происходит и рядом, и в самой точке.</p>
+  <p class="note">Функция <i>f</i> непрерывна в точке <i>a</i>, если она там определена, предел при <i>x</i> → <i>a</i> существует и равен <i>f</i>(<i>a</i>). Во внутренней точке интервала это означает, что левый предел, правый предел и <i>f</i>(<i>a</i>) совпадают.</p>
+  <figure class="plot-card" id="continuity-demo">
+    <canvas class="plot" width="840" height="560" role="img" aria-label="Сравнение непрерывной функции, устранимого разрыва и скачка" hidden></canvas>
+    <div class="controls" hidden>
+      <label for="continuity-choice">Что происходит в нуле</label>
+      <select id="continuity-choice"><option value="continuous">График непрерывен</option><option value="hole">Значение перенесено</option><option value="jump">Правая ветвь поднята</option></select>
+    </div>
+    <figcaption><strong data-readout>Обе ветви подходят к 1, значение в нуле тоже 1. Функция непрерывна.</strong> Пустой кружок отмечает точку, к которой подходит ветвь, закрашенный — значение функции. Предскажи, какой из трёх пунктов определения перестанет выполняться в каждом режиме.</figcaption>
+  </figure>
+  <h3>Три ситуации с разрывом</h3>
+  <ul class="steps">
+    <li><strong>Устранимый.</strong> Общий конечный предел есть, но значение другое или отсутствует. Если назначить в точке значение, равное этому пределу, непрерывность восстановится.</li>
+    <li><strong>Скачок.</strong> Оба односторонних предела существуют и конечны, но различаются. Какое бы значение ни поставили в самой точке, две ветви от этого не сблизятся.</li>
+    <li><strong>Разрыв второго рода.</strong> Хотя бы один односторонний предел не существует как конечное число. Например, 1/<i>x</i>² неограниченно растёт у 0, а sin(1/<i>x</i>) колеблется между −1 и 1 даже сколь угодно близко к 0.</li>
+  </ul>
+  <p>В частности, при 1/<i>x</i> = π/2 + 2π<i>n</i> синус равен 1, а при 1/<i>x</i> = 3π/2 + 2π<i>n</i> он равен −1. Оба набора <i>x</i> приближаются к 0 справа. Если бы правый предел существовал, обе последовательности значений приближались бы к нему.</p>
+</section>
+<section id="methods">
+  <h2>Как проверить непрерывность по формуле</h2>
+  <p>Сумма, разность и произведение непрерывных функций непрерывны. Частное непрерывно там, где знаменатель не равен нулю. Композиция <i>f</i>(<i>g</i>(<i>x</i>)) непрерывна в <i>a</i>, если <i>g</i> непрерывна в <i>a</i>, а <i>f</i> — в <i>g</i>(<i>a</i>). Например, √(<i>x</i>² + 1) непрерывна при любом вещественном <i>x</i>: внутреннее выражение непрерывно и положительно, а квадратный корень непрерывен при положительном аргументе.</p>
+  <p>На стыке двух формул проверяем по определению. Пусть <i>f</i>(<i>x</i>) = <i>kx</i> + 1 при <i>x</i> &lt; 2 и <i>f</i>(<i>x</i>) = <i>x</i>² + 1 при <i>x</i> ≥ 2. Найдём <i>k</i>, при котором функция непрерывна в 2.</p>
+  <ol class="steps">
+    <li>Слева действует первая формула. При <i>x</i> → 2 слева получаем 2<i>k</i> + 1.</li>
+    <li>Справа действует вторая формула. Правый предел равен 2² + 1 = 5. Значение самой функции в 2 тоже 5.</li>
+    <li>Для непрерывности нужно 2<i>k</i> + 1 = 5. Получаем <i>k</i> = 2. При этом значении все три числа действительно равны 5.</li>
+  </ol>
+</section>
+<section id="interval">
+  <h2>Что гарантирует непрерывность на отрезке</h2>
+  <p>На отрезке [<i>a</i>, <i>b</i>] проверяем непрерывность во всех внутренних точках, справа в <i>a</i> и слева в <i>b</i>. На концах берём подход изнутри отрезка. Например, √<i>x</i> непрерывна на [0, 4], поскольку в 0 достаточно правого предела, равного √0.</p>
+  <ul class="steps">
+    <li><strong>Теоремы Вейерштрасса.</strong> Вещественная функция, непрерывная на замкнутом отрезке, ограничена и достигает своих наименьшего и наибольшего значений. «Достигает» означает, что для каждой из этих высот есть точка отрезка с таким значением. На открытом (0, 1) функция <i>f</i>(<i>x</i>) = <i>x</i> ограничена, но значений 0 и 1 не принимает.</li>
+    <li><strong>Теорема о промежуточных значениях.</strong> Если <i>f</i> непрерывна на [<i>a</i>, <i>b</i>], то она принимает каждое число между <i>f</i>(<i>a</i>) и <i>f</i>(<i>b</i>). То же рассуждение применимо к любому меньшему отрезку внутри исходного.</li>
+    <li><strong>Следствие о корне.</strong> Если значения на концах разных знаков, то внутри есть хотя бы одна точка <i>c</i> с <i>f</i>(<i>c</i>) = 0. Противоположные знаки гарантируют существование при условии непрерывности. Например, 1/<i>x</i> в −1 отрицательна, в 1 положительна, но внутри отрезка есть разрыв и корня нет.</li>
+  </ul>
+  <h3>Как найти отрезок, в котором лежит корень</h3>
+  <p>У <i>f</i>(<i>x</i>) = <i>x</i>³ + <i>x</i> − 1 получаем <i>f</i>(0) = −1 и <i>f</i>(1) = 1. Многочлен непрерывен, значит корень есть в (0, 1). В середине <i>x</i> = 1/2 значение равно −3/8. Значит, противоположные знаки остаются на концах [1/2, 1]. Продолжая делить выбранный отрезок пополам, мы сохраняем хотя бы один корень между его концами. Если в середине вышел ноль, корень найден точно.</p>
+  <figure class="plot-card" id="bisection">
+    <canvas class="plot" width="840" height="560" role="img" aria-label="Корень многочлена внутри последовательно сужаемого отрезка" hidden></canvas>
+    <div class="controls" hidden>
+      <label for="bisection-input">Число делений пополам <output id="bisection-value">0</output></label>
+      <input id="bisection-input" type="range" min="0" max="6" value="0">
+      <button type="button">Вернуть начальный отрезок</button>
+    </div>
+    <figcaption><strong data-readout>Корень заключён между 0 и 1. На концах значения −1 и 1.</strong> Закрашенная полоса — текущий отрезок. Перед каждым шагом попробуй предсказать, какую его половину оставит правило противоположных знаков.</figcaption>
+  </figure>
+  <details><summary>Почему деление пополам доказывает существование корня</summary>
+    <ol class="steps">
+      <li>Если значение в середине ненулевое, выбираем половину с противоположными знаками на концах. Один конец этой половины — прежняя середина, другой — один из прежних концов. Если в середине ноль, доказательство уже закончено.</li>
+      <li>Получаются вложенные отрезки. Их длина каждый раз уменьшается вдвое, поэтому левые и правые концы сходятся к общей точке <i>c</i> исходного отрезка.</li>
+      <li>По непрерывности значения на обоих концах стремятся к <i>f</i>(<i>c</i>). На одной стороне все значения отрицательны, на другой положительны. Общий предел должен быть и ≤ 0, и ≥ 0. Значит, <i>f</i>(<i>c</i>) = 0. Чтобы найти точку с высотой <i>y</i> между значениями на концах, применяем тот же довод к функции <i>f</i> − <i>y</i>.</li>
+    </ol>
+  </details>
+</section>
+<section id="practice">
+  <h2>Задачи для тетради</h2>
+  <ol class="steps">
+    <li>Проверь непрерывность <i>f</i>(<i>x</i>) = <i>x</i>² + 3 в точке 1. Запиши предел и значение.</li>
+    <li>Где непрерывна функция (<i>x</i> + 1)/(<i>x</i>² − 4)? Найди исключённые точки.</li>
+    <li>Каким значением в точке 3 нужно дополнить (<i>x</i>² − 9)/(<i>x</i> − 3), чтобы получить непрерывную функцию?</li>
+    <li>У функции <i>f</i>(<i>x</i>) = <i>x</i> + 1 при <i>x</i> &lt; 0 и <i>f</i>(<i>x</i>) = 2 при <i>x</i> ≥ 0 найди односторонние пределы и определи тип разрыва.</li>
+    <li>Что происходит с 1/<i>x</i>² при <i>x</i> → 0? Какого рода разрыв?</li>
+    <li>Может ли любое назначенное значение в 0 сделать sin(1/<i>x</i>) непрерывной? Обоснуй через два набора точек.</li>
+    <li>Подбери <i>k</i> для непрерывности в 2, если <i>f</i>(<i>x</i>) = <i>kx</i> − 1 при <i>x</i> &lt; 2, а <i>f</i>(<i>x</i>) = <i>x</i>² + 1 при <i>x</i> ≥ 2.</li>
+    <li>Проверь условия теорем Вейерштрасса для 1/(<i>x</i> + 2) на [0, 2]. Найди наименьшее и наибольшее значения.</li>
+    <li>Докажи, что уравнение <i>x</i>³ + 2<i>x</i> − 2 = 0 имеет корень внутри (0, 1). Достаточно проверить условия теоремы.</li>
+    <li>На примере 1/<i>x</i> объясни, где нарушено условие теоремы о корне на [−1, 1]. Проверь знаки на концах.</li>
+    <li>Ограничена ли <i>f</i>(<i>x</i>) = <i>x</i> на (0, 1)? Достигает ли она там минимума и максимума?</li>
+    <li>Найди наименьшее и наибольшее значения <i>x</i>² на [−1, 2]. Объясни, почему функция принимает и все значения между ними.</li>
+  </ol>
+  <details><summary>Подсказки к № 7 и № 9</summary><p>№ 7. Значение в стыке даёт вторая формула. № 9. Вычисли значения левой части при <i>x</i> = 0 и 1 и проверь непрерывность между ними.</p></details>
+  <details><summary>Ответы для сверки</summary><ol class="steps">
+    <li>Да, предел и значение равны 4.</li><li>На (−∞, −2), (−2, 2), (2, +∞). Исключены ±2.</li><li>6.</li><li>Слева 1, справа 2. Скачок.</li><li>Оба предела +∞, разрыв второго рода.</li><li>Нет, даже правого предела нет. Например, при 1/<i>x</i> = π/2 + 2π<i>n</i> и 3π/2 + 2π<i>n</i> значения 1 и −1.</li><li><i>k</i> = 3.</li><li>Непрерывна на [0, 2], минимум 1/4 при <i>x</i> = 2, максимум 1/2 при <i>x</i> = 0.</li><li>Многочлен непрерывен, на концах значения −2 и 1. Значит, корень есть.</li><li>На концах −1 и 1, в 0 функция не определена. Непрерывности на всём отрезке нет.</li><li>Ограничена, минимума и максимума нет.</li><li>Минимум 0 при <i>x</i> = 0, максимум 4 при <i>x</i> = 2. Все промежуточные значения есть по непрерывности на [0, 2].</li>
+  </ol></details>
+  <h3>Устная проверка</h3>
+  <ul><li>Чем непрерывность в точке отличается от существования предела? Что нужно проверить на концах отрезка?</li><li>Сформулируй теоремы о достижении крайних значений и о промежуточном значении. Как из второй получить условие существования корня?</li></ul>
+</section>
+    <p class="source">По программе БГУИР для ПИ, раздел «Предел и непрерывность».</p>
+    <p class="lesson-nav"><a href="08-zamechatelnye-predely.html">Лекция 8. Замечательные пределы</a></p>
+  </main>
+</div>
+<script>
+const blue = '#205bb3';
+const teal = '#087861';
+const amber = '#93450f';
+const violet = '#733a85';
+const ink = '#465972';
+const grid = '#d5dfec';
+const bg = '#f4f8fd';
+const number = (value, digits = 3) => new Intl.NumberFormat('ru', {maximumFractionDigits: digits}).format(value).replace('-', '−');
+
+function setupPlot(id, options, draw) {
+  const figure = document.getElementById(id);
+  const canvas = figure.querySelector('canvas');
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const control = figure.querySelector('input, select');
+  const valueLabel = figure.querySelector('.controls output');
+  const readout = figure.querySelector('[data-readout]');
+  const reset = figure.querySelector('button');
+  const width = canvas.width / 2;
+  const height = canvas.height / 2;
+  const [xmin, xmax, ymin, ymax] = options.bounds;
+  const [xTicks, yTicks] = options.ticks;
+  const pad = {left: 55, right: 37, top: 21, bottom: 33};
+  let sx = (width - pad.left - pad.right) / (xmax - xmin);
+  let sy = (height - pad.top - pad.bottom) / (ymax - ymin);
+  if (options.equal) {
+    const scale = Math.min(sx, sy);
+    pad.left += (sx - scale) * (xmax - xmin) / 2;
+    pad.top += (sy - scale) * (ymax - ymin) / 2;
+    sx = scale;
+    sy = scale;
+  }
+  const point = (x, y) => [pad.left + (x - xmin) * sx, pad.top + (ymax - y) * sy];
+  ctx.scale(2, 2);
+
+  function path(points, color, lineWidth = 1.5, dashed = false) {
+    ctx.beginPath();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = lineWidth;
+    ctx.setLineDash(dashed ? [5, 4] : []);
+    ctx.moveTo(...point(...points[0]));
+    for (const xy of points.slice(1)) ctx.lineTo(...point(...xy));
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  function fill(points, color) {
+    ctx.beginPath();
+    ctx.moveTo(...point(...points[0]));
+    for (const xy of points.slice(1)) ctx.lineTo(...point(...xy));
+    ctx.closePath();
+    ctx.fillStyle = color;
+    ctx.fill();
+  }
+
+  function label(text, x, y, dx = 0, dy = 0, color = ink, align = 'left') {
+    const [px, py] = point(x, y);
+    ctx.fillStyle = color;
+    ctx.font = 'bold 15px system-ui';
+    ctx.textAlign = align;
+    ctx.fillText(text, px + dx, py + dy);
+    ctx.textAlign = 'left';
+  }
+
+  function dot(x, y, color, hollow = false, radius = 4.6) {
+    ctx.beginPath();
+    ctx.arc(...point(x, y), radius, 0, 2 * Math.PI);
+    ctx.fillStyle = hollow ? bg : color;
+    ctx.fill();
+    if (hollow) {
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+  }
+
+  function axes() {
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, width, height);
+    for (const x of xTicks) {
+      path([[x, ymin], [x, ymax]], grid, 1);
+      label(number(x), x, ymin, 0, 19, ink, 'center');
+    }
+    for (const y of yTicks) {
+      path([[xmin, y], [xmax, y]], grid, 1);
+      label(number(y), xmin, y, -8, 4, ink, 'right');
+    }
+    const xZero = Math.max(xmin, 0);
+    const yZero = Math.max(ymin, 0);
+    path([[xmin, yZero], [xmax, yZero]], ink);
+    path([[xZero, ymin], [xZero, ymax]], ink);
+    label(options.xLabel || 'x', xmax, yZero, 8, -4);
+    label(options.yLabel || 'y', xZero, ymax, 8, -5);
+  }
+
+  function refresh() {
+    axes();
+    const result = draw({path, fill, label, dot}, control.value);
+    if (valueLabel) valueLabel.value = result.value;
+    readout.textContent = result.text;
+    canvas.setAttribute('aria-label', result.text);
+  }
+
+  control.addEventListener('input', refresh);
+  if (reset) {
+    reset.addEventListener('click', () => {
+      control.value = control.defaultValue;
+      refresh();
+    });
+  }
+  refresh();
+  canvas.hidden = false;
+  figure.querySelector('.controls').hidden = false;
+}
+
+setupPlot('continuity-demo', {bounds: [-1.6, 1.6, -0.45, 3.6], ticks: [[-1,0,1],[0,1,2,3]], yLabel: 'f(x)'}, ({path,label,dot}, mode) => {
+  const right = mode === 'jump' ? 2 : 1;
+  const value = mode === 'continuous' ? 1 : 2;
+  path([[-1.4,-0.4],[0,1]], blue, 2.7);
+  path([[0,right],[1.5,right+1.5]], teal, 2.7);
+  dot(0, 1, blue, mode !== 'continuous');
+  if (value !== 1) dot(0, value, violet);
+  label('f(0) = '+value, 0, value, 11, 17, violet);
+  if (mode !== 'continuous') label('слева 1', 0, 1, -8, -11, blue, 'right');
+  const comments = {
+    continuous: 'Обе ветви подходят к 1, значение в нуле тоже 1. Функция непрерывна.',
+    hole: 'Обе ветви подходят к 1, но значение в нуле равно 2. Разрыв устранимый.',
+    jump: 'Слева предел 1, справа 2. Значение в нуле равно 2. Двустороннего предела нет, это скачок.'
+  };
+  return {text: comments[mode]};
+});
+
+setupPlot('bisection', {bounds: [-0.03, 1.05, -1.1, 1.13], ticks: [[0,0.25,0.5,0.75,1],[-1,-0.5,0,0.5,1]], yLabel: 'f(x)'}, ({path,fill,label,dot}, value) => {
+  const steps = Number(value);
+  const f = x => x*x*x + x - 1;
+  let left = 0;
+  let right = 1;
+  for (let i=0; i<steps; i+=1) {
+    const center = (left+right)/2;
+    if (f(center) < 0) left = center;
+    else right = center;
+  }
+  fill([[left,-1.1],[left,1.13],[right,1.13],[right,-1.1]], '#ddf1e8');
+  path([[left,-1.1],[left,1.13]], teal, 1.4, true);
+  path([[right,-1.1],[right,1.13]], teal, 1.4, true);
+  path([[-0.03,0],[1.05,0]], ink, 1.2);
+  path(Array.from({length:101},(_,i)=>[i/100,f(i/100)]), blue, 2.6);
+  dot(left, f(left), amber);
+  dot(right, f(right), violet);
+  label('левый', left, f(left), left < 0.1 ? 8 : -7, 17, amber, left < 0.1 ? 'left' : 'right');
+  label('правый', right, f(right), right > 0.9 ? -7 : 8, -8, violet, right > 0.9 ? 'right' : 'left');
+  return {value: steps, text: 'Корень между ' + number(left,6) + ' и ' + number(right,6) + '. Значения на концах ≈ ' + number(f(left),6) + ' и ' + number(f(right),6) + ', знаки противоположны.'};
+});
+</script>
+</body>
+</html>

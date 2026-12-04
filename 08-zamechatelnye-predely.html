@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Почему отношение sin x к x стремится к единице и откуда берётся число e в пределах степеней.">
+<title>Замечательные пределы · Лекция 8</title>
+<style>
+  :root {
+    color-scheme: light;
+    font: 17px/1.65 system-ui, sans-serif;
+    color: #16253b;
+    background: #f3f6fb;
+    --navy: #10243f;
+    --blue: #205bb3;
+    --mint: #aef6df;
+    --dim: #465972;
+    --line: #d5dfec;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-padding-top: 1rem; }
+  body { margin: 0; }
+  a { color: #174a96; text-underline-offset: .2em; }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+  .wrap { width: min(69rem, 100% - 2.4rem); margin-inline: auto; }
+  .hero { color: white; background: var(--navy); padding: 1.2rem 0 2.8rem; }
+  .hero a { color: #dbeaff; }
+  .hero a:focus-visible { outline-color: var(--mint); }
+  .hero-grid { display: grid; grid-template-columns: 1.75fr 1fr; gap: 2rem; align-items: end; margin-top: 2rem; }
+  .eyebrow { color: var(--mint); font-size: .88rem; font-weight: 700; }
+  h1, h2 { font-family: Georgia, serif; line-height: 1.13; }
+  h1 { font-size: clamp(1.85rem, 5.4vw, 3.65rem); margin: .55rem 0 .85rem; }
+  h2 { font-size: clamp(1.65rem, 4vw, 2.25rem); margin: 0 0 1rem; }
+  h3 { font-size: 1.1rem; margin: 1.5rem 0 .55rem; line-height: 1.35; }
+  p, ul, ol { margin: .7rem 0; }
+  .intro { color: #dce8f7; max-width: 37rem; }
+  .opening { display: grid; gap: .3rem; border-left: 2px solid var(--mint); padding: .45rem 0 .45rem 1.15rem; }
+  .opening strong { font: 2rem/1.25 Georgia, serif; }
+  .opening span { font-size: .93rem; color: #dce8f7; }
+  .layout { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: clamp(1.3rem, 4vw, 3rem); padding-block: 2rem 3rem; }
+  nav { align-self: start; position: sticky; top: 1rem; font-size: .93rem; }
+  nav ul { list-style: none; padding: 0; display: grid; gap: .55rem; }
+  nav a { display: inline-block; padding-block: .12rem; }
+  section { background: #fff; border: 1px solid var(--line); border-radius: .9rem; padding: clamp(1rem, 4vw, 2rem); margin-bottom: 1.2rem; }
+  section > :last-child { margin-bottom: 0; }
+  .formula { padding: .6rem .85rem; background: #edf3fb; border-radius: .4rem; overflow-x: auto; }
+  math { font-size: 1.18em; }
+  math[display="block"] { margin: .2rem 0; }
+  .note { border-left: .2rem solid #00856e; padding: .35rem .8rem; background: #eaf8f3; }
+  .plot-card { margin: 1.1rem 0; padding: .85rem; border: 1px solid var(--line); border-radius: .7rem; }
+  .plot { display: block; width: min(100%, 29rem); height: auto; margin-inline: auto; }
+  .plot-card figcaption { color: var(--dim); font-size: .92rem; margin-top: .5rem; }
+  .controls { display: grid; gap: .5rem; max-width: 29rem; margin-inline: auto; }
+  .controls label { font-size: .94rem; }
+  .range { display: grid; grid-template-columns: 3.1rem minmax(0, 1fr); align-items: center; gap: .5rem; }
+  input { accent-color: var(--blue); }
+  button { font: inherit; font-size: .9rem; justify-self: start; background: #edf3fb; color: #174a96; padding: .3rem .65rem; border: 1px solid #9eb2cc; border-radius: .35rem; cursor: pointer; }
+  .steps { padding-left: 1.45rem; }
+  .steps li + li { margin-top: .9rem; }
+  .steps li::marker { color: #174a96; font-weight: 700; }
+  details { border: 1px solid var(--line); border-radius: .45rem; padding: .65rem .85rem; margin-top: .7rem; }
+  summary { color: #174a96; font-weight: 650; cursor: pointer; }
+  .source { margin-inline: .2rem; color: var(--dim); font-size: .9rem; }
+  @media (max-width: 45rem) {
+    .hero-grid, .layout { grid-template-columns: minmax(0, 1fr); }
+    .hero-grid { gap: 1rem; }
+    nav { position: static; }
+    nav ul { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
+  }
+  @media print {
+    :root { font-size: 11pt; background: #fff; }
+    .wrap { width: 100%; }
+    .hero, section { background: #fff; color: #000; }
+    .hero { padding: 0 0 .5rem; }
+    .hero-grid { display: block; margin: 0; }
+    .hero a, nav, .controls, .skip-print { display: none !important; }
+    .hero span, .hero .intro { color: #000; }
+    .layout { display: block; padding: 0; }
+    section { padding: .5rem 0; border: none; }
+    h2, h3 { break-after: avoid; }
+    .formula, figure { break-inside: avoid; }
+    figure .plot { width: 16rem; }
+  }
+  .lesson-nav { display: flex; flex-wrap: wrap; gap: .65rem 1.5rem; margin: 1.2rem .2rem; }
+
+
+  h1, h2 { overflow-wrap: anywhere; hyphens: auto; }
+  .plot-card figcaption strong { display: block; margin-bottom: .35rem; }
+  .controls select { width: fit-content; max-width: 100%; padding: .25rem .45rem; border: 1px solid #9eb2cc; border-radius: .35rem; background: white; color: inherit; font: inherit; }
+  .controls input, .controls button, .controls select { min-height: 1.6rem; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <a href="index.html">Все лекции</a>
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Лекция 8 · Предел и непрерывность</span>
+        <h1>Замечательные пределы</h1>
+        <p class="intro">Почему отношение sin x к x стремится к единице и откуда берётся число e в пределах степеней.</p>
+      </div>
+      <div class="opening"><strong>sin&nbsp;<i>x</i> / <i>x</i></strong><span>Как геометрия помогает вычислить этот предел?</span></div>
+    </div>
+  </div>
+</header>
+<div class="layout wrap">
+  <nav aria-label="Оглавление">
+    <strong>В этой лекции</strong>
+    <ul>
+      <li><a href="#first">Первый замечательный предел</a></li>
+      <li><a href="#second">Второй замечательный предел</a></li>
+      <li><a href="#practice">Задачи для тетради</a></li>
+    </ul>
+  </nav>
+  <main>
+<section id="first">
+  <h2>Первый замечательный предел</h2>
+  <p>Для малого положительного угла в радианах высота точки на единичной окружности, sin&nbsp;<i>x</i>, приближается по величине к длине дуги <i>x</i>. Чтобы оценить, насколько они близки, сравним их отношение.</p>
+  <p class="formula">При <i>x</i> → 0: &nbsp; sin&nbsp;<i>x</i> / <i>x</i> → 1. &nbsp; <strong>Угол измеряем в радианах.</strong></p>
+  <p>Для угла 0 &lt; <i>x</i> &lt; π/2 обозначим центр окружности через <i>O</i>, точку справа через <i>A</i> = (1, 0). Луч под углом <i>x</i> пересекает окружность в <i>P</i> и вертикальную касательную через <i>A</i> в <i>T</i>. Сравним площади вложенных фигур.</p>
+  <figure class="plot-card" id="circle">
+    <canvas class="plot" width="840" height="640" role="img" aria-label="Треугольник, сектор и внешний треугольник на единичной окружности" hidden></canvas>
+    <div class="controls" hidden>
+      <label for="circle-input">Угол <i>x</i> = <output id="circle-value">0,6</output> рад</label>
+      <input id="circle-input" type="range" min="15" max="85" step="5" value="60">
+      <button type="button">Вернуть <i>x</i> = 0,6</button>
+    </div>
+    <figcaption><strong data-readout>Площади: треугольник OAP ≈ 0,282, сектор OAP = 0,300, треугольник OAT ≈ 0,342.</strong> Внутренний треугольник закрашен зелёным, сектор добавляет синюю часть, внешний треугольник включает ещё светлую область. Уменьши угол и сравни границы.</figcaption>
+  </figure>
+  <ol class="steps">
+    <li>У треугольника <i>OAP</i> основание <i>OA</i> = 1, высота sin&nbsp;<i>x</i>. Площадь равна sin&nbsp;<i>x</i>/2. У сектора доля полного круга равна <i>x</i>/(2π), поэтому его площадь <i>x</i>/2.</li>
+    <li>У внешнего треугольника <i>OAT</i> высота <i>AT</i> = tan&nbsp;<i>x</i>, поскольку прилежащий катет равен 1. Площадь равна tan&nbsp;<i>x</i>/2. Значит, sin&nbsp;<i>x</i> ≤ <i>x</i> ≤ tan&nbsp;<i>x</i>.</li>
+    <li>Делим на положительные числа: из sin&nbsp;<i>x</i> ≤ <i>x</i> получаем верхнюю границу 1. Из <i>x</i> ≤ sin&nbsp;<i>x</i>/cos&nbsp;<i>x</i> получаем нижнюю границу cos&nbsp;<i>x</i>. Итак, cos&nbsp;<i>x</i> ≤ sin&nbsp;<i>x</i>/<i>x</i> ≤ 1.</li>
+    <li>При <i>x</i> → 0 справа cos&nbsp;<i>x</i> → 1, и отношение зажато между величинами с пределом 1. Для отрицательного угла отношение то же, что для противоположного положительного: sin(−<i>x</i>)/(−<i>x</i>) = sin&nbsp;<i>x</i>/<i>x</i>. Значит, предел двусторонний.</li>
+  </ol>
+  <h3>Как распознать нужную подстановку</h3>
+  <p>В записи sin&nbsp;<i>u</i>/<i>u</i> аргумент синуса и знаменатель должны совпадать, а <i>u</i> должен стремиться к 0. Например, при <i>x</i> → 0:</p>
+  <p class="formula">sin(5<i>x</i>) / sin(2<i>x</i>) = [sin(5<i>x</i>)/(5<i>x</i>)] · (5/2) · [2<i>x</i>/sin(2<i>x</i>)] → 5/2.</p>
+  <p>Оба отношения с синусом стремятся к 1. У второго взято обратное отношение, что допустимо: соответствующий предел равен 1 и отделён от нуля. Полезны также tan&nbsp;<i>x</i> = sin&nbsp;<i>x</i>/cos&nbsp;<i>x</i> и 1 − cos&nbsp;<i>x</i> = 2sin²(<i>x</i>/2). Последняя формула превращает предел (1 − cos&nbsp;<i>x</i>)/<i>x</i>² в (1/2)[sin(<i>x</i>/2)/(<i>x</i>/2)]².</p>
+</section>
+<section id="second">
+  <h2>Второй замечательный предел</h2>
+  <p>Представь единицу денег и рост на 100% за год. При начислении один раз в конце года получаем 2. Если начислять по 50% каждые полгода, получаем (1 + 1/2)² = 2,25. При <i>n</i> равных периодах результат (1 + 1/<i>n</i>)<sup><i>n</i></sup>. Эта последовательность имеет предел <i>e</i> ≈ 2,71828.</p>
+  <p class="formula">При <i>t</i> → +∞: &nbsp; (1 + 1/<i>t</i>)<sup><i>t</i></sup> → <i>e</i>.<br>При <i>u</i> → 0: &nbsp; (1 + <i>u</i>)<sup>1/<i>u</i></sup> → <i>e</i>.</p>
+  <figure class="plot-card" id="growth">
+    <canvas class="plot" width="840" height="560" role="img" aria-label="Приближение последовательности начислений к числу e" hidden></canvas>
+    <div class="controls" hidden>
+      <label for="growth-input">Число периодов <i>n</i> = <output id="growth-value">8</output></label>
+      <input id="growth-input" type="range" min="1" max="40" step="1" value="8">
+      <button type="button">Вернуть <i>n</i> = 8</button>
+    </div>
+    <figcaption><strong data-readout>При n = 8 результат примерно 2,566. Предел e ≈ 2,71828.</strong> Сравни изменение между 1 и 2 начислениями с изменением между 20 и 40.</figcaption>
+  </figure>
+  <details><summary>Почему обе записи имеют один предел</summary>
+    <p>Сначала можно определить <i>e</i> как предел последовательности <i>a</i><sub><i>n</i></sub> = (1 + 1/<i>n</i>)<sup><i>n</i></sup>. Раскрытие степени даёт 1 + 1 и слагаемые с номерами <i>k</i> от 2 до <i>n</i>. У слагаемого с номером <i>k</i> стоит 1/<i>k</i>!, умноженное на (1 − 1/<i>n</i>) · … · (1 − (<i>k</i> − 1)/<i>n</i>). При увеличении <i>n</i> эти множители растут и появляется ещё одно положительное слагаемое. Значит, последовательность растёт. Она ограничена суммой 1 + 1 + 1/2 + 1/4 + … = 3, поскольку <i>k</i>! ≥ 2<sup><i>k</i>−1</sup> при <i>k</i> ≥ 2. Возрастающая ограниченная последовательность имеет предел.</p>
+    <p>Для вещественного <i>t</i> возьмём целое <i>n</i> так, что <i>n</i> ≤ <i>t</i> &lt; <i>n</i> + 1. Основание заключено между 1 + 1/(<i>n</i> + 1) и 1 + 1/<i>n</i>. Все эти числа больше 1, поэтому снизу можно взять меньшие основание и показатель, сверху — большие.</p>
+    <p class="formula">(1 + 1/(<i>n</i> + 1))<sup><i>n</i></sup> ≤ (1 + 1/<i>t</i>)<sup><i>t</i></sup> ≤ (1 + 1/<i>n</i>)<sup><i>n</i>+1</sup>.</p>
+    <p>Крайние степени отличаются от последовательностей, стремящихся к <i>e</i>, на множители 1/(1 + 1/(<i>n</i> + 1)) и 1 + 1/<i>n</i>. Оба множителя стремятся к 1. Получаем предел для вещественного <i>t</i>, а подстановка <i>u</i> = 1/<i>t</i> даёт запись при <i>u</i> → 0 справа.</p>
+    <p>Для подхода слева, при −1 &lt; <i>u</i> &lt; 0, положим <i>v</i> = −<i>u</i>/(1 + <i>u</i>). Тогда <i>v</i> → 0 справа, 1 + <i>u</i> = 1/(1 + <i>v</i>), а −1/<i>u</i> = 1/<i>v</i> + 1. Поэтому (1 + <i>u</i>)<sup>1/<i>u</i></sup> = (1 + <i>v</i>)<sup>1/<i>v</i></sup>(1 + <i>v</i>) → <i>e</i> · 1.</p>
+  </details>
+  <h3>Типовая задача с изменённым показателем</h3>
+  <p>Найдём предел (1 − 3<i>x</i>)<sup>2/<i>x</i></sup> при <i>x</i> → 0. Основание положительно возле нуля. Обозначим <i>u</i> = −3<i>x</i>. Тогда <i>u</i> → 0 и 2/<i>x</i> = −6/<i>u</i>.</p>
+  <p class="formula">(1 − 3<i>x</i>)<sup>2/<i>x</i></sup> = [(1 + <i>u</i>)<sup>1/<i>u</i></sup>]<sup>−6</sup> → <i>e</i><sup>−6</sup>.</p>
+  <p>В общем случае при <i>u</i> → 0 и <i>uv</i> → <i>L</i> получаем (1 + <i>u</i>)<sup><i>v</i></sup> → <i>e</i><sup><i>L</i></sup>. Для <i>u</i> ≠ 0 переписываем как [(1 + <i>u</i>)<sup>1/<i>u</i></sup>]<sup><i>uv</i></sup>. Если <i>u</i> = 0, значение равно 1 и <i>uv</i> = 0. Переход к пределу использует непрерывность показательной функции и логарифма при положительном основании.</p>
+</section>
+<section id="practice">
+  <h2>Задачи для тетради</h2>
+  <p>В № 1–5, 8–9 и 12 переменная <i>x</i> стремится к 0. В каждой задаче выпиши, какое выражение подставляешь в замечательный предел.</p>
+  <ol class="steps">
+    <li>sin(3<i>x</i>)/<i>x</i>.</li><li>sin(7<i>x</i>)/sin(2<i>x</i>).</li><li>tan(4<i>x</i>)/<i>x</i>.</li>
+    <li>(1 − cos&nbsp;<i>x</i>)/<i>x</i>².</li><li>(1 − cos(3<i>x</i>))/<i>x</i>².</li>
+    <li>sin(<i>x</i> − 2)/(<i>x</i> − 2) при <i>x</i> → 2.</li><li><i>n</i> sin(2/<i>n</i>) при <i>n</i> → ∞.</li>
+    <li>(1 + 3<i>x</i>)<sup>1/<i>x</i></sup>.</li><li>(1 − 2<i>x</i>)<sup>3/<i>x</i></sup>.</li>
+    <li>[(<i>x</i> + 4)/(<i>x</i> + 1)]<sup><i>x</i></sup> при <i>x</i> → +∞.</li>
+    <li>(1 + 2/<i>n</i>)<sup>3<i>n</i></sup> при <i>n</i> → ∞.</li>
+    <li>[sin(2<i>x</i>)/<i>x</i>] · (1 + <i>x</i>)<sup>2/<i>x</i></sup>.</li>
+  </ol>
+  <details><summary>Подсказки к № 5 и № 10</summary><p>№ 5. Запиши 1 − cos(3<i>x</i>) как 2sin²(3<i>x</i>/2). № 10. Основание равно 1 + 3/(<i>x</i> + 1). Вычисли предел произведения этой добавки на показатель <i>x</i>.</p></details>
+  <details><summary>Ответы для сверки</summary><ol class="steps">
+    <li>3.</li><li>7/2.</li><li>4.</li><li>1/2.</li><li>9/2.</li><li>1.</li><li>2.</li><li><i>e</i><sup>3</sup>.</li><li><i>e</i><sup>−6</sup>.</li><li><i>e</i><sup>3</sup>.</li><li><i>e</i><sup>6</sup>.</li><li>2<i>e</i><sup>2</sup>.</li>
+  </ol></details>
+  <h3>Устная проверка</h3>
+  <ul><li>Какие три площади сравнивают в доказательстве первого предела? Зачем нужны радианы?</li><li>Как из (1 + <i>u</i>)<sup>1/<i>u</i></sup> → <i>e</i> получить предел степени с другим показателем?</li></ul>
+</section>
+    <p class="source">По программе БГУИР для ПИ, раздел «Предел и непрерывность».</p>
+    <p class="lesson-nav"><a href="07-svoystva-i-neopredelennosti.html">Лекция 7. Свойства пределов и неопределённости</a> <a href="09-nepreryvnost.html">Лекция 9. Непрерывность</a></p>
+  </main>
+</div>
+<script>
+const blue = '#205bb3';
+const teal = '#087861';
+const amber = '#93450f';
+const violet = '#733a85';
+const ink = '#465972';
+const grid = '#d5dfec';
+const bg = '#f4f8fd';
+const number = (value, digits = 3) => new Intl.NumberFormat('ru', {maximumFractionDigits: digits}).format(value).replace('-', '−');
+
+function setupPlot(id, options, draw) {
+  const figure = document.getElementById(id);
+  const canvas = figure.querySelector('canvas');
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const control = figure.querySelector('input, select');
+  const valueLabel = figure.querySelector('.controls output');
+  const readout = figure.querySelector('[data-readout]');
+  const reset = figure.querySelector('button');
+  const width = canvas.width / 2;
+  const height = canvas.height / 2;
+  const [xmin, xmax, ymin, ymax] = options.bounds;
+  const [xTicks, yTicks] = options.ticks;
+  const pad = {left: 55, right: 37, top: 21, bottom: 33};
+  let sx = (width - pad.left - pad.right) / (xmax - xmin);
+  let sy = (height - pad.top - pad.bottom) / (ymax - ymin);
+  if (options.equal) {
+    const scale = Math.min(sx, sy);
+    pad.left += (sx - scale) * (xmax - xmin) / 2;
+    pad.top += (sy - scale) * (ymax - ymin) / 2;
+    sx = scale;
+    sy = scale;
+  }
+  const point = (x, y) => [pad.left + (x - xmin) * sx, pad.top + (ymax - y) * sy];
+  ctx.scale(2, 2);
+
+  function path(points, color, lineWidth = 1.5, dashed = false) {
+    ctx.beginPath();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = lineWidth;
+    ctx.setLineDash(dashed ? [5, 4] : []);
+    ctx.moveTo(...point(...points[0]));
+    for (const xy of points.slice(1)) ctx.lineTo(...point(...xy));
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  function fill(points, color) {
+    ctx.beginPath();
+    ctx.moveTo(...point(...points[0]));
+    for (const xy of points.slice(1)) ctx.lineTo(...point(...xy));
+    ctx.closePath();
+    ctx.fillStyle = color;
+    ctx.fill();
+  }
+
+  function label(text, x, y, dx = 0, dy = 0, color = ink, align = 'left') {
+    const [px, py] = point(x, y);
+    ctx.fillStyle = color;
+    ctx.font = 'bold 15px system-ui';
+    ctx.textAlign = align;
+    ctx.fillText(text, px + dx, py + dy);
+    ctx.textAlign = 'left';
+  }
+
+  function dot(x, y, color, hollow = false, radius = 4.6) {
+    ctx.beginPath();
+    ctx.arc(...point(x, y), radius, 0, 2 * Math.PI);
+    ctx.fillStyle = hollow ? bg : color;
+    ctx.fill();
+    if (hollow) {
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+  }
+
+  function axes() {
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, width, height);
+    for (const x of xTicks) {
+      path([[x, ymin], [x, ymax]], grid, 1);
+      label(number(x), x, ymin, 0, 19, ink, 'center');
+    }
+    for (const y of yTicks) {
+      path([[xmin, y], [xmax, y]], grid, 1);
+      label(number(y), xmin, y, -8, 4, ink, 'right');
+    }
+    const xZero = Math.max(xmin, 0);
+    const yZero = Math.max(ymin, 0);
+    path([[xmin, yZero], [xmax, yZero]], ink);
+    path([[xZero, ymin], [xZero, ymax]], ink);
+    label(options.xLabel || 'x', xmax, yZero, 8, -4);
+    label(options.yLabel || 'y', xZero, ymax, 8, -5);
+  }
+
+  function refresh() {
+    axes();
+    const result = draw({path, fill, label, dot}, control.value);
+    if (valueLabel) valueLabel.value = result.value;
+    readout.textContent = result.text;
+    canvas.setAttribute('aria-label', result.text);
+  }
+
+  control.addEventListener('input', refresh);
+  if (reset) {
+    reset.addEventListener('click', () => {
+      control.value = control.defaultValue;
+      refresh();
+    });
+  }
+  refresh();
+  canvas.hidden = false;
+  figure.querySelector('.controls').hidden = false;
+}
+
+setupPlot('circle', {bounds: [-0.15, 1.38, -0.12, 1.26], ticks: [[1],[1]], equal: true, xLabel: 'X', yLabel: 'Y'}, ({path, fill, label, dot}, value) => {
+  const angle = Number(value) / 100;
+  const origin = [0,0], a = [1,0];
+  const p = [Math.cos(angle),Math.sin(angle)];
+  const tangent = [1,Math.tan(angle)];
+  const arc = end => Array.from({length: 51}, (_, index) => {
+    const theta = end * index / 50;
+    return [Math.cos(theta),Math.sin(theta)];
+  });
+  fill([origin,a,tangent], '#f7e8d9');
+  fill([origin, ...arc(angle)], '#d9e7fd');
+  fill([origin,a,p], '#c5eadc');
+  path(arc(Math.PI/2), ink, 1.6);
+  path([origin,tangent], amber, 2.2);
+  path([[1,-0.04],[1,1.24]], amber, 1.8);
+  path([a,p], teal, 2);
+  path(arc(angle).map(([x,y])=>[0.28*x,0.28*y]), violet, 1.7);
+  label('x', 0.34*Math.cos(angle/2), 0.34*Math.sin(angle/2), 0, -4, violet);
+  dot(...origin,ink);
+  dot(...a,ink);
+  dot(...p,teal);
+  dot(...tangent,amber);
+  label('O', ...origin, -16, 17);
+  label('A', ...a, 8, 17);
+  label('P', ...p, -21, 6, teal);
+  label('T', ...tangent, 11, 1, amber);
+  return {value: number(angle), text: 'Площади: треугольник OAP ≈ ' + number(p[1]/2) + ', сектор OAP = ' + number(angle/2) + ', треугольник OAT ≈ ' + number(tangent[1]/2) + '.'};
+});
+
+setupPlot('growth', {bounds: [0, 41, 1.95, 2.78], ticks: [[1,10,20,30,40],[2,2.25,2.5]], xLabel: 'n', yLabel: 'aₙ'}, ({path,label,dot}, value) => {
+  const n = Number(value);
+  const at = k => Math.exp(k*Math.log1p(1/k));
+  path([[0,Math.E],[41,Math.E]], teal, 1.7, true);
+  label('e ≈ 2,71828', 26, Math.E, 0, -7, teal);
+  for (let k=1; k<=40; k+=1) dot(k, at(k), blue, false, 2.8);
+  path([[n,1.95],[n,at(n)]], amber, 1.4, true);
+  dot(n, at(n), amber, false, 5.4);
+  return {value: n, text: 'При n = ' + n + ' результат примерно ' + number(at(n),5) + '. До e остаётся примерно ' + number(Math.E-at(n),5) + '.'};
+});
+</script>
+</body>
+</html>
