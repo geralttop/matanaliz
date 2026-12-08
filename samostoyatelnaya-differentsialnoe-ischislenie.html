@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Самостоятельная · Дифференциальное исчисление одной переменной</title>
+<style>
+  :root { color-scheme: light; font: 17px/1.6 system-ui, sans-serif; color: #16253b; background: #f3f6fb; }
+  * { box-sizing: border-box; }
+  body { margin: 0; overflow-wrap: break-word; }
+  .wrap { width: min(48rem, 100% - 2.4rem); margin-inline: auto; }
+  a { color: #174a96; text-underline-offset: .2em; }
+  :focus-visible { outline: 3px solid #205bb3; outline-offset: 4px; }
+  header { background: #10243f; color: #fff; padding: 1.2rem 0 2rem; }
+  header a { color: #dbeaff; }
+  header a:focus-visible { outline-color: #aef6df; }
+  h1 { font: 700 clamp(1.8rem, 5.6vw, 3.5rem)/1.12 Georgia, serif; margin: .35rem 0 .7rem; }
+  h2 { font: 700 1.65rem/1.2 Georgia, serif; margin: 0 0 1rem; }
+  .placement { margin: 1.2rem 0 0; color: #aef6df; font-size: .93rem; font-weight: 650; }
+  .generated { margin: 0; color: #dce8f7; font-size: .95rem; }
+  main { padding-block: 1.6rem 2.5rem; }
+  section { background: #fff; border: 1px solid #d5dfec; border-radius: .85rem; padding: clamp(1rem, 4vw, 2rem); }
+  p { margin: .65rem 0; }
+  ol { padding-left: 1.65rem; margin: 1.05rem 0 0; }
+  li + li { margin-top: .65rem; }
+  li::marker { font-weight: 700; color: #174a96; }
+  .tasks li { padding-block: .12rem; }
+  math { font-size: 1.16em; vertical-align: middle; }
+  .limit-op { vertical-align: middle; }
+  details { margin-top: 1.45rem; border: 1px solid #d5dfec; border-radius: .55rem; padding: .7rem .85rem; }
+  summary { color: #174a96; cursor: pointer; font-weight: 650; }
+  nav { display: flex; flex-wrap: wrap; gap: .55rem 1.35rem; margin-block: 1.15rem 0; }
+  @media print {
+    :root { color: #000; background: #fff; font-size: 11pt; }
+    header { color: #000; background: #fff; padding: 0; }
+    header a, nav, details { display: none !important; }
+    .placement, .generated { color: #000; margin: 0; }
+    .wrap { width: 100%; }
+    main { padding: .7rem 0 0; }
+    section { padding: 0; border: 0; }
+    h1 { font-size: 23pt; }
+    li { break-inside: avoid; }
+  }
+
+  h1 { overflow-wrap: anywhere; hyphens: auto; }
+  math { max-width: 100%; }
+  .solution-steps { overflow-x: auto; margin: .3rem 0; }
+  .solution-steps math { margin-block: .35rem; }
+  @media screen and (max-width: 30rem) {
+    .wrap { width: calc(100% - 1.5rem); }
+    section { padding: .85rem; }
+    details { padding-inline: .5rem; }
+    details ol { padding-left: 1.25rem; }
+    .solution-steps math { font-size: 1.08em; }
+  }
+  @page { size: A4; margin: 13mm; }
+  @media print {
+    body { line-height: 1.4; }
+    .tasks li + li { margin-top: .52rem; }
+  }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a href="index.html">Все лекции</a>
+  <p class="placement">Самостоятельная работа · лекции 10–15</p>
+  <h1>Дифференциальное исчисление одной переменной</h1>
+  <p class="generated">Сгенерировано ИИ.</p>
+</div></header>
+<main class="wrap">
+  <section aria-labelledby="tasks">
+    <h2 id="tasks">10 заданий для тетради</h2>
+    <p>Записывай ход решения. Открой ответы после того, как решишь задачи.</p>
+    <ol class="tasks">
+      <li>Пусть <math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mi>x</mi></math>. Найди наклон секущей между <math><mi>x</mi><mo>=</mo><mn>2</mn></math> и <math><mi>x</mi><mo>=</mo><mn>2,5</mn></math>. Затем по определению вычисли <math><mi>f</mi><mo>′</mo><mo>(</mo><mn>2</mn><mo>)</mo></math>.</li>
+      <li>Запиши уравнение касательной к <math><mi>y</mi><mo>=</mo><msqrt><mrow><mi>x</mi></mrow></msqrt></math> в точке с абсциссой <math><mn>4</mn></math>. Проверь, что прямая проходит через точку касания.</li>
+      <li>Найди производные функций. а) <math><mo>(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo>)</mo><mi mathvariant="normal">cos</mi><mi>x</mi></math>. б) <math><mfrac><mrow><mi mathvariant="normal">sin</mi><mo>(</mo><mn>2</mn><mi>x</mi><mo>)</mo></mrow><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow></mfrac></math>.</li>
+      <li>Пусть <math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><mi>x</mi></math>. Найди производную обратной функции в точке <math><mn>10</mn></math>. Укажи, при каком <math><mi>x</mi></math> нужно вычислить <math><mi>f</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo></math>.</li>
+      <li>Приблизительно вычисли <math><msqrt><mrow><mn>24,8</mn></mrow></msqrt></math> с помощью дифференциала. Укажи исходную точку, шаг <math><mi mathvariant="normal">d</mi><mi>x</mi></math> и поправку <math><mi mathvariant="normal">d</mi><mi>y</mi></math>.</li>
+      <li>Для <math><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>4</mn></msup></math> найди <math><mi>y</mi><mo>‴</mo></math>, <math><msup><mi mathvariant="normal">d</mi><mn>2</mn></msup><mi>y</mi></math> и <math><mo>(</mo><mi mathvariant="normal">d</mi><mi>y</mi><msup><mo>)</mo><mn>2</mn></msup></math> при <math><mi>x</mi><mo>=</mo><mo>−</mo><mn>1</mn></math>. Сначала запиши выражения через <math><mi>x</mi></math>, затем подставь значение.</li>
+      <li>Вычисли по правилу Лопиталя <math><munder><mo movablelimits="false">lim</mo><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><msup><mi mathvariant="normal">e</mi><mrow><mn>3</mn><mi>x</mi></mrow></msup><mo>−</mo><mn>1</mn><mo>−</mo><mn>3</mn><mi>x</mi></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac></math>. Укажи вид неопределённости перед каждым применением.</li>
+      <li>Для <math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup></math> найди интервалы возрастания и убывания, а также точки локального максимума и минимума.</li>
+      <li>Найди наибольшее и наименьшее значения <math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mo>|</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>|</mo><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup></math> на <math><mo>[</mo><mn>0</mn><mo>;</mo><mn>2</mn><mo>]</mo></math>. Перечисли все точки, значения в которых надо сравнить.</li>
+      <li>Для <math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msup><mi>x</mi><mn>4</mn></msup><mo>−</mo><mn>2</mn><msup><mi>x</mi><mn>3</mn></msup></math> найди интервалы выпуклости и точки перегиба. Сделай набросок графика в окрестности каждой точки перегиба.</li>
+    </ol>
+    <details><summary>Ответы для сверки</summary>
+      <ol>
+        <li>Значения в концах секущей: <math><mi>f</mi><mo>(</mo><mn>2</mn><mo>)</mo><mo>=</mo><mn>2</mn></math> и <math><mi>f</mi><mo>(</mo><mn>2,5</mn><mo>)</mo><mo>=</mo><mn>3,75</mn></math>. Значит, её наклон равен <math><mfrac><mrow><mn>3,75</mn><mo>−</mo><mn>2</mn></mrow><mrow><mn>0,5</mn></mrow></mfrac><mo>=</mo><mn>3,5</mn></math>. Для производной берём переменный шаг <math><mi>h</mi></math>. При <math><mi>h</mi><mo>≠</mo><mn>0</mn></math> разностное отношение упрощается:
+<div class="solution-steps"><math display="block"><mfrac><mrow><mi>f</mi><mo>(</mo><mn>2</mn><mo>+</mo><mi>h</mi><mo>)</mo><mo>−</mo><mi>f</mi><mo>(</mo><mn>2</mn><mo>)</mo></mrow><mrow><mi>h</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>3</mn><mi>h</mi><mo>+</mo><msup><mi>h</mi><mn>2</mn></msup></mrow><mrow><mi>h</mi></mrow></mfrac></math><math display="block"><mo>=</mo><mn>3</mn><mo>+</mo><mi>h</mi><mo>.</mo></math></div>
+<div class="solution-steps"><math display="block"><mi>f</mi><mo>′</mo><mo>(</mo><mn>2</mn><mo>)</mo><mo>=</mo><munder><mo movablelimits="false">lim</mo><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mo>(</mo><mn>3</mn><mo>+</mo><mi>h</mi><mo>)</mo><mo>=</mo><mn>3</mn><mo>.</mo></math></div></li>
+        <li>Точка касания <math><mo>(</mo><mn>4</mn><mo>;</mo><mn>2</mn><mo>)</mo></math>. Производная равна <math><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn><msqrt><mrow><mi>x</mi></mrow></msqrt></mrow></mfrac></math>, поэтому наклон при <math><mi>x</mi><mo>=</mo><mn>4</mn></math> равен <math><mfrac><mrow><mn>1</mn></mrow><mrow><mn>4</mn></mrow></mfrac></math>.
+<div class="solution-steps"><math display="block"><mi>y</mi><mo>−</mo><mn>2</mn><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>4</mn></mrow></mfrac><mo>(</mo><mi>x</mi><mo>−</mo><mn>4</mn><mo>)</mo></math></div>
+<div class="solution-steps"><math display="block"><mi>y</mi><mo>=</mo><mfrac><mrow><mi>x</mi></mrow><mrow><mn>4</mn></mrow></mfrac><mo>+</mo><mn>1</mn><mo>.</mo></math></div>
+При <math><mi>x</mi><mo>=</mo><mn>4</mn></math> правая часть равна <math><mn>2</mn></math>.</li>
+        <li>В пункте а) применяем правило произведения:
+<div class="solution-steps"><math display="block"><mi>y</mi><mo>′</mo><mo>=</mo><mn>2</mn><mi>x</mi><mi mathvariant="normal">cos</mi><mi>x</mi><mo>−</mo><mo>(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo>)</mo><mi mathvariant="normal">sin</mi><mi>x</mi><mo>.</mo></math></div>
+В пункте б) применяем правило частного. Производная <math><mi mathvariant="normal">sin</mi><mo>(</mo><mn>2</mn><mi>x</mi><mo>)</mo></math> равна <math><mn>2</mn><mi mathvariant="normal">cos</mi><mo>(</mo><mn>2</mn><mi>x</mi><mo>)</mo></math> по правилу цепочки.
+<div class="solution-steps"><math display="block"><mi>y</mi><mo>′</mo><mo>=</mo><mfrac><mrow><mi>N</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>1</mn><msup><mo>)</mo><mn>2</mn></msup></mrow></mfrac><mo>,</mo></math><math display="block"><mi>N</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>2</mn><mo>(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo>)</mo><mi mathvariant="normal">cos</mi><mo>(</mo><mn>2</mn><mi>x</mi><mo>)</mo></math><math display="block"><mo>−</mo><mi mathvariant="normal">sin</mi><mo>(</mo><mn>2</mn><mi>x</mi><mo>)</mo><mo>.</mo></math></div>
+Формула верна при <math><mi>x</mi><mo>≠</mo><mo>−</mo><mn>1</mn></math>.</li>
+        <li>Сначала ищем аргумент, дающий значение <math><mn>10</mn></math>. Так как <math><mi>f</mi><mo>(</mo><mn>2</mn><mo>)</mo><mo>=</mo><mn>8</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>10</mn></math>, берём <math><mi>x</mi><mo>=</mo><mn>2</mn></math>. Производная <math><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn></math> положительна всюду, поэтому <math><mi>f</mi></math> строго возрастает и обратная функция определена в окрестности <math><mn>10</mn></math>. Наклон исходной функции равен <math><mi>f</mi><mo>′</mo><mo>(</mo><mn>2</mn><mo>)</mo><mo>=</mo><mn>13</mn></math>.
+<div class="solution-steps"><math display="block"><mo>(</mo><msup><mi>f</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>)</mo><mo>′</mo><mo>(</mo><mn>10</mn><mo>)</mo><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>f</mi><mo>′</mo><mo>(</mo><mn>2</mn><mo>)</mo></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>13</mn></mrow></mfrac><mo>.</mo></math></div></li>
+        <li>Берём <math><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mn>25</mn></math>, где <math><mi>f</mi><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo><mo>=</mo><mn>5</mn></math>, и <math><mi mathvariant="normal">d</mi><mi>x</mi><mo>=</mo><mo>−</mo><mn>0,2</mn></math>. Производная в точке <math><mn>25</mn></math> равна <math><mfrac><mrow><mn>1</mn></mrow><mrow><mn>10</mn></mrow></mfrac></math>.
+<div class="solution-steps"><math display="block"><mi mathvariant="normal">d</mi><mi>y</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>10</mn></mrow></mfrac><mo>·</mo><mo>(</mo><mo>−</mo><mn>0,2</mn><mo>)</mo><mo>=</mo><mo>−</mo><mn>0,02</mn></math></div>
+<div class="solution-steps"><math display="block"><msqrt><mrow><mn>24,8</mn></mrow></msqrt><mo>≈</mo><mn>5</mn><mo>−</mo><mn>0,02</mn><mo>=</mo><mn>4,98</mn><mo>.</mo></math></div></li>
+        <li>Здесь <math><mi>y</mi><mo>′</mo><mo>=</mo><mn>4</mn><msup><mi>x</mi><mn>3</mn></msup></math>, <math><mi>y</mi><mo>″</mo><mo>=</mo><mn>12</mn><msup><mi>x</mi><mn>2</mn></msup></math>, <math><mi>y</mi><mo>‴</mo><mo>=</mo><mn>24</mn><mi>x</mi></math>. Формулы для двух выражений различаются:
+<div class="solution-steps"><math display="block"><msup><mi mathvariant="normal">d</mi><mn>2</mn></msup><mi>y</mi><mo>=</mo><mn>12</mn><msup><mi>x</mi><mn>2</mn></msup><mo>(</mo><mi mathvariant="normal">d</mi><mi>x</mi><msup><mo>)</mo><mn>2</mn></msup></math></div>
+<div class="solution-steps"><math display="block"><mo>(</mo><mi mathvariant="normal">d</mi><mi>y</mi><msup><mo>)</mo><mn>2</mn></msup><mo>=</mo><mo>(</mo><mn>4</mn><msup><mi>x</mi><mn>3</mn></msup><mi mathvariant="normal">d</mi><mi>x</mi><msup><mo>)</mo><mn>2</mn></msup></math><math display="block"><mo>=</mo><mn>16</mn><msup><mi>x</mi><mn>6</mn></msup><mo>(</mo><mi mathvariant="normal">d</mi><mi>x</mi><msup><mo>)</mo><mn>2</mn></msup><mo>.</mo></math></div>
+При <math><mi>x</mi><mo>=</mo><mo>−</mo><mn>1</mn></math> получаем <math><mi>y</mi><mo>‴</mo><mo>=</mo><mo>−</mo><mn>24</mn></math>, <math><msup><mi mathvariant="normal">d</mi><mn>2</mn></msup><mi>y</mi><mo>=</mo><mn>12</mn><mo>(</mo><mi mathvariant="normal">d</mi><mi>x</mi><msup><mo>)</mo><mn>2</mn></msup></math> и <math><mo>(</mo><mi mathvariant="normal">d</mi><mi>y</mi><msup><mo>)</mo><mn>2</mn></msup><mo>=</mo><mn>16</mn><mo>(</mo><mi mathvariant="normal">d</mi><mi>x</mi><msup><mo>)</mo><mn>2</mn></msup></math>.</li>
+        <li>Сначала числитель и знаменатель стремятся к нулю. Производная знаменателя <math><mn>2</mn><mi>x</mi></math> отлична от нуля при <math><mi>x</mi><mo>≠</mo><mn>0</mn></math>. После первого применения снова получаем форму <math><mfrac><mrow><mn>0</mn></mrow><mrow><mn>0</mn></mrow></mfrac></math>, а производная нового знаменателя равна <math><mn>2</mn></math>.
+<div class="solution-steps"><math display="block"><munder><mo movablelimits="false">lim</mo><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><msup><mi mathvariant="normal">e</mi><mrow><mn>3</mn><mi>x</mi></mrow></msup><mo>−</mo><mn>1</mn><mo>−</mo><mn>3</mn><mi>x</mi></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac></math><math display="block"><mo>=</mo><munder><mo movablelimits="false">lim</mo><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mn>3</mn><msup><mi mathvariant="normal">e</mi><mrow><mn>3</mn><mi>x</mi></mrow></msup><mo>−</mo><mn>3</mn></mrow><mrow><mn>2</mn><mi>x</mi></mrow></mfrac></math><math display="block"><mo>=</mo><munder><mo movablelimits="false">lim</mo><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mn>9</mn><msup><mi mathvariant="normal">e</mi><mrow><mn>3</mn><mi>x</mi></mrow></msup></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>9</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>.</mo></math></div></li>
+        <li>Производная <math><mi>f</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>3</mn><mi>x</mi><mo>(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo>)</mo></math>. Её знак по промежуткам слева направо: плюс, минус, плюс. Функция растёт на <math><mo>(</mo><mo>−</mo><mo>∞</mo><mo>;</mo><mn>0</mn><mo>)</mo></math> и <math><mo>(</mo><mn>2</mn><mo>;</mo><mo>+</mo><mo>∞</mo><mo>)</mo></math>, убывает на <math><mo>(</mo><mn>0</mn><mo>;</mo><mn>2</mn><mo>)</mo></math>. Точка локального максимума <math><mo>(</mo><mn>0</mn><mo>;</mo><mn>0</mn><mo>)</mo></math>, точка локального минимума <math><mo>(</mo><mn>2</mn><mo>;</mo><mo>−</mo><mn>4</mn><mo>)</mo></math>.</li>
+        <li>При <math><mi>x</mi><mo>&lt;</mo><mn>1</mn></math> функция равна <math><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mi>x</mi><mo>+</mo><mn>1</mn></math>, а производная <math><mn>2</mn><mi>x</mi><mo>−</mo><mn>1</mn></math> обращается в ноль при <math><mi>x</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math>. При <math><mi>x</mi><mo>&gt;</mo><mn>1</mn></math> производная <math><mn>2</mn><mi>x</mi><mo>+</mo><mn>1</mn></math> положительна. Добавляем точку излома <math><mi>x</mi><mo>=</mo><mn>1</mn></math> и оба конца.
+<div class="solution-steps"><math display="block"><mi>f</mi><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mn>1</mn><mo>,</mo><mi>f</mi><mo>(</mo><mn>1</mn><mo>)</mo><mo>=</mo><mn>1</mn></math></div>
+<div class="solution-steps"><math display="block"><mi>f</mi><mo>(</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo><mo>=</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>4</mn></mrow></mfrac><mo>,</mo><mi>f</mi><mo>(</mo><mn>2</mn><mo>)</mo><mo>=</mo><mn>5</mn><mo>.</mo></math></div>
+Минимум <math><mfrac><mrow><mn>3</mn></mrow><mrow><mn>4</mn></mrow></mfrac></math> при <math><mi>x</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math>, максимум <math><mn>5</mn></math> при <math><mi>x</mi><mo>=</mo><mn>2</mn></math>.</li>
+        <li>Вторая производная <math><mi>f</mi><mo>″</mo><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>12</mn><mi>x</mi><mo>(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo></math>. Слева от <math><mn>0</mn></math> и справа от <math><mn>1</mn></math> она положительна, поэтому график выпуклый вниз. Между <math><mn>0</mn></math> и <math><mn>1</mn></math> она отрицательна, поэтому график выпуклый вверх. В обеих точках выпуклость меняется. Координаты перегибов <math><mo>(</mo><mn>0</mn><mo>;</mo><mn>0</mn><mo>)</mo></math> и <math><mo>(</mo><mn>1</mn><mo>;</mo><mo>−</mo><mn>1</mn><mo>)</mo></math>. Для наброска отметь, что касательная в первом перегибе горизонтальна, а во втором имеет наклон <math><mo>−</mo><mn>2</mn></math>.</li>
+      </ol>
+    </details>
+  </section>
+  <nav aria-label="Навигация по курсу">
+    <a href="15-vypuklost-i-peregib.html">Лекция 15. Выпуклость и точки перегиба</a>
+    <a href="index.html">К оглавлению курса</a>
+  </nav>
+</main>
+</body>
+</html>

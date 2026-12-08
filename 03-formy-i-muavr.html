@@ -123,15 +123,15 @@
   <main>
 <section id="forms">
   <h2>Как заменить координаты длиной и углом</h2>
-  <p>Представь стрелку длиной 2 из начала координат под углом π/3, то есть 60°. Где её конец? Если взять стрелку длиной 1 под тем же углом, её координаты по определению синуса и косинуса равны cos(π/3) и sin(π/3). Удлинение вдвое удваивает обе координаты.</p>
+  <p>Представь стрелку длиной 2 из начала координат под углом <math><mfrac><mrow><mi>π</mi></mrow><mrow><mn>3</mn></mrow></mfrac></math>, то есть 60°. Где её конец? Если взять стрелку длиной 1 под тем же углом, её координаты по определению синуса и косинуса равны cos(<math><mfrac><mrow><mi>π</mi></mrow><mrow><mn>3</mn></mrow></mfrac></math>) и sin(<math><mfrac><mrow><mi>π</mi></mrow><mrow><mn>3</mn></mrow></mfrac></math>). Удлинение вдвое удваивает обе координаты.</p>
   <p>Для ненулевого <i>z</i> = <i>a</i> + <i>bi</i> обозначим его модуль через <i>r</i>, а любой его аргумент через <i>φ</i>. Конец единичной стрелки имеет координаты (cos&nbsp;<i>φ</i>, sin&nbsp;<i>φ</i>). Это верно во всех четвертях, поскольку на единичной окружности косинус — горизонтальная координата, синус — вертикальная.</p>
   <p class="formula"><i>a</i> = <i>r</i> cos&nbsp;<i>φ</i>, &nbsp; <i>b</i> = <i>r</i> sin&nbsp;<i>φ</i>.</p>
   <p>Подставим эти выражения в <i>a</i> + <i>bi</i> и вынесем общий множитель <i>r</i>. Получим <strong>тригонометрическую форму</strong>.</p>
   <p class="formula"><i>z</i> = <i>r</i>(cos&nbsp;<i>φ</i> + <i>i</i> sin&nbsp;<i>φ</i>).</p>
-  <p>У стрелки из примера горизонтальная координата равна 2 · 1/2 = 1, вертикальная — 2 · √3/2 = √3. Получаем число 1 + <i>i</i>√3. Если прибавить к углу полный оборот 2π, косинус и синус сохранятся. У нуля нет определённого аргумента, поэтому работаем с ненулевыми числами.</p>
+  <p>У стрелки из примера горизонтальная координата равна 2 · <math><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math> = 1, вертикальная — 2 · <math><mfrac><mrow><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></math> = √3. Получаем число 1 + <i>i</i>√3. Если прибавить к углу полный оборот 2π, косинус и синус сохранятся. У нуля нет определённого аргумента, поэтому работаем с ненулевыми числами.</p>
   <h3>Показательная форма</h3>
   <p>По формуле Эйлера <i>e</i><sup><i>iφ</i></sup> = cos&nbsp;<i>φ</i> + <i>i</i> sin&nbsp;<i>φ</i>, где <i>e</i> — основание натурального логарифма. Справа стоит комплексное число с модулем 1 и аргументом <i>φ</i>. Умножив его на длину <i>r</i>, получаем <strong>показательную форму</strong> <i>z</i> = <i>re</i><sup><i>iφ</i></sup>.</p>
-  <p>Например, <i>e</i><sup><i>i</i>π/2</sup> = <i>i</i>, поскольку cos(π/2) = 0 и sin(π/2) = 1. А <i>e</i><sup><i>i</i>π</sup> = −1. Угол в обеих записях берём в радианах.</p>
+  <p>Например, <i>e</i><sup><math><mfrac><mrow><mi>i</mi><mi>π</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math></sup> = <i>i</i>, поскольку cos(<math><mfrac><mrow><mi>π</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math>) = 0 и sin(<math><mfrac><mrow><mi>π</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math>) = 1. А <i>e</i><sup><i>i</i>π</sup> = −1. Угол в обеих записях берём в радианах.</p>
 </section>
 <section id="product">
   <h2>Почему при умножении углы складываются</h2>
@@ -141,51 +141,50 @@
     <li>Коэффициент при <i>i</i> равен sin&nbsp;<i>φ</i><sub>1</sub> cos&nbsp;<i>φ</i><sub>2</sub> + cos&nbsp;<i>φ</i><sub>1</sub> sin&nbsp;<i>φ</i><sub>2</sub>. По формуле синуса суммы это sin(<i>φ</i><sub>1</sub> + <i>φ</i><sub>2</sub>).</li>
   </ol>
   <p class="formula"><i>z</i><sub>1</sub><i>z</i><sub>2</sub> = <i>r</i><sub>1</sub><i>r</i><sub>2</sub>[cos(<i>φ</i><sub>1</sub> + <i>φ</i><sub>2</sub>) + <i>i</i> sin(<i>φ</i><sub>1</sub> + <i>φ</i><sub>2</sub>)] = <i>r</i><sub>1</sub><i>r</i><sub>2</sub><i>e</i><sup><i>i</i>(<i>φ</i><sub>1</sub> + <i>φ</i><sub>2</sub>)</sup>.</p>
-  <p>Геометрически второй множитель изменяет длину первой стрелки в <i>r</i><sub>2</sub> раз и поворачивает её на <i>φ</i><sub>2</sub>. Например, при умножении 2 на <i>i</i> длина остаётся 2, а стрелка поворачивается на π/2. Получаем 2<i>i</i>.</p>
+  <p>Геометрически второй множитель изменяет длину первой стрелки в <i>r</i><sub>2</sub> раз и поворачивает её на <i>φ</i><sub>2</sub>. Например, при умножении 2 на <i>i</i> длина остаётся 2, а стрелка поворачивается на <math><mfrac><mrow><mi>π</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math>. Получаем 2<i>i</i>.</p>
   <figure class="plot-card">
     <canvas id="plot" class="plot" width="840" height="640" role="img" aria-label="Умножение комплексных чисел как изменение длины и поворот" hidden></canvas>
     <div class="controls" id="controls" hidden>
       <label for="scale">Модуль множителя <output id="scale-value" for="scale">1</output></label>
       <input id="scale" type="range" min="0.5" max="2" step="0.5" value="1">
-      <label for="turn">Угол множителя <output id="turn-value" for="turn">π/2</output></label>
+      <label for="turn">Угол множителя <output id="turn-value" for="turn"><math><mfrac><mrow><mi>π</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math></output></label>
       <input id="turn" type="range" min="-6" max="6" step="1" value="3">
       <button id="reset" type="button">Вернуть множитель <i>i</i></button>
     </div>
-    <figcaption><strong id="readout">Исходное число 2. Произведение имеет модуль 2 и угол π/2.</strong> Предскажи результат для множителя с модулем 2 и углом −π/2, затем проверь.</figcaption>
+    <figcaption><strong id="readout">Исходное число 2. Произведение имеет модуль 2 и угол <math><mfrac><mrow><mi>π</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math>.</strong> Предскажи результат для множителя с модулем 2 и углом −<math><mfrac><mrow><mi>π</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math>, затем проверь.</figcaption>
   </figure>
 </section>
 <section id="quotient">
   <h2>Деление в тригонометрической форме</h2>
-  <p>Частное <i>q</i> должно удовлетворять равенству <i>qz</i><sub>2</sub> = <i>z</i><sub>1</sub>. Чтобы при умножении на <i>z</i><sub>2</sub> получить длину <i>r</i><sub>1</sub>, длина <i>q</i> должна быть <i>r</i><sub>1</sub>/<i>r</i><sub>2</sub>. Чтобы прибавление <i>φ</i><sub>2</sub> дало <i>φ</i><sub>1</sub>, берём угол <i>φ</i><sub>1</sub> − <i>φ</i><sub>2</sub>.</p>
-  <p>Если <i>z</i><sub>1</sub> и <i>z</i><sub>2</sub> ненулевые, их модули <i>r</i><sub>1</sub>, <i>r</i><sub>2</sub> положительны, а <i>φ</i><sub>1</sub>, <i>φ</i><sub>2</sub> — их аргументы. Подставляем найденные длину и угол в формулу тригонометрической формы.</p>
+  <p>Частное <i>q</i> должно удовлетворять равенству <i>qz</i><sub>2</sub> = <i>z</i><sub>1</sub>. Чтобы при умножении на <i>z</i><sub>2</sub> получить длину <i>r</i><sub>1</sub>, длина <i>q</i> должна быть <math><mfrac><mrow><msub><mi>r</mi><mrow><mn>1</mn></mrow></msub></mrow><mrow><msub><mi>r</mi><mrow><mn>2</mn></mrow></msub></mrow></mfrac></math>. Чтобы прибавление <i>φ</i><sub>2</sub> дало <i>φ</i><sub>1</sub>, берём угол <i>φ</i><sub>1</sub> − <i>φ</i><sub>2</sub>.</p>
+  <p>Если <i>z</i><sub>1</sub> и <i>z</i><sub>2</sub> ненулевые, их модули <i>r</i><sub>1</sub>, <i>r</i><sub>2</sub> положительны, а <i>φ</i><sub>1</sub>, <i>φ</i><sub>2</sub> — их аргументы. Обозначим угол частного через <i>θ</i> = <i>φ</i><sub>1</sub> − <i>φ</i><sub>2</sub>. Подставляем найденные длину и угол.</p>
   <div class="formula"><math display="block">
     <mfrac><msub><mi>z</mi><mn>1</mn></msub><msub><mi>z</mi><mn>2</mn></msub></mfrac><mo>=</mo>
     <mfrac><msub><mi>r</mi><mn>1</mn></msub><msub><mi>r</mi><mn>2</mn></msub></mfrac>
-    <mrow><mo>[</mo><mi>cos</mi><mo>(</mo><msub><mi>φ</mi><mn>1</mn></msub><mo>−</mo><msub><mi>φ</mi><mn>2</mn></msub><mo>)</mo>
-    <mo>+</mo><mi>i</mi><mi>sin</mi><mo>(</mo><msub><mi>φ</mi><mn>1</mn></msub><mo>−</mo><msub><mi>φ</mi><mn>2</mn></msub><mo>)</mo><mo>]</mo></mrow>
+    <mrow><mo>(</mo><mi>cos</mi><mi>θ</mi><mo>+</mo><mi>i</mi><mi>sin</mi><mi>θ</mi><mo>)</mo></mrow>
   </math></div>
-  <p>В показательной форме то же частное записывается как (<i>r</i><sub>1</sub>/<i>r</i><sub>2</sub>)<i>e</i><sup><i>i</i>(<i>φ</i><sub>1</sub> − <i>φ</i><sub>2</sub>)</sup>.</p>
+  <p>В показательной форме то же частное записывается как (<math><mfrac><mrow><msub><mi>r</mi><mrow><mn>1</mn></mrow></msub></mrow><mrow><msub><mi>r</mi><mrow><mn>2</mn></mrow></msub></mrow></mfrac></math>)<i>e</i><sup><i>i</i>(<i>φ</i><sub>1</sub> − <i>φ</i><sub>2</sub>)</sup>.</p>
   <p>Если числитель равен нулю и знаменатель ненулевой, частное равно 0. Деление на ноль не определено. Чтобы найти <em>главный</em> аргумент произведения или частного, при необходимости прибавь или вычти полный оборот так, чтобы угол попал в (−π, π].</p>
   <h3>Типовая задача</h3>
-  <p>Разделим <i>z</i><sub>1</sub> = 4[cos(π/3) + <i>i</i> sin(π/3)] на <i>z</i><sub>2</sub> = 2[cos(π/2) + <i>i</i> sin(π/2)].</p>
+  <p>Разделим <i>z</i><sub>1</sub> = 4[cos(<math><mfrac><mrow><mi>π</mi></mrow><mrow><mn>3</mn></mrow></mfrac></math>) + <i>i</i> sin(<math><mfrac><mrow><mi>π</mi></mrow><mrow><mn>3</mn></mrow></mfrac></math>)] на <i>z</i><sub>2</sub> = 2[cos(<math><mfrac><mrow><mi>π</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math>) + <i>i</i> sin(<math><mfrac><mrow><mi>π</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math>)].</p>
   <ol class="steps">
-    <li>Делим длины: 4/2 = 2.</li>
-    <li>Из угла числителя вычитаем угол знаменателя: π/3 − π/2 = 2π/6 − 3π/6 = −π/6. От направления <i>z</i><sub>1</sub> это поворот на π/2 по часовой стрелке.</li>
-    <li>Подставляем в скобку: <i>q</i> = 2[cos(−π/6) + <i>i</i> sin(−π/6)] = 2[√3/2 − <i>i</i>/2] = √3 − <i>i</i>. Для проверки умножаем на <i>z</i><sub>2</sub> = 2<i>i</i>. Получаем 2 + 2<i>i</i>√3, то есть исходное <i>z</i><sub>1</sub>.</li>
+    <li>Делим длины: <math><mfrac><mrow><mn>4</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math> = 2.</li>
+    <li>Из угла числителя вычитаем угол знаменателя: <math><mfrac><mrow><mi>π</mi></mrow><mrow><mn>3</mn></mrow></mfrac></math> − <math><mfrac><mrow><mi>π</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math> = <math><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mrow><mn>6</mn></mrow></mfrac></math> − <math><mfrac><mrow><mn>3</mn><mi>π</mi></mrow><mrow><mn>6</mn></mrow></mfrac></math> = −<math><mfrac><mrow><mi>π</mi></mrow><mrow><mn>6</mn></mrow></mfrac></math>. От направления <i>z</i><sub>1</sub> это поворот на <math><mfrac><mrow><mi>π</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math> по часовой стрелке.</li>
+    <li>Подставляем в скобку: <i>q</i> = 2[cos(−<math><mfrac><mrow><mi>π</mi></mrow><mrow><mn>6</mn></mrow></mfrac></math>) + <i>i</i> sin(−<math><mfrac><mrow><mi>π</mi></mrow><mrow><mn>6</mn></mrow></mfrac></math>)] = 2[<math><mfrac><mrow><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></math> − <math><mfrac><mrow><mi>i</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math>] = √3 − <i>i</i>. Для проверки умножаем на <i>z</i><sub>2</sub> = 2<i>i</i>. Получаем 2 + 2<i>i</i>√3, то есть исходное <i>z</i><sub>1</sub>.</li>
   </ol>
   <figure class="plot-card" id="division-figure">
     <canvas class="plot" width="840" height="640" role="img" aria-label="Деление комплексных чисел на плоскости" hidden></canvas>
     <div class="controls" hidden>
       <label for="divisor-size">Модуль делителя <output id="divisor-size-value" for="divisor-size">2</output></label>
       <input id="divisor-size" type="range" min="1" max="4" step="1" value="2">
-      <label for="divisor-angle">Аргумент делителя <output id="divisor-angle-value" for="divisor-angle">π/2</output></label>
+      <label for="divisor-angle">Аргумент делителя <output id="divisor-angle-value" for="divisor-angle"><math><mfrac><mrow><mi>π</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math></output></label>
       <input id="divisor-angle" type="range" min="-6" max="6" step="1" value="3">
       <button type="button">Вернуть числа из примера</button>
     </div>
     <figcaption>
-      <strong data-readout>Модуль частного 4/2 = 2. Угол частного π/3 − (π/2) = −π/6.</strong>
+      <strong data-readout>Модуль частного <math><mfrac><mrow><mn>4</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math> = 2. Угол частного <math><mfrac><mrow><mi>π</mi></mrow><mrow><mn>3</mn></mrow></mfrac></math> − (<math><mfrac><mrow><mi>π</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math>) = −<math><mfrac><mrow><mi>π</mi></mrow><mrow><mn>6</mn></mrow></mfrac></math>.</strong>
       <span class="plot-legend"><span class="dividend"><i>z</i>₁ · числитель</span><span class="divisor"><i>z</i>₂ · делитель</span><span class="result"><i>q</i> · частное</span><span class="rotation">поворот на −<i>φ</i>₂</span></span>
-      Предскажи, в какую сторону повернётся стрелка числителя, если угол делителя станет −π/2. Затем проверь.
+      Предскажи, в какую сторону повернётся стрелка числителя, если угол делителя станет −<math><mfrac><mrow><mi>π</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math>. Затем проверь.
     </figcaption>
   </figure>
   <p class="note">При сложении и вычитании удобно перейти к действительной и мнимой частям. Полярные формы особенно удобны для степеней и для произведений или частных с уже известными углами.</p>
@@ -201,15 +200,15 @@
       <input id="power-n" type="range" min="1" max="4" value="3">
       <button type="button">Вернуть третью степень</button>
     </div>
-    <figcaption><strong data-readout>У (1 + i)³ модуль 2√2, аргумент 3π/4, координаты (−2, 2).</strong> Начальное число — 1 + <i>i</i>. Пунктиром показаны предыдущие степени. При каждом шаге длина увеличивается в √2 раз, а угол поворачивается ещё на π/4. Предскажи четвертую степень до перемещения ползунка.</figcaption>
+    <figcaption><strong data-readout>У (1 + i)³ модуль 2√2, аргумент <math><mfrac><mrow><mn>3</mn><mi>π</mi></mrow><mrow><mn>4</mn></mrow></mfrac></math>, координаты (−2, 2).</strong> Начальное число — 1 + <i>i</i>. Пунктиром показаны предыдущие степени. При каждом шаге длина увеличивается в √2 раз, а угол поворачивается ещё на <math><mfrac><mrow><mi>π</mi></mrow><mrow><mn>4</mn></mrow></mfrac></math>. Предскажи четвертую степень до перемещения ползунка.</figcaption>
   </figure>
-  <p>Для ненулевого <i>z</i> при <i>n</i> = 0 обе формы дают 1. Если <i>n</i> отрицательное, сначала можно взять обратное число 1/<i>z</i> с модулем 1/<i>r</i> и углом −<i>φ</i>, а затем возвести его в степень |<i>n</i>|. Получится та же формула.</p>
+  <p>Для ненулевого <i>z</i> при <i>n</i> = 0 обе формы дают 1. Если <i>n</i> отрицательное, сначала можно взять обратное число <math><mfrac><mrow><mn>1</mn></mrow><mrow><mi>z</mi></mrow></mfrac></math> с модулем <math><mfrac><mrow><mn>1</mn></mrow><mrow><mi>r</mi></mrow></mfrac></math> и углом −<i>φ</i>, а затем возвести его в степень |<i>n</i>|. Получится та же формула.</p>
   <h3>Типовая задача</h3>
   <p>Запишем <i>z</i> = −1 + <i>i</i>√3 в обеих формах и вычислим <i>z</i>³.</p>
   <ol class="steps">
-    <li>Модуль равен √(1 + 3) = 2. Точка во II четверти. Острый угол с отрицательной осью равен π/3, значит аргумент от положительной оси равен 2π/3.</li>
-    <li>Тригонометрическая форма: 2[cos(2π/3) + <i>i</i> sin(2π/3)]. Показательная: 2<i>e</i><sup>2π<i>i</i>/3</sup>. Подстановка cos(2π/3) = −1/2 и sin(2π/3) = √3/2 возвращает исходное число.</li>
-    <li>Куб меняет длину на 2³ = 8, а угол на 3 · 2π/3 = 2π. После полного оборота стрелка направлена по положительной действительной оси. Значит <i>z</i>³ = 8.</li>
+    <li>Модуль равен √(1 + 3) = 2. Точка во II четверти. Острый угол с отрицательной осью равен <math><mfrac><mrow><mi>π</mi></mrow><mrow><mn>3</mn></mrow></mfrac></math>, значит аргумент от положительной оси равен <math><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mrow><mn>3</mn></mrow></mfrac></math>.</li>
+    <li>Тригонометрическая форма: 2[cos(<math><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mrow><mn>3</mn></mrow></mfrac></math>) + <i>i</i> sin(<math><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mrow><mn>3</mn></mrow></mfrac></math>)]. Показательная: 2<i>e</i><sup><math><mfrac><mrow><mn>2</mn><mi>π</mi><mi>i</mi></mrow><mrow><mn>3</mn></mrow></mfrac></math></sup>. Подстановка cos(<math><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mrow><mn>3</mn></mrow></mfrac></math>) = −<math><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math> и sin(<math><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mrow><mn>3</mn></mrow></mfrac></math>) = <math><mfrac><mrow><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></math> возвращает исходное число.</li>
+    <li>Куб меняет длину на 2³ = 8, а угол на 3 · <math><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mrow><mn>3</mn></mrow></mfrac></math> = 2π. После полного оборота стрелка направлена по положительной действительной оси. Значит <i>z</i>³ = 8.</li>
   </ol>
 </section>
 <section id="practice">
@@ -217,27 +216,27 @@
   <ol class="steps">
     <li>Запиши 1 + <i>i</i> в тригонометрической и показательной формах. Бери главный аргумент.</li>
     <li>Запиши −2√3 − 2<i>i</i> в обеих формах. Сначала отметь четверть.</li>
-    <li>Переведи 4[cos(5π/6) + <i>i</i> sin(5π/6)] в алгебраическую форму.</li>
-    <li>Переведи 6<i>e</i><sup>−π<i>i</i>/2</sup> в алгебраическую форму.</li>
-    <li>Перемножь 2<i>e</i><sup>π<i>i</i>/6</sup> и 3<i>e</i><sup>π<i>i</i>/3</sup>. Запиши произведение сначала в показательной, затем в алгебраической форме.</li>
-    <li>Раздели 8[cos(π/3) + <i>i</i> sin(π/3)] на 2[cos(−π/6) + <i>i</i> sin(−π/6)]. Дай ответ сначала в тригонометрической, затем в алгебраической форме.</li>
-    <li>У числа 2<i>e</i><sup>3π<i>i</i>/4</sup> найди квадрат и главный аргумент квадрата.</li>
+    <li>Переведи 4[cos(<math><mfrac><mrow><mn>5</mn><mi>π</mi></mrow><mrow><mn>6</mn></mrow></mfrac></math>) + <i>i</i> sin(<math><mfrac><mrow><mn>5</mn><mi>π</mi></mrow><mrow><mn>6</mn></mrow></mfrac></math>)] в алгебраическую форму.</li>
+    <li>Переведи 6<i>e</i><sup>−<math><mfrac><mrow><mi>π</mi><mi>i</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math></sup> в алгебраическую форму.</li>
+    <li>Перемножь 2<i>e</i><sup><math><mfrac><mrow><mi>π</mi><mi>i</mi></mrow><mrow><mn>6</mn></mrow></mfrac></math></sup> и 3<i>e</i><sup><math><mfrac><mrow><mi>π</mi><mi>i</mi></mrow><mrow><mn>3</mn></mrow></mfrac></math></sup>. Запиши произведение сначала в показательной, затем в алгебраической форме.</li>
+    <li>Раздели 8[cos(<math><mfrac><mrow><mi>π</mi></mrow><mrow><mn>3</mn></mrow></mfrac></math>) + <i>i</i> sin(<math><mfrac><mrow><mi>π</mi></mrow><mrow><mn>3</mn></mrow></mfrac></math>)] на 2[cos(−<math><mfrac><mrow><mi>π</mi></mrow><mrow><mn>6</mn></mrow></mfrac></math>) + <i>i</i> sin(−<math><mfrac><mrow><mi>π</mi></mrow><mrow><mn>6</mn></mrow></mfrac></math>)]. Дай ответ сначала в тригонометрической, затем в алгебраической форме.</li>
+    <li>У числа 2<i>e</i><sup><math><mfrac><mrow><mn>3</mn><mi>π</mi><mi>i</mi></mrow><mrow><mn>4</mn></mrow></mfrac></math></sup> найди квадрат и главный аргумент квадрата.</li>
     <li>Вычисли (1 + <i>i</i>)<sup>8</sup> по формуле Муавра. Покажи, что происходит с модулем.</li>
     <li>Вычисли (√3 − <i>i</i>)<sup>3</sup>. Дай результат в алгебраической форме.</li>
     <li>Вычисли (1 − <i>i</i>)<sup>−2</sup>. Проверь умножением на (1 − <i>i</i>)².</li>
-    <li>Сложи 2<i>e</i><sup>π<i>i</i>/2</sup> и 3<i>e</i><sup>π<i>i</i></sup>. Выбери удобную форму и объясни свой выбор.</li>
-    <li>Вычисли частное (1 + <i>i</i>)<sup>6</sup>/(√3 + <i>i</i>)<sup>3</sup>. Сначала найди модули и аргументы оснований, затем используй свойства степеней и частного.</li>
+    <li>Сложи 2<i>e</i><sup><math><mfrac><mrow><mi>π</mi><mi>i</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math></sup> и 3<i>e</i><sup>π<i>i</i></sup>. Выбери удобную форму и объясни свой выбор.</li>
+    <li>Вычисли частное <math><mfrac><mrow><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mi>i</mi><mo>)</mo></mrow><mrow><mn>6</mn></mrow></msup></mrow><mrow><msup><mrow><mo>(</mo><msqrt><mrow><mn>3</mn></mrow></msqrt><mo>+</mo><mi>i</mi><mo>)</mo></mrow><mrow><mn>3</mn></mrow></msup></mrow></mfrac></math>. Сначала найди модули и аргументы оснований, затем используй свойства степеней и частного.</li>
   </ol>
   <details><summary>Подсказки к № 7 и № 12</summary><p>№ 7. После удвоения угол будет больше π. Вычти полный оборот. № 12. После возведения в степени длины числителя и знаменателя совпадут. Останется определить направление.</p></details>
   <details><summary>Ответы для сверки</summary>
     <ol class="steps">
-      <li>√2[cos(π/4) + <i>i</i> sin(π/4)] = √2<i>e</i><sup>π<i>i</i>/4</sup>.</li>
-      <li>4[cos(−5π/6) + <i>i</i> sin(−5π/6)] = 4<i>e</i><sup>−5π<i>i</i>/6</sup>.</li>
+      <li>√2[cos(<math><mfrac><mrow><mi>π</mi></mrow><mrow><mn>4</mn></mrow></mfrac></math>) + <i>i</i> sin(<math><mfrac><mrow><mi>π</mi></mrow><mrow><mn>4</mn></mrow></mfrac></math>)] = √2<i>e</i><sup><math><mfrac><mrow><mi>π</mi><mi>i</mi></mrow><mrow><mn>4</mn></mrow></mfrac></math></sup>.</li>
+      <li>4[cos(−<math><mfrac><mrow><mn>5</mn><mi>π</mi></mrow><mrow><mn>6</mn></mrow></mfrac></math>) + <i>i</i> sin(−<math><mfrac><mrow><mn>5</mn><mi>π</mi></mrow><mrow><mn>6</mn></mrow></mfrac></math>)] = 4<i>e</i><sup>−<math><mfrac><mrow><mn>5</mn><mi>π</mi><mi>i</mi></mrow><mrow><mn>6</mn></mrow></mfrac></math></sup>.</li>
       <li>−2√3 + 2<i>i</i>.</li><li>−6<i>i</i>.</li>
-      <li>6<i>e</i><sup>π<i>i</i>/2</sup> = 6<i>i</i>.</li>
-      <li>4[cos(π/2) + <i>i</i> sin(π/2)] = 4<i>i</i>.</li>
-      <li>4<i>e</i><sup>3π<i>i</i>/2</sup> = −4<i>i</i>. Главный аргумент −π/2.</li>
-      <li>16.</li><li>−8<i>i</i>.</li><li><i>i</i>/2.</li><li>−3 + 2<i>i</i>. В алгебраической форме складываются одноимённые части.</li><li>−1.</li>
+      <li>6<i>e</i><sup><math><mfrac><mrow><mi>π</mi><mi>i</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math></sup> = 6<i>i</i>.</li>
+      <li>4[cos(<math><mfrac><mrow><mi>π</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math>) + <i>i</i> sin(<math><mfrac><mrow><mi>π</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math>)] = 4<i>i</i>.</li>
+      <li>4<i>e</i><sup><math><mfrac><mrow><mn>3</mn><mi>π</mi><mi>i</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math></sup> = −4<i>i</i>. Главный аргумент −<math><mfrac><mrow><mi>π</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math>.</li>
+      <li>16.</li><li>−8<i>i</i>.</li><li><math><mfrac><mrow><mi>i</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math>.</li><li>−3 + 2<i>i</i>. В алгебраической форме складываются одноимённые части.</li><li>−1.</li>
     </ol>
   </details>
   <h3>Устная проверка</h3>

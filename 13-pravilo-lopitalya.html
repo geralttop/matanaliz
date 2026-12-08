@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Неопределённости, условия правила и преобразования">
+<title>Правило Лопиталя · Лекция 13</title>
+<style>
+  :root {
+    color-scheme: light;
+    font: 17px/1.65 system-ui, sans-serif;
+    color: #16253b;
+    background: #f3f6fb;
+    --navy: #10243f;
+    --blue: #205bb3;
+    --mint: #aef6df;
+    --dim: #465972;
+    --line: #d5dfec;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-padding-top: 1rem; }
+  body { margin: 0; }
+  a { color: #174a96; text-underline-offset: .2em; }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+  .wrap { width: min(69rem, 100% - 2.4rem); margin-inline: auto; }
+  .hero { color: white; background: var(--navy); padding: 1.2rem 0 2.8rem; }
+  .hero a { color: #dbeaff; }
+  .hero a:focus-visible { outline-color: var(--mint); }
+  .hero-grid { display: grid; grid-template-columns: 1.75fr 1fr; gap: 2rem; align-items: end; margin-top: 2rem; }
+  .eyebrow { color: var(--mint); font-size: .88rem; font-weight: 700; }
+  h1, h2 { font-family: Georgia, serif; line-height: 1.13; }
+  h1 { font-size: clamp(1.85rem, 5.4vw, 3.65rem); margin: .55rem 0 .85rem; }
+  h2 { font-size: clamp(1.65rem, 4vw, 2.25rem); margin: 0 0 1rem; }
+  h3 { font-size: 1.1rem; margin: 1.5rem 0 .55rem; line-height: 1.35; }
+  p, ul, ol { margin: .7rem 0; }
+  .intro { color: #dce8f7; max-width: 37rem; }
+  .opening { display: grid; gap: .3rem; border-left: 2px solid var(--mint); padding: .45rem 0 .45rem 1.15rem; }
+  .opening strong { font: 2rem/1.25 Georgia, serif; }
+  .opening span { font-size: .93rem; color: #dce8f7; }
+  .layout { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: clamp(1.3rem, 4vw, 3rem); padding-block: 2rem 3rem; }
+  nav { align-self: start; position: sticky; top: 1rem; font-size: .93rem; }
+  nav ul { list-style: none; padding: 0; display: grid; gap: .55rem; }
+  nav a { display: inline-block; padding-block: .12rem; }
+  section { background: #fff; border: 1px solid var(--line); border-radius: .9rem; padding: clamp(1rem, 4vw, 2rem); margin-bottom: 1.2rem; }
+  section > :last-child { margin-bottom: 0; }
+  .formula { padding: .6rem .85rem; background: #edf3fb; border-radius: .4rem; overflow-x: auto; }
+  math { font-size: 1.18em; }
+  math[display="block"] { margin: .2rem 0; }
+  .note { border-left: .2rem solid #00856e; padding: .35rem .8rem; background: #eaf8f3; }
+  .plot-card { margin: 1.1rem 0; padding: .85rem; border: 1px solid var(--line); border-radius: .7rem; }
+  .plot { display: block; width: min(100%, 29rem); height: auto; margin-inline: auto; }
+  .plot-card figcaption { color: var(--dim); font-size: .92rem; margin-top: .5rem; }
+  .controls { display: grid; gap: .5rem; max-width: 29rem; margin-inline: auto; }
+  .controls label { font-size: .94rem; }
+  .range { display: grid; grid-template-columns: 3.1rem minmax(0, 1fr); align-items: center; gap: .5rem; }
+  input { accent-color: var(--blue); }
+  button { font: inherit; font-size: .9rem; justify-self: start; background: #edf3fb; color: #174a96; padding: .3rem .65rem; border: 1px solid #9eb2cc; border-radius: .35rem; cursor: pointer; }
+  .steps { padding-left: 1.45rem; }
+  .steps li + li { margin-top: .9rem; }
+  .steps li::marker { color: #174a96; font-weight: 700; }
+  details { border: 1px solid var(--line); border-radius: .45rem; padding: .65rem .85rem; margin-top: .7rem; }
+  summary { color: #174a96; font-weight: 650; cursor: pointer; }
+  .source { margin-inline: .2rem; color: var(--dim); font-size: .9rem; }
+  @media (max-width: 45rem) {
+    .hero-grid, .layout { grid-template-columns: minmax(0, 1fr); }
+    .hero-grid { gap: 1rem; }
+    nav { position: static; }
+    nav ul { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
+  }
+  @media print {
+    :root { font-size: 11pt; background: #fff; }
+    .wrap { width: 100%; }
+    .hero, section { background: #fff; color: #000; }
+    .hero { padding: 0 0 .5rem; }
+    .hero-grid { display: block; margin: 0; }
+    .hero a, nav, .controls, .skip-print { display: none !important; }
+    .hero span, .hero .intro { color: #000; }
+    .layout { display: block; padding: 0; }
+    section { padding: .5rem 0; border: none; }
+    h2, h3 { break-after: avoid; }
+    .formula, figure { break-inside: avoid; }
+    figure .plot { width: 16rem; }
+  }
+  .lesson-nav { display: flex; flex-wrap: wrap; gap: .65rem 1.5rem; margin: 1.2rem .2rem; }
+
+
+  h1, h2 { overflow-wrap: anywhere; hyphens: auto; }
+  .plot-card figcaption strong { display: block; margin-bottom: .35rem; }
+  .controls select { width: fit-content; max-width: 100%; padding: .25rem .45rem; border: 1px solid #9eb2cc; border-radius: .35rem; background: white; color: inherit; font: inherit; }
+  .controls input, .controls button, .controls select { min-height: 1.6rem; }
+
+  main { min-width: 0; }
+  .table-scroll { overflow-x: auto; }
+  .values { border-collapse: collapse; margin: .65rem 0; text-align: left; width: 100%; }
+  .values th, .values td { padding: .35rem .55rem; border-bottom: 1px solid var(--line); }
+  .values th { background: #edf3fb; }
+  .lesson-demo { margin: .9rem 0; padding: .8rem; border: 1px solid var(--line); border-radius: .65rem; background: #f4f8fd; }
+  .lesson-demo svg { display: block; width: min(100%, 26rem); height: auto; margin: auto; }
+  .lesson-demo figcaption { margin-top: .6rem; color: var(--dim); }
+  .demo-actions { display: flex; flex-wrap: wrap; gap: .4rem; margin-block: .6rem; }
+  .demo-actions button[aria-pressed="true"] { background: #205bb3; color: white; }
+  .lesson-demo output { display: block; font-weight: 650; }
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
+  .flow span { padding: .3rem .5rem; border-radius: .35rem; border: 1px solid var(--line); background: white; }
+  .nowrap { display: inline-block; white-space: nowrap; }
+  @media screen and (max-width: 40rem) {
+    .values, .values tbody { display: block; }
+    .values thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .values tr { display: block; margin-bottom: .65rem; border: 1px solid var(--line); border-radius: .45rem; }
+    .values td { display: block; }
+    .values td:last-child { border-bottom: 0; }
+    .values td::before { content: attr(data-label); display: block; font-size: .85rem; font-weight: 700; color: var(--dim); }
+  }
+  @media print { .demo-actions { display: none; } }
+
+  .sign { display: block; width: min(100%, 29rem); overflow-x: auto; margin: .8rem auto; }
+  .sign table { border-collapse: collapse; text-align: center; width: 100%; }
+  .sign th, .sign td { border-bottom: 1px solid var(--line); padding: .45rem .3rem; min-width: 2.4rem; }
+  .sign th { background: #edf3fb; }
+  .tasks { padding-left: 1.4rem; }
+  .tasks > li { margin-bottom: 1.15rem; }
+  .tasks > li::marker { color: #174a96; font-weight: 700; }
+  .tasks details { padding: .3rem .55rem; margin-top: .35rem; }
+  .tasks details p { margin: .4rem 0; }
+  .tasks li { overflow-wrap: anywhere; }
+  .opening math { font-size: 1.32rem; }
+  @media print {
+    .tasks details { display: none; }
+    .comparison .plot-card[hidden] { display: block !important; }
+    .plot-card, .tasks li { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <a href="index.html">Все лекции</a>
+  <div class="hero-grid"><div>
+    <span class="eyebrow">Лекция 13 · Дифференциальное исчисление</span>
+    <h1>Правило Лопиталя</h1>
+    <p class="intro">Неопределённости, условия правила и преобразования.</p>
+  </div><div class="opening"><strong><math><mfrac><mrow><msup><mi mathvariant="normal">e</mi><mi>x</mi></msup><mo>−</mo><mn>1</mn></mrow><mrow><mi>x</mi></mrow></mfrac></math></strong><span>Что можно узнать из наклонов?</span></div></div>
+</div></header>
+<div class="layout wrap">
+<nav aria-label="Оглавление"><strong>В этой лекции</strong><ul><li><a href="#idea">Почему в пределе появляются производные</a></li><li><a href="#conditions">Правило Лопиталя и его условия</a></li><li><a href="#examples">Как записать решение в тетради</a></li><li><a href="#choice">Когда преобразовывать и когда остановиться</a></li><li><a href="#practice">Задачи для тетради</a></li></ul></nav>
+<main>
+<section id="idea">
+<h2>Почему в пределе появляются производные</h2>
+<p>При попытке подставить <math><mi>x</mi><mo>=</mo><mn>0</mn></math> в дробь <math><mfrac><mrow><msup><mi mathvariant="normal">e</mi><mi>x</mi></msup><mo>−</mo><mn>1</mn></mrow><mrow><mi>x</mi></mrow></mfrac></math> получим ноль в числителе и в знаменателе. Надо сравнить, как быстро обе величины приближаются к нулю. У числителя производная при <math><mi>x</mi><mo>=</mo><mn>0</mn></math> равна <math><mn>1</mn></math>. У знаменателя тоже <math><mn>1</mn></math>.</p>
+<figure class="plot-card"><svg class="plot" viewBox="0 0 410 236" role="img" aria-label="Графики e в степени x минус 1 и y равно x с общей касательной" font-family="system-ui, sans-serif" font-size="14"><rect x="36" y="25" width="348" height="180" rx="4" fill="#f2f6fc"/><path d="M188.78048780487805 205V25" stroke="#677b93"/><text x="193.78048780487805" y="20">y</text><path d="M36 150.2173913043478H384" stroke="#677b93"/><text x="390" y="145.2173913043478">x</text><path d="M36.00,181.18 L37.93,180.94 L39.87,180.69 L41.80,180.44 L43.73,180.19 L45.67,179.94 L47.60,179.68 L49.53,179.42 L51.47,179.16 L53.40,178.89 L55.33,178.62 L57.27,178.35 L59.20,178.07 L61.13,177.79 L63.07,177.51 L65.00,177.23 L66.93,176.94 L68.87,176.65 L70.80,176.35 L72.73,176.05 L74.67,175.75 L76.60,175.45 L78.53,175.14 L80.47,174.83 L82.40,174.51 L84.33,174.19 L86.27,173.87 L88.20,173.54 L90.13,173.21 L92.07,172.88 L94.00,172.54 L95.93,172.20 L97.87,171.85 L99.80,171.50 L101.73,171.15 L103.67,170.79 L105.60,170.43 L107.53,170.06 L109.47,169.69 L111.40,169.32 L113.33,168.94 L115.27,168.56 L117.20,168.17 L119.13,167.78 L121.07,167.38 L123.00,166.98 L124.93,166.57 L126.87,166.16 L128.80,165.75 L130.73,165.33 L132.67,164.90 L134.60,164.47 L136.53,164.04 L138.47,163.60 L140.40,163.16 L142.33,162.71 L144.27,162.25 L146.20,161.79 L148.13,161.33 L150.07,160.86 L152.00,160.38 L153.93,159.90 L155.87,159.41 L157.80,158.92 L159.73,158.42 L161.67,157.92 L163.60,157.41 L165.53,156.89 L167.47,156.37 L169.40,155.85 L171.33,155.31 L173.27,154.77 L175.20,154.23 L177.13,153.68 L179.07,153.12 L181.00,152.55 L182.93,151.98 L184.87,151.41 L186.80,150.82 L188.73,150.23 L190.67,149.63 L192.60,149.03 L194.53,148.42 L196.47,147.80 L198.40,147.18 L200.33,146.54 L202.27,145.90 L204.20,145.26 L206.13,144.60 L208.07,143.94 L210.00,143.27 L211.93,142.59 L213.87,141.91 L215.80,141.22 L217.73,140.51 L219.67,139.81 L221.60,139.09 L223.53,138.36 L225.47,137.63 L227.40,136.89 L229.33,136.14 L231.27,135.38 L233.20,134.61 L235.13,133.84 L237.07,133.05 L239.00,132.26 L240.93,131.45 L242.87,130.64 L244.80,129.82 L246.73,128.99 L248.67,128.15 L250.60,127.30 L252.53,126.44 L254.47,125.57 L256.40,124.69 L258.33,123.80 L260.27,122.90 L262.20,121.99 L264.13,121.06 L266.07,120.13 L268.00,119.19 L269.93,118.24 L271.87,117.27 L273.80,116.30 L275.73,115.31 L277.67,114.32 L279.60,113.31 L281.53,112.29 L283.47,111.25 L285.40,110.21 L287.33,109.15 L289.27,108.09 L291.20,107.01 L293.13,105.91 L295.07,104.81 L297.00,103.69 L298.93,102.56 L300.87,101.42 L302.80,100.26 L304.73,99.09 L306.67,97.91 L308.60,96.71 L310.53,95.50 L312.47,94.28 L314.40,93.04 L316.33,91.79 L318.27,90.52 L320.20,89.24 L322.13,87.94 L324.07,86.63 L326.00,85.30 L327.93,83.96 L329.87,82.61 L331.80,81.23 L333.73,79.85 L335.67,78.44 L337.60,77.02 L339.53,75.59 L341.47,74.14 L343.40,72.67 L345.33,71.18 L347.27,69.68 L349.20,68.16 L351.13,66.62 L353.07,65.06 L355.00,63.49 L356.93,61.90 L358.87,60.29 L360.80,58.66 L362.73,57.02 L364.67,55.35 L366.60,53.67 L368.53,51.97 L370.47,50.24 L372.40,48.50 L374.33,46.74 L376.27,44.95 L378.20,43.15 L380.13,41.33 L382.07,39.48 L384.00,37.62" fill="none" stroke="#205bb3" stroke-width="2.6" stroke-linecap="round" /><path d="M36.00,197.17 L37.93,196.58 L39.87,195.99 L41.80,195.39 L43.73,194.80 L45.67,194.20 L47.60,193.61 L49.53,193.01 L51.47,192.42 L53.40,191.83 L55.33,191.23 L57.27,190.64 L59.20,190.04 L61.13,189.45 L63.07,188.86 L65.00,188.26 L66.93,187.67 L68.87,187.07 L70.80,186.48 L72.73,185.88 L74.67,185.29 L76.60,184.70 L78.53,184.10 L80.47,183.51 L82.40,182.91 L84.33,182.32 L86.27,181.72 L88.20,181.13 L90.13,180.54 L92.07,179.94 L94.00,179.35 L95.93,178.75 L97.87,178.16 L99.80,177.57 L101.73,176.97 L103.67,176.38 L105.60,175.78 L107.53,175.19 L109.47,174.59 L111.40,174.00 L113.33,173.41 L115.27,172.81 L117.20,172.22 L119.13,171.62 L121.07,171.03 L123.00,170.43 L124.93,169.84 L126.87,169.25 L128.80,168.65 L130.73,168.06 L132.67,167.46 L134.60,166.87 L136.53,166.28 L138.47,165.68 L140.40,165.09 L142.33,164.49 L144.27,163.90 L146.20,163.30 L148.13,162.71 L150.07,162.12 L152.00,161.52 L153.93,160.93 L155.87,160.33 L157.80,159.74 L159.73,159.14 L161.67,158.55 L163.60,157.96 L165.53,157.36 L167.47,156.77 L169.40,156.17 L171.33,155.58 L173.27,154.99 L175.20,154.39 L177.13,153.80 L179.07,153.20 L181.00,152.61 L182.93,152.01 L184.87,151.42 L186.80,150.83 L188.73,150.23 L190.67,149.64 L192.60,149.04 L194.53,148.45 L196.47,147.86 L198.40,147.26 L200.33,146.67 L202.27,146.07 L204.20,145.48 L206.13,144.88 L208.07,144.29 L210.00,143.70 L211.93,143.10 L213.87,142.51 L215.80,141.91 L217.73,141.32 L219.67,140.72 L221.60,140.13 L223.53,139.54 L225.47,138.94 L227.40,138.35 L229.33,137.75 L231.27,137.16 L233.20,136.57 L235.13,135.97 L237.07,135.38 L239.00,134.78 L240.93,134.19 L242.87,133.59 L244.80,133.00 L246.73,132.41 L248.67,131.81 L250.60,131.22 L252.53,130.62 L254.47,130.03 L256.40,129.43 L258.33,128.84 L260.27,128.25 L262.20,127.65 L264.13,127.06 L266.07,126.46 L268.00,125.87 L269.93,125.28 L271.87,124.68 L273.80,124.09 L275.73,123.49 L277.67,122.90 L279.60,122.30 L281.53,121.71 L283.47,121.12 L285.40,120.52 L287.33,119.93 L289.27,119.33 L291.20,118.74 L293.13,118.14 L295.07,117.55 L297.00,116.96 L298.93,116.36 L300.87,115.77 L302.80,115.17 L304.73,114.58 L306.67,113.99 L308.60,113.39 L310.53,112.80 L312.47,112.20 L314.40,111.61 L316.33,111.01 L318.27,110.42 L320.20,109.83 L322.13,109.23 L324.07,108.64 L326.00,108.04 L327.93,107.45 L329.87,106.86 L331.80,106.26 L333.73,105.67 L335.67,105.07 L337.60,104.48 L339.53,103.88 L341.47,103.29 L343.40,102.70 L345.33,102.10 L347.27,101.51 L349.20,100.91 L351.13,100.32 L353.07,99.72 L355.00,99.13 L356.93,98.54 L358.87,97.94 L360.80,97.35 L362.73,96.75 L364.67,96.16 L366.60,95.57 L368.53,94.97 L370.47,94.38 L372.40,93.78 L374.33,93.19 L376.27,92.59 L378.20,92.00 L380.13,91.41 L382.07,90.81 L384.00,90.22" fill="none" stroke="#00856e" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="7 5"/><circle cx="188.78" cy="150.22" r="4" fill="#10243f" stroke="white"/><text x="197.78" y="167.22">O</text><circle cx="350.05" cy="67.48" r="4" fill="#10243f" stroke="white"/><text x="285.05" y="56.48">eˣ − 1</text><circle cx="348.35" cy="101.17" r="4" fill="#10243f" stroke="white"/><text x="344.35" y="122.17">y = x</text></svg><figcaption>У обеих кривых в начале координат наклон равен 1. Их значения при малом <math><mi>x</mi></math> близки к одному и тому же числу <math><mi>x</mi></math>. На рисунке показан смысл примера около нуля.</figcaption></figure>
+<p>В этом примере уже достаточно определения производной функции <math><msup><mi mathvariant="normal">e</mi><mi>x</mi></msup></math> при <math><mi>x</mi><mo>=</mo><mn>0</mn></math>. Правило Лопиталя позволяет сравнивать производные около точки и охватывает также случаи, где у самой точки производных нет или <math><mi>x</mi></math> стремится к бесконечности.</p>
+</section>
+<section id="conditions">
+<h2>Правило Лопиталя и его условия</h2>
+<p>Пусть рассматриваем дробь <math><mfrac><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mrow><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mfrac></math> при <math><mi>x</mi><mo>→</mo><mi>a</mi></math>. Функции <math><mi>f</mi></math> и <math><mi>g</mi></math> дифференцируемы в рассматриваемой проколотой окрестности, то есть рядом с <math><mi>a</mi></math> без самой точки <math><mi>a</mi></math>. Требуем <math><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>≠</mo><mn>0</mn></math> и <math><mi>g</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo><mo>≠</mo><mn>0</mn></math> там же. Предположим, что обе функции стремятся к нулю или обе уходят в бесконечность по модулю. Если существует предел отношения производных, конечный или равный <math><mo>+</mo><mo>∞</mo></math> либо <math><mo>−</mo><mo>∞</mo></math>, то</p>
+<div class="formula"><math display="block"><munder><mo movablelimits="false">lim</mo><mrow><mi>x</mi><mo>→</mo><mi>a</mi></mrow></munder><mfrac><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mrow><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mfrac><mo>=</mo><munder><mo movablelimits="false">lim</mo><mrow><mi>x</mi><mo>→</mo><mi>a</mi></mrow></munder><mfrac><mrow><mi>f</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mrow><mi>g</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mfrac><mo>.</mo></math></div>
+<p>Для одностороннего предела условия проверяются только с этой стороны. При <math><mi>x</mi><mo>→</mo><mo>+</mo><mo>∞</mo></math> они проверяются для всех достаточно больших <math><mi>x</mi></math>, а при <math><mi>x</mi><mo>→</mo><mo>−</mo><mo>∞</mo></math> для достаточно больших по модулю отрицательных <math><mi>x</mi></math>. В форме <math><mfrac><mrow><mo>∞</mo></mrow><mrow><mo>∞</mo></mrow></mfrac></math> у числителя и знаменателя могут быть разные знаки.</p>
+<details><summary>Почему правило работает для формы 0/0 в конечной точке</summary>
+<p>Продлим <math><mi>f</mi></math> и <math><mi>g</mi></math> в точку <math><mi>a</mi></math> значениями <math><mi>f</mi><mo>(</mo><mi>a</mi><mo>)</mo><mo>=</mo><mi>g</mi><mo>(</mo><mi>a</mi><mo>)</mo><mo>=</mo><mn>0</mn></math>. По условию о пределах такое продление непрерывно. На отрезке между <math><mi>a</mi></math> и <math><mi>x</mi></math> обе функции теперь непрерывны, внутри дифференцируемы. Теорема Коши о среднем даёт точку <math><mi>c</mi></math> строго между <math><mi>a</mi></math> и <math><mi>x</mi></math>, где</p>
+<div class="formula"><math display="block"><mfrac><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>−</mo><mi>f</mi><mo>(</mo><mi>a</mi><mo>)</mo></mrow><mrow><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>−</mo><mi>g</mi><mo>(</mo><mi>a</mi><mo>)</mo></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>f</mi><mo>′</mo><mo>(</mo><mi>c</mi><mo>)</mo></mrow><mrow><mi>g</mi><mo>′</mo><mo>(</mo><mi>c</mi><mo>)</mo></mrow></mfrac><mo>.</mo></math></div>
+<p>Так как значения в <math><mi>a</mi></math> равны нулю, слева исходная дробь. Когда <math><mi>x</mi><mo>→</mo><mi>a</mi></math>, зажатая между <math><mi>x</mi></math> и <math><mi>a</mi></math> точка <math><mi>c</mi></math> тоже стремится к <math><mi>a</mi></math>. Поэтому отношение справа приближается к пределу отношения производных.</p>
+</details>
+<p class="note">Числитель и знаменатель дифференцируем отдельно. Знак равенства ставим между пределами. Например, у дробей <math><mfrac><mrow><msup><mi mathvariant="normal">e</mi><mi>x</mi></msup><mo>−</mo><mn>1</mn></mrow><mrow><mi>x</mi></mrow></mfrac></math> и <math><mfrac><mrow><msup><mi mathvariant="normal">e</mi><mi>x</mi></msup></mrow><mrow><mn>1</mn></mrow></mfrac></math> совпадут пределы в нуле, а значения при <math><mi>x</mi><mo>=</mo><mn>1</mn></math> составят <math><mi mathvariant="normal">e</mi><mo>−</mo><mn>1</mn></math> и <math><mi mathvariant="normal">e</mi></math>.</p>
+</section>
+<section id="examples">
+<h2>Как записать решение в тетради</h2>
+<h3>Пример 1. Повторное применение</h3>
+<p>В пределе ниже числитель и знаменатель стремятся к нулю. Оба дифференцируемы около нуля, а первая производная знаменателя <math><mn>2</mn><mi>x</mi></math> отлична от нуля при <math><mi>x</mi><mo>≠</mo><mn>0</mn></math>.</p>
+<div class="formula"><math display="block"><munder><mo movablelimits="false">lim</mo><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><msup><mi mathvariant="normal">e</mi><mi>x</mi></msup><mo>−</mo><mn>1</mn><mo>−</mo><mi>x</mi></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac></math><math display="block"><mo>=</mo><munder><mo movablelimits="false">lim</mo><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><msup><mi mathvariant="normal">e</mi><mi>x</mi></msup><mo>−</mo><mn>1</mn></mrow><mrow><mn>2</mn><mi>x</mi></mrow></mfrac><mo>.</mo></math></div>
+<p>В новой дроби снова форма <math><mfrac><mrow><mn>0</mn></mrow><mrow><mn>0</mn></mrow></mfrac></math>. Для неё производная знаменателя равна <math><mn>2</mn></math>, поэтому правило применимо ещё раз. В последнем пределе работает обычная подстановка.</p>
+<div class="formula"><math display="block"><munder><mo movablelimits="false">lim</mo><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><msup><mi mathvariant="normal">e</mi><mi>x</mi></msup><mo>−</mo><mn>1</mn></mrow><mrow><mn>2</mn><mi>x</mi></mrow></mfrac></math><math display="block"><mo>=</mo><munder><mo movablelimits="false">lim</mo><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><msup><mi mathvariant="normal">e</mi><mi>x</mi></msup></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>.</mo></math></div>
+<h3>Пример 2. Превращаем произведение в дробь</h3>
+<p>В произведении <math><mi>x</mi><mi mathvariant="normal">ln</mi><mi>x</mi></math> при <math><mi>x</mi><mo>→</mo><msup><mn>0</mn><mo>+</mo></msup></math> имеем <math><mi>x</mi><mo>→</mo><mn>0</mn></math> и <math><mi mathvariant="normal">ln</mi><mi>x</mi><mo>→</mo><mo>−</mo><mo>∞</mo></math>. Перенесём множитель <math><mi>x</mi></math> в знаменатель как обратную величину. Тогда числитель стремится к <math><mo>−</mo><mo>∞</mo></math>, а знаменатель к <math><mo>+</mo><mo>∞</mo></math>.</p>
+<div class="formula"><math display="block"><munder><mo movablelimits="false">lim</mo><mrow><mi>x</mi><mo>→</mo><msup><mn>0</mn><mo>+</mo></msup></mrow></munder><mi>x</mi><mi mathvariant="normal">ln</mi><mi>x</mi><mo>=</mo><munder><mo movablelimits="false">lim</mo><mrow><mi>x</mi><mo>→</mo><msup><mn>0</mn><mo>+</mo></msup></mrow></munder><mfrac><mrow><mi mathvariant="normal">ln</mi><mi>x</mi></mrow><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>x</mi></mrow></mfrac></mrow></mfrac><mo>.</mo></math></div>
+<p>На <math><mi>x</mi><mo>&gt;</mo><mn>0</mn></math> обе функции дифференцируемы, знаменатель и его производная отличны от нуля. Отношение производных упрощается до <math><mo>−</mo><mi>x</mi></math> при <math><mi>x</mi><mo>&gt;</mo><mn>0</mn></math>.</p>
+<div class="formula"><math display="block"><munder><mo movablelimits="false">lim</mo><mrow><mi>x</mi><mo>→</mo><msup><mn>0</mn><mo>+</mo></msup></mrow></munder><mfrac><mrow><mi mathvariant="normal">ln</mi><mi>x</mi></mrow><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>x</mi></mrow></mfrac></mrow></mfrac></math><math display="block"><mo>=</mo><munder><mo movablelimits="false">lim</mo><mrow><mi>x</mi><mo>→</mo><msup><mn>0</mn><mo>+</mo></msup></mrow></munder><mfrac><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>x</mi></mrow></mfrac></mrow><mrow><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac></mrow></mfrac></math><math display="block"><mo>=</mo><munder><mo movablelimits="false">lim</mo><mrow><mi>x</mi><mo>→</mo><msup><mn>0</mn><mo>+</mo></msup></mrow></munder><mo>(</mo><mo>−</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>0</mn><mo>.</mo></math></div>
+<h3>Пример 3. Сначала берём логарифм степени</h3>
+<p>Рассмотрим <math><munder><mo movablelimits="false">lim</mo><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder><mo>(</mo><mn>1</mn><mo>+</mo><mn>2</mn><mi>x</mi><msup><mo>)</mo><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>x</mi></mrow></mfrac></mrow></msup></math>. Вблизи нуля основание положительно. Обозначим всю степень через <math><mi>y</mi></math> и возьмём натуральный логарифм. Теперь задача сводится к дроби формы <math><mfrac><mrow><mn>0</mn></mrow><mrow><mn>0</mn></mrow></mfrac></math>.</p>
+<div class="formula"><math display="block"><mi mathvariant="normal">ln</mi><mi>y</mi><mo>=</mo><mfrac><mrow><mi mathvariant="normal">ln</mi><mo>(</mo><mn>1</mn><mo>+</mo><mn>2</mn><mi>x</mi><mo>)</mo></mrow><mrow><mi>x</mi></mrow></mfrac></math></div>
+<div class="formula"><math display="block"><munder><mo movablelimits="false">lim</mo><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder><mi mathvariant="normal">ln</mi><mi>y</mi></math><math display="block"><mo>=</mo><munder><mo movablelimits="false">lim</mo><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mn>2</mn></mrow><mrow><mn>1</mn><mo>+</mo><mn>2</mn><mi>x</mi></mrow></mfrac><mo>=</mo><mn>2</mn><mo>.</mo></math></div>
+<p>Так как <math><mi>y</mi><mo>=</mo><msup><mi mathvariant="normal">e</mi><mrow><mi mathvariant="normal">ln</mi><mi>y</mi></mrow></msup></math> и экспонента непрерывна, исходный предел равен <math><msup><mi mathvariant="normal">e</mi><mn>2</mn></msup></math>.</p>
+</section>
+<section id="choice">
+<h2>Когда преобразовывать и когда остановиться</h2>
+<ul>
+<li>В форме <math><mo>∞</mo><mo>−</mo><mo>∞</mo></math> можно привести к общему знаменателю или домножить на сопряжённое. Для степенных форм <math><msup><mn>1</mn><mo>∞</mo></msup></math>, <math><msup><mn>0</mn><mn>0</mn></msup></math>, <math><msup><mo>∞</mo><mn>0</mn></msup></math> при положительном основании рассмотри логарифм, а после вычисления его предела восстанови исходный предел через экспоненту.</li>
+<li>Если сразу получается число, используй подстановку. Например, <math><mfrac><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow><mrow><mi>x</mi><mo>+</mo><mn>2</mn></mrow></mfrac></math> при <math><mi>x</mi><mo>→</mo><mn>0</mn></math> даёт <math><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math>. Отношение производных тут равно <math><mn>1</mn></math>, а форма <math><mfrac><mrow><mn>0</mn></mrow><mrow><mn>0</mn></mrow></mfrac></math> или <math><mfrac><mrow><mo>∞</mo></mrow><mrow><mo>∞</mo></mrow></mfrac></math> отсутствует.</li>
+<li>Если очередная дробь не упрощает задачу, попробуй сокращение, замечательный предел или оценку. Например, для <math><mfrac><mrow><mi>x</mi><mo>+</mo><mi mathvariant="normal">sin</mi><mi>x</mi></mrow><mrow><mi>x</mi></mrow></mfrac></math> при <math><mi>x</mi><mo>→</mo><mo>+</mo><mo>∞</mo></math> отношение производных <math><mn>1</mn><mo>+</mo><mi mathvariant="normal">cos</mi><mi>x</mi></math> предела не имеет. Исходная дробь равна <math><mn>1</mn><mo>+</mo><mfrac><mrow><mi mathvariant="normal">sin</mi><mi>x</mi></mrow><mrow><mi>x</mi></mrow></mfrac></math>, а второе слагаемое стремится к нулю.</li>
+</ul>
+<p class="note">Перед каждым применением заново определи форму. При числовом пределе упрощённой дроби заверши вычисление. При отсутствии предела производных ищи другой метод.</p>
+</section><section id="practice"><h2>Задачи для тетради</h2><p>Запиши ход решения, затем открой ответ для сверки. Подсказки доступны отдельно.</p><ol class="tasks"><li>Вычисли <math><munder><mo movablelimits="false">lim</mo><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><msup><mi mathvariant="normal">e</mi><mi>x</mi></msup><mo>−</mo><mn>1</mn></mrow><mrow><mi>x</mi></mrow></mfrac></math>.<details><summary>Подсказка</summary><p>Проверь форму и сравни производные числителя и знаменателя.</p></details><details><summary>Ответ</summary><p><math><munder><mo movablelimits="false">lim</mo><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder><msup><mi mathvariant="normal">e</mi><mi>x</mi></msup><mo>=</mo><mn>1</mn></math>.</p></details></li>
+<li>Вычисли <math><munder><mo movablelimits="false">lim</mo><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mi mathvariant="normal">ln</mi><mo>(</mo><mn>1</mn><mo>+</mo><mi>x</mi><mo>)</mo></mrow><mrow><mi>x</mi></mrow></mfrac></math>.<details><summary>Подсказка</summary><p>Около нуля <math><mn>1</mn><mo>+</mo><mi>x</mi><mo>&gt;</mo><mn>0</mn></math>. Знаменатель после дифференцирования равен <math><mn>1</mn></math>.</p></details><details><summary>Ответ</summary><p><math><munder><mo movablelimits="false">lim</mo><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mn>1</mn></mrow><mrow><mn>1</mn><mo>+</mo><mi>x</mi></mrow></mfrac><mo>=</mo><mn>1</mn></math>.</p></details></li>
+<li>Вычисли <math><munder><mo movablelimits="false">lim</mo><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mi mathvariant="normal">sin</mi><mo>(</mo><mn>3</mn><mi>x</mi><mo>)</mo></mrow><mrow><mi>x</mi></mrow></mfrac></math>.<details><summary>Подсказка</summary><p>В производной числителя сохрани множитель <math><mn>3</mn></math>.</p></details><details><summary>Ответ</summary><p><math><munder><mo movablelimits="false">lim</mo><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder><mn>3</mn><mi mathvariant="normal">cos</mi><mo>(</mo><mn>3</mn><mi>x</mi><mo>)</mo><mo>=</mo><mn>3</mn></math>.</p></details></li>
+<li>Вычисли <math><munder><mo movablelimits="false">lim</mo><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mn>1</mn><mo>−</mo><mi mathvariant="normal">cos</mi><mi>x</mi></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac></math>.<details><summary>Подсказка</summary><p>После одного применения проверь форму дроби ещё раз.</p></details><details><summary>Ответ</summary><p><math><munder><mo movablelimits="false">lim</mo><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mi mathvariant="normal">sin</mi><mi>x</mi></mrow><mrow><mn>2</mn><mi>x</mi></mrow></mfrac><mo>=</mo><munder><mo movablelimits="false">lim</mo><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mi mathvariant="normal">cos</mi><mi>x</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math>.</p></details></li>
+<li>Вычисли <math><munder><mo movablelimits="false">lim</mo><mrow><mi>x</mi><mo>→</mo><mo>+</mo><mo>∞</mo></mrow></munder><mfrac><mrow><mi mathvariant="normal">ln</mi><mi>x</mi></mrow><mrow><mi>x</mi></mrow></mfrac></math>.<details><summary>Подсказка</summary><p>Здесь обе функции уходят в <math><mo>+</mo><mo>∞</mo></math>.</p></details><details><summary>Ответ</summary><p><math><munder><mo movablelimits="false">lim</mo><mrow><mi>x</mi><mo>→</mo><mo>+</mo><mo>∞</mo></mrow></munder><mfrac><mrow><mn>1</mn></mrow><mrow><mi>x</mi></mrow></mfrac><mo>=</mo><mn>0</mn></math>.</p></details></li>
+<li>Вычисли <math><munder><mo movablelimits="false">lim</mo><mrow><mi>x</mi><mo>→</mo><mo>+</mo><mo>∞</mo></mrow></munder><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><msup><mi mathvariant="normal">e</mi><mi>x</mi></msup></mrow></mfrac></math>.<details><summary>Подсказка</summary><p>Дважды проверь условия формы <math><mfrac><mrow><mo>∞</mo></mrow><mrow><mo>∞</mo></mrow></mfrac></math>.</p></details><details><summary>Ответ</summary><p><math><munder><mo movablelimits="false">lim</mo><mrow><mi>x</mi><mo>→</mo><mo>+</mo><mo>∞</mo></mrow></munder><mfrac><mrow><mn>2</mn><mi>x</mi></mrow><mrow><msup><mi mathvariant="normal">e</mi><mi>x</mi></msup></mrow></mfrac><mo>=</mo><munder><mo movablelimits="false">lim</mo><mrow><mi>x</mi><mo>→</mo><mo>+</mo><mo>∞</mo></mrow></munder><mfrac><mrow><mn>2</mn></mrow><mrow><msup><mi mathvariant="normal">e</mi><mi>x</mi></msup></mrow></mfrac><mo>=</mo><mn>0</mn></math>.</p></details></li>
+<li>Вычисли <math><munder><mo movablelimits="false">lim</mo><mrow><mi>x</mi><mo>→</mo><mn>1</mn></mrow></munder><mfrac><mrow><mi mathvariant="normal">ln</mi><mi>x</mi></mrow><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow></mfrac></math>.<details><summary>Подсказка</summary><p>Ноль получается при <math><mi>x</mi><mo>=</mo><mn>1</mn></math>. Дифференцируй по <math><mi>x</mi></math>.</p></details><details><summary>Ответ</summary><p><math><munder><mo movablelimits="false">lim</mo><mrow><mi>x</mi><mo>→</mo><mn>1</mn></mrow></munder><mfrac><mrow><mn>1</mn></mrow><mrow><mi>x</mi></mrow></mfrac><mo>=</mo><mn>1</mn></math>.</p></details></li>
+<li>Вычисли <math><munder><mo movablelimits="false">lim</mo><mrow><mi>x</mi><mo>→</mo><msup><mn>0</mn><mo>+</mo></msup></mrow></munder><msqrt><mrow><mi>x</mi></mrow></msqrt><mi mathvariant="normal">ln</mi><mi>x</mi></math>.<details><summary>Подсказка</summary><p>Перепиши как <math><mfrac><mrow><mi mathvariant="normal">ln</mi><mi>x</mi></mrow><mrow><msup><mi>x</mi><mrow><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup></mrow></mfrac></math>.</p></details><details><summary>Ответ</summary><p>Отношение производных равно <math><mo>−</mo><mn>2</mn><msqrt><mrow><mi>x</mi></mrow></msqrt></math>, предел <math><mn>0</mn></math>.</p></details></li>
+<li>Вычисли <math><munder><mo movablelimits="false">lim</mo><mrow><mi>x</mi><mo>→</mo><msup><mn>0</mn><mo>+</mo></msup></mrow></munder><msup><mi>x</mi><mi>x</mi></msup></math>.<details><summary>Подсказка</summary><p>Логарифм выражения равен <math><mi>x</mi><mi mathvariant="normal">ln</mi><mi>x</mi></math>.</p></details><details><summary>Ответ</summary><p>По примеру в лекции логарифм стремится к <math><mn>0</mn></math>, а исходный предел равен <math><msup><mi mathvariant="normal">e</mi><mn>0</mn></msup><mo>=</mo><mn>1</mn></math>.</p></details></li>
+<li>Вычисли <math><munder><mo movablelimits="false">lim</mo><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><msqrt><mrow><mn>1</mn><mo>+</mo><mi>x</mi></mrow></msqrt><mo>−</mo><mn>1</mn></mrow><mrow><mi>x</mi></mrow></mfrac></math> правилом Лопиталя и через сопряжённое.<details><summary>Подсказка</summary><p>В одном способе дифференцируй только числитель и знаменатель. В другом домножь на <math><msqrt><mrow><mn>1</mn><mo>+</mo><mi>x</mi></mrow></msqrt><mo>+</mo><mn>1</mn></math>.</p></details><details><summary>Ответ</summary><p>Получатся пределы <math><munder><mo movablelimits="false">lim</mo><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn><msqrt><mrow><mn>1</mn><mo>+</mo><mi>x</mi></mrow></msqrt></mrow></mfrac></math> и <math><munder><mo movablelimits="false">lim</mo><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mrow><mn>1</mn><mo>+</mo><mi>x</mi></mrow></msqrt><mo>+</mo><mn>1</mn></mrow></mfrac></math>. Оба равны <math><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math>.</p></details></li>
+<li>Можно ли применить правило к <math><munder><mo movablelimits="false">lim</mo><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mi mathvariant="normal">cos</mi><mi>x</mi></mrow><mrow><mi>x</mi></mrow></mfrac></math>? Найди односторонние пределы.<details><summary>Подсказка</summary><p>Сначала определи, к чему стремится числитель.</p></details><details><summary>Ответ</summary><p>Условия правила отсутствуют. Слева предел <math><mo>−</mo><mo>∞</mo></math>, справа <math><mo>+</mo><mo>∞</mo></math>. Двустороннего предела нет.</p></details></li>
+<li>Вычисли <math><munder><mo movablelimits="false">lim</mo><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><msup><mi mathvariant="normal">e</mi><mrow><mn>2</mn><mi>x</mi></mrow></msup><mo>−</mo><mn>1</mn><mo>−</mo><mn>2</mn><mi>x</mi></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac></math>.<details><summary>Подсказка</summary><p>После первого применения в числителе будет <math><mn>2</mn><msup><mi mathvariant="normal">e</mi><mrow><mn>2</mn><mi>x</mi></mrow></msup><mo>−</mo><mn>2</mn></math>.</p></details><details><summary>Ответ</summary><p><math><munder><mo movablelimits="false">lim</mo><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mn>4</mn><msup><mi mathvariant="normal">e</mi><mrow><mn>2</mn><mi>x</mi></mrow></msup></mrow><mn>2</mn></mfrac><mo>=</mo><mn>2</mn></math>.</p></details></li>
+</ol><h3>Устная проверка</h3><ol><li>Какие формы и какие условия нужны для правила Лопиталя? Почему условия проверяют перед каждым повторным применением?</li><li>Как применить правило, встретив произведение формы <math><mn>0</mn><mo>·</mo><mo>∞</mo></math> или степень формы <math><msup><mn>1</mn><mo>∞</mo></msup></math>?</li></ol></section>
+<p class="source">По экзаменационной программе БГУИР для ПИ, раздел «Дифференциальное исчисление функций одной переменной».</p>
+<p class="lesson-nav"><a href="12-differentsial-i-vysshie-proizvodnye.html">Лекция 12. Дифференциал и производные высших порядков</a><a href="14-monotonnost-i-ekstremumy.html">Лекция 14. Монотонность, экстремумы и значения на отрезке</a></p>
+</main></div>
+<script>
+const comparison = document.querySelector('.comparison');
+if (comparison) {
+  const actions = comparison.querySelector('.demo-actions');
+  const buttons = [...actions.querySelectorAll('button')];
+  const views = buttons.map(button => document.getElementById(button.getAttribute('aria-controls')));
+  function select(index) {
+    buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+    views.forEach((view, i) => { view.hidden = i !== index; });
+  }
+  buttons.forEach((button, index) => button.addEventListener('click', () => select(index)));
+  select(0);
+  actions.hidden = false;
+}
+</script>
+</body>
+</html>

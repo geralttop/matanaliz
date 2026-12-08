@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Как выбрать правило по виду выражения, пользоваться таблицей и находить производные сложной и обратной функций.">
+<title>Правила дифференцирования · Лекция 11</title>
+<style>
+  :root {
+    color-scheme: light;
+    font: 17px/1.65 system-ui, sans-serif;
+    color: #16253b;
+    background: #f3f6fb;
+    --navy: #10243f;
+    --blue: #205bb3;
+    --mint: #aef6df;
+    --dim: #465972;
+    --line: #d5dfec;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-padding-top: 1rem; }
+  body { margin: 0; }
+  a { color: #174a96; text-underline-offset: .2em; }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+  .wrap { width: min(69rem, 100% - 2.4rem); margin-inline: auto; }
+  .hero { color: white; background: var(--navy); padding: 1.2rem 0 2.8rem; }
+  .hero a { color: #dbeaff; }
+  .hero a:focus-visible { outline-color: var(--mint); }
+  .hero-grid { display: grid; grid-template-columns: 1.75fr 1fr; gap: 2rem; align-items: end; margin-top: 2rem; }
+  .eyebrow { color: var(--mint); font-size: .88rem; font-weight: 700; }
+  h1, h2 { font-family: Georgia, serif; line-height: 1.13; }
+  h1 { font-size: clamp(1.85rem, 5.4vw, 3.65rem); margin: .55rem 0 .85rem; }
+  h2 { font-size: clamp(1.65rem, 4vw, 2.25rem); margin: 0 0 1rem; }
+  h3 { font-size: 1.1rem; margin: 1.5rem 0 .55rem; line-height: 1.35; }
+  p, ul, ol { margin: .7rem 0; }
+  .intro { color: #dce8f7; max-width: 37rem; }
+  .opening { display: grid; gap: .3rem; border-left: 2px solid var(--mint); padding: .45rem 0 .45rem 1.15rem; }
+  .opening strong { font: 2rem/1.25 Georgia, serif; }
+  .opening span { font-size: .93rem; color: #dce8f7; }
+  .layout { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: clamp(1.3rem, 4vw, 3rem); padding-block: 2rem 3rem; }
+  nav { align-self: start; position: sticky; top: 1rem; font-size: .93rem; }
+  nav ul { list-style: none; padding: 0; display: grid; gap: .55rem; }
+  nav a { display: inline-block; padding-block: .12rem; }
+  section { background: #fff; border: 1px solid var(--line); border-radius: .9rem; padding: clamp(1rem, 4vw, 2rem); margin-bottom: 1.2rem; }
+  section > :last-child { margin-bottom: 0; }
+  .formula { padding: .6rem .85rem; background: #edf3fb; border-radius: .4rem; overflow-x: auto; }
+  math { font-size: 1.18em; }
+  math[display="block"] { margin: .2rem 0; }
+  .note { border-left: .2rem solid #00856e; padding: .35rem .8rem; background: #eaf8f3; }
+  .plot-card { margin: 1.1rem 0; padding: .85rem; border: 1px solid var(--line); border-radius: .7rem; }
+  .plot { display: block; width: min(100%, 29rem); height: auto; margin-inline: auto; }
+  .plot-card figcaption { color: var(--dim); font-size: .92rem; margin-top: .5rem; }
+  .controls { display: grid; gap: .5rem; max-width: 29rem; margin-inline: auto; }
+  .controls label { font-size: .94rem; }
+  .range { display: grid; grid-template-columns: 3.1rem minmax(0, 1fr); align-items: center; gap: .5rem; }
+  input { accent-color: var(--blue); }
+  button { font: inherit; font-size: .9rem; justify-self: start; background: #edf3fb; color: #174a96; padding: .3rem .65rem; border: 1px solid #9eb2cc; border-radius: .35rem; cursor: pointer; }
+  .steps { padding-left: 1.45rem; }
+  .steps li + li { margin-top: .9rem; }
+  .steps li::marker { color: #174a96; font-weight: 700; }
+  details { border: 1px solid var(--line); border-radius: .45rem; padding: .65rem .85rem; margin-top: .7rem; }
+  summary { color: #174a96; font-weight: 650; cursor: pointer; }
+  .source { margin-inline: .2rem; color: var(--dim); font-size: .9rem; }
+  @media (max-width: 45rem) {
+    .hero-grid, .layout { grid-template-columns: minmax(0, 1fr); }
+    .hero-grid { gap: 1rem; }
+    nav { position: static; }
+    nav ul { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
+  }
+  @media print {
+    :root { font-size: 11pt; background: #fff; }
+    .wrap { width: 100%; }
+    .hero, section { background: #fff; color: #000; }
+    .hero { padding: 0 0 .5rem; }
+    .hero-grid { display: block; margin: 0; }
+    .hero a, nav, .controls, .skip-print { display: none !important; }
+    .hero span, .hero .intro { color: #000; }
+    .layout { display: block; padding: 0; }
+    section { padding: .5rem 0; border: none; }
+    h2, h3 { break-after: avoid; }
+    .formula, figure { break-inside: avoid; }
+    figure .plot { width: 16rem; }
+  }
+  .lesson-nav { display: flex; flex-wrap: wrap; gap: .65rem 1.5rem; margin: 1.2rem .2rem; }
+
+
+  h1, h2 { overflow-wrap: anywhere; hyphens: auto; }
+  .plot-card figcaption strong { display: block; margin-bottom: .35rem; }
+  .controls select { width: fit-content; max-width: 100%; padding: .25rem .45rem; border: 1px solid #9eb2cc; border-radius: .35rem; background: white; color: inherit; font: inherit; }
+  .controls input, .controls button, .controls select { min-height: 1.6rem; }
+
+  main { min-width: 0; }
+  .table-scroll { overflow-x: auto; }
+  .values { border-collapse: collapse; margin: .65rem 0; text-align: left; width: 100%; }
+  .values th, .values td { padding: .35rem .55rem; border-bottom: 1px solid var(--line); }
+  .values th { background: #edf3fb; }
+  .lesson-demo { margin: .9rem 0; padding: .8rem; border: 1px solid var(--line); border-radius: .65rem; background: #f4f8fd; }
+  .lesson-demo svg { display: block; width: min(100%, 26rem); height: auto; margin: auto; }
+  .lesson-demo figcaption { margin-top: .6rem; color: var(--dim); }
+  .demo-actions { display: flex; flex-wrap: wrap; gap: .4rem; margin-block: .6rem; }
+  .demo-actions button[aria-pressed="true"] { background: #205bb3; color: white; }
+  .lesson-demo output { display: block; font-weight: 650; }
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
+  .flow span { padding: .3rem .5rem; border-radius: .35rem; border: 1px solid var(--line); background: white; }
+  .nowrap { display: inline-block; white-space: nowrap; }
+  @media screen and (max-width: 40rem) {
+    .values, .values tbody { display: block; }
+    .values thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .values tr { display: block; margin-bottom: .65rem; border: 1px solid var(--line); border-radius: .45rem; }
+    .values td { display: block; }
+    .values td:last-child { border-bottom: 0; }
+    .values td::before { content: attr(data-label); display: block; font-size: .85rem; font-weight: 700; color: var(--dim); }
+  }
+  @media print { .demo-actions { display: none; } }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <a href="index.html">Все лекции</a>
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Лекция 11 · Производная</span>
+        <h1>Правила дифференцирования</h1>
+        <p class="intro">Как выбрать правило по виду выражения, пользоваться таблицей и находить производные сложной и обратной функций.</p>
+      </div>
+      <div class="opening"><strong>(3<i>x</i>² + 1)<sup>5</sup></strong><span>Какой множитель легко забыть при дифференцировании?</span></div>
+    </div>
+  </div>
+</header>
+<div class="layout wrap">
+  <nav aria-label="Оглавление">
+    <strong>В этой лекции</strong>
+    <ul>
+      <li><a href="#choose">С чего начать</a></li>
+      <li><a href="#table">Таблица производных</a></li>
+      <li><a href="#chain">Сложная функция</a></li>
+      <li><a href="#inverse">Обратная функция</a></li>
+      <li><a href="#practice">Задачи</a></li>
+    </ul>
+  </nav>
+  <main>
+<section id="choose">
+  <h2>Как узнать, какое правило применять</h2>
+  <p>В выражении (3<i>x</i>² + 1)<sup>5</sup> сначала считаем 3<i>x</i>² + 1, затем возводим результат в пятую степень. Значит, здесь есть <strong>внутренняя функция</strong> и <strong>внешняя функция</strong>. Если же выражение выглядит как <i>x</i>² sin <i>x</i>, сверху у него другая операция — умножение двух функций.</p>
+  <p>Чтобы выбрать первый шаг, найди действие, которое выполнялось бы <em>последним</em> при подстановке конкретного числа вместо <i>x</i>. Затем применяй правила к частям. Штрих обозначает производную по <i>x</i>.</p>
+  <div class="table-scroll"><table class="values">
+    <thead><tr><th scope="col">Действие</th><th scope="col">Правило</th><th scope="col">Пример</th></tr></thead>
+    <tbody>
+      <tr><td data-label="Действие">Сумма, разность, постоянный множитель</td><td data-label="Правило">(<i>u</i> ± <i>v</i>)′ = <i>u</i>′ ± <i>v</i>′. (<i>cu</i>)′ = <i>cu</i>′ при постоянном <i>c</i>.</td><td data-label="Пример">(3<i>x</i>² − 7)′ = 6<i>x</i>.</td></tr>
+      <tr><td data-label="Действие">Произведение</td><td data-label="Правило">(<i>uv</i>)′ = <i>u</i>′<i>v</i> + <i>uv</i>′.</td><td data-label="Пример">(<i>x</i>² sin <i>x</i>)′ = 2<i>x</i> sin <i>x</i> + <i>x</i>² cos <i>x</i>.</td></tr>
+      <tr><td data-label="Действие">Частное</td><td data-label="Правило">(<math><mfrac><mrow><mi>u</mi></mrow><mrow><mi>v</mi></mrow></mfrac></math>)′ = <math><mfrac><mrow><mi>u</mi><mo>′</mo><mi>v</mi><mo>−</mo><mi>uv</mi><mo>′</mo></mrow><mrow><msup><mi>v</mi><mrow><mn>2</mn></mrow></msup></mrow></mfrac></math> при <i>v</i> ≠ 0.</td><td data-label="Пример">[<math><mfrac><mrow><mi>x</mi></mrow><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow></mfrac></math>]′ = <math><mfrac><mrow><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow><mo>−</mo><mi>x</mi></mrow><mrow><msup><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac></math>.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Правила применяются в точке, где нужные функции дифференцируемы. В примере с частным также требуется <i>x</i> ≠ −1.</p>
+  <details><summary>Почему в правиле произведения два слагаемых</summary>
+    <p>Пусть Δ<i>u</i> и Δ<i>v</i> — изменения обеих функций при шаге <i>h</i>. Раскроем (<i>u</i> + Δ<i>u</i>)(<i>v</i> + Δ<i>v</i>) − <i>uv</i>. Получим Δ<i>u</i> · <i>v</i> + <i>u</i> · Δ<i>v</i> + Δ<i>u</i> · Δ<i>v</i>. После деления на <i>h</i> первые два слагаемых стремятся к <i>u</i>′<i>v</i> и <i>uv</i>′. Последнее равно (<math><mfrac><mrow><mi>Δ</mi><mi>u</mi></mrow><mrow><mi>h</mi></mrow></mfrac></math>) · Δ<i>v</i> и стремится к нулю, поскольку первое отношение имеет конечный предел, а Δ<i>v</i> → 0 по непрерывности.</p>
+  </details>
+  <details><summary>Почему у частного появляется квадрат знаменателя</summary>
+    <p>Запиши значения около точки как <i>u</i><sub>1</sub> = <i>u</i> + Δ<i>u</i> и <i>v</i><sub>1</sub> = <i>v</i> + Δ<i>v</i>. Разность <math><mfrac><mrow><msub><mi>u</mi><mrow><mn>1</mn></mrow></msub></mrow><mrow><msub><mi>v</mi><mrow><mn>1</mn></mrow></msub></mrow></mfrac></math> − <math><mfrac><mrow><mi>u</mi></mrow><mrow><mi>v</mi></mrow></mfrac></math> равна <math><mfrac><mrow><mi>Δ</mi><mi>u</mi><mo>·</mo><mi>v</mi><mo>−</mo><mi>u</mi><mo>·</mo><mi>Δ</mi><mi>v</mi></mrow><mrow><msub><mi>vv</mi><mrow><mn>1</mn></mrow></msub></mrow></mfrac></math>. Делим на <i>h</i> и переходим к пределу. <i>v</i><sub>1</sub> → <i>v</i> по непрерывности, поэтому в знаменателе получается <i>v</i>².</p>
+  </details>
+</section>
+<section id="table">
+  <h2>Базовые производные</h2>
+  <div class="table-scroll"><table class="values">
+    <thead><tr><th scope="col">Функция</th><th scope="col">Производная</th><th scope="col">Где применять</th></tr></thead>
+    <tbody>
+      <tr><td data-label="Функция"><i>c</i>, <i>x</i></td><td data-label="Производная">0, 1</td><td data-label="Где применять"><i>c</i> постоянно.</td></tr>
+      <tr><td data-label="Функция"><i>x</i><sup><i>n</i></sup></td><td data-label="Производная"><i>nx</i><sup><i>n</i>−1</sup></td><td data-label="Где применять">Натуральное <i>n</i> ≥ 1, все <i>x</i>. При <i>n</i> = 1 производная равна 1 и в нуле.</td></tr>
+      <tr><td data-label="Функция"><i>x</i><sup><i>α</i></sup></td><td data-label="Производная"><i>αx</i><sup><i>α</i>−1</sup></td><td data-label="Где применять">Вещественное <i>α</i>, <i>x</i> &gt; 0. Для отдельных степеней область может быть шире.</td></tr>
+      <tr><td data-label="Функция"><math><mfrac><mrow><mn>1</mn></mrow><mrow><mi>x</mi></mrow></mfrac></math>, √<i>x</i></td><td data-label="Производная">−<math><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow></mfrac></math>, <math><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn><msqrt><mrow><mi>x</mi></mrow></msqrt></mrow></mfrac></math></td><td data-label="Где применять">Соответственно <i>x</i> ≠ 0 и <i>x</i> &gt; 0.</td></tr>
+      <tr><td data-label="Функция"><i>e</i><sup><i>x</i></sup>, <i>a</i><sup><i>x</i></sup></td><td data-label="Производная"><i>e</i><sup><i>x</i></sup>, <i>a</i><sup><i>x</i></sup> ln <i>a</i></td><td data-label="Где применять"><i>a</i> &gt; 0.</td></tr>
+      <tr><td data-label="Функция">ln <i>x</i>, log<sub><i>a</i></sub> <i>x</i></td><td data-label="Производная"><math><mfrac><mrow><mn>1</mn></mrow><mrow><mi>x</mi></mrow></mfrac></math>, <math><mfrac><mrow><mn>1</mn></mrow><mrow><mi>x</mi><mi>ln</mi><mi>a</mi></mrow></mfrac></math></td><td data-label="Где применять"><i>x</i> &gt; 0, для log основание <i>a</i> &gt; 0 и <i>a</i> ≠ 1.</td></tr>
+      <tr><td data-label="Функция">sin <i>x</i>, cos <i>x</i></td><td data-label="Производная">cos <i>x</i>, −sin <i>x</i></td><td data-label="Где применять">Угол в радианах.</td></tr>
+      <tr><td data-label="Функция">tg <i>x</i>, ctg <i>x</i></td><td data-label="Производная"><math><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mi>cos</mi><mrow><mn>2</mn></mrow></msup><mi>x</mi></mrow></mfrac></math>, −<math><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mi>sin</mi><mrow><mn>2</mn></mrow></msup><mi>x</mi></mrow></mfrac></math></td><td data-label="Где применять">Знаменатель ненулевой.</td></tr>
+      <tr><td data-label="Функция">arcsin <i>x</i>, arccos <i>x</i></td><td data-label="Производная"><math><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow></msqrt></mrow></mfrac></math>, −<math><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow></msqrt></mrow></mfrac></math></td><td data-label="Где применять">|<i>x</i>| &lt; 1.</td></tr>
+      <tr><td data-label="Функция">arctg <i>x</i>, arcctg <i>x</i></td><td data-label="Производная"><math><mfrac><mrow><mn>1</mn></mrow><mrow><mn>1</mn><mo>+</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow></mfrac></math>, −<math><mfrac><mrow><mn>1</mn></mrow><mrow><mn>1</mn><mo>+</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow></mfrac></math></td><td data-label="Где применять">Все вещественные <i>x</i>.</td></tr>
+    </tbody>
+  </table></div>
+  <details><summary>Откуда берётся производная синуса</summary>
+    <p>Используем sin(<i>x</i> + <i>h</i>) = sin <i>x</i> cos <i>h</i> + cos <i>x</i> sin <i>h</i>. Тогда разностное отношение равно sin <i>x</i> · <math><mfrac><mrow><mi>cos</mi><mi>h</mi><mo>−</mo><mn>1</mn></mrow><mrow><mi>h</mi></mrow></mfrac></math> + cos <i>x</i> · <math><mfrac><mrow><mi>sin</mi><mi>h</mi></mrow><mrow><mi>h</mi></mrow></mfrac></math>. Вторая дробь стремится к 1 по первому замечательному пределу. Первая равна −sin(<math><mfrac><mrow><mi>h</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math>) · <math><mfrac><mrow><mi>sin</mi><mrow><mo>(</mo><mrow><mfrac><mrow><mi>h</mi></mrow><mrow><mn>2</mn></mrow></mfrac></mrow><mo>)</mo></mrow></mrow><mrow><mrow><mfrac><mrow><mi>h</mi></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></mrow></mfrac></math> и стремится к 0. Поэтому остаётся cos <i>x</i>.</p>
+  </details>
+</section>
+<section id="chain">
+  <h2>Почему производные двух слоёв перемножаются</h2>
+  <p><strong>Сложная функция</strong> получается, когда результат одной функции подставляют в другую. Например, пусть <i>u</i>(<i>x</i>) = 3<i>x</i>² + 1, а <i>F</i>(<i>u</i>) = <i>u</i><sup>5</sup>. Тогда исходное выражение — это <i>F</i>(<i>u</i>(<i>x</i>)). Если обе функции дифференцируемы в нужных точках, действует правило цепочки.</p>
+  <div class="formula">[<i>F</i>(<i>u</i>(<i>x</i>))]′ = <i>F</i>′(<i>u</i>(<i>x</i>)) · <i>u</i>′(<i>x</i>).</div>
+  <p>Представь две скорости изменения подряд. Малое изменение <i>x</i> даёт изменение <i>u</i>, а оно меняет <i>F</i>. При Δ<i>u</i> ≠ 0 отношение <math><mfrac><mrow><mi>Δ</mi><mi>F</mi></mrow><mrow><mi>Δ</mi><mi>x</mi></mrow></mfrac></math> равно (<math><mfrac><mrow><mi>Δ</mi><mi>F</mi></mrow><mrow><mi>Δ</mi><mi>u</mi></mrow></mfrac></math>) · (<math><mfrac><mrow><mi>Δ</mi><mi>u</mi></mrow><mrow><mi>Δ</mi><mi>x</mi></mrow></mfrac></math>). Поэтому получается произведение. Если Δ<i>u</i> иногда равняется нулю, правило всё равно действует.</p>
+  <details><summary>Как доказать правило, даже если Δ<i>u</i> может быть нулём</summary>
+    <p>Запишем Δ<i>F</i> = (<i>F</i>′(<i>u</i>) + <i>r</i>)Δ<i>u</i>, где <i>r</i> — разность между разностным отношением и его пределом. При Δ<i>u</i> = 0 положим <i>r</i> = 0, тогда равенство сохраняется. Деля на Δ<i>x</i>, получаем (<i>F</i>′(<i>u</i>) + <i>r</i>) · (<math><mfrac><mrow><mi>Δ</mi><mi>u</mi></mrow><mrow><mi>Δ</mi><mi>x</mi></mrow></mfrac></math>). При Δ<i>x</i> → 0 имеем Δ<i>u</i> → 0 и <i>r</i> → 0. Второе отношение стремится к <i>u</i>′(<i>x</i>).</p>
+  </details>
+  <h3>Типовая задача. Производная (3<i>x</i>² + 1)<sup>5</sup></h3>
+  <ol class="steps">
+    <li>Производная степени по её аргументу равна 5<i>u</i><sup>4</sup>.</li>
+    <li>Подставляем обратно <i>u</i> = 3<i>x</i>² + 1 и умножаем на производную внутреннего выражения 6<i>x</i>.</li>
+    <li>Получаем 5(3<i>x</i>² + 1)<sup>4</sup> · 6<i>x</i> = <strong>30<i>x</i>(3<i>x</i>² + 1)<sup>4</sup></strong>.</li>
+  </ol>
+  <figure class="lesson-demo" id="chain-demo">
+    <p>Для другой композиции <i>y</i> = (<i>x</i>² + 1)³ предскажи, что будет с производной при <i>x</i> = 0. Затем проверь, какой множитель это объясняет.</p>
+    <div class="flow" aria-label="Вычисление в два слоя">
+      <span><i>x</i> = <b id="chain-x">1</b></span> → <span><i>u</i> = <i>x</i>² + 1 = <b id="chain-u">2</b></span> → <span><i>y</i> = <i>u</i>³ = <b id="chain-y">8</b></span>
+    </div>
+    <div class="demo-actions" hidden>
+      <button type="button" data-x="-1">x = −1</button><button type="button" data-x="0">x = 0</button>
+      <button type="button" data-x="2">x = 2</button><button type="button" data-x="1">Сброс · x = 1</button>
+    </div>
+    <figcaption><output aria-live="polite">Внутренний наклон 2, внешний наклон 12, итог 24.</output> Внутренний наклон равен 2<i>x</i>. Внешний наклон 3<i>u</i>² вычисляется уже при найденном <i>u</i>.</figcaption>
+  </figure>
+</section>
+<section id="inverse">
+  <h2>Почему у обратной функции наклон переворачивается</h2>
+  <p><strong>Обратная функция</strong> восстанавливает исходное число. Например, при <i>x</i> &gt; 0 функция <i>f</i>(<i>x</i>) = <i>x</i>² отправляет 2 в 4, а её обратная <i>g</i>(<i>y</i>) = √<i>y</i> возвращает 4 в 2. Ограничение <i>x</i> &gt; 0 нужно, чтобы каждому <i>y</i> соответствовал один <i>x</i>.</p>
+  <figure class="lesson-demo">
+    <svg viewBox="0 0 264 240" role="img" aria-labelledby="inverse-title inverse-desc">
+      <title id="inverse-title">Графики квадрата и корня</title>
+      <desc id="inverse-desc">Точка (2, 4) параболы и точка (4, 2) корня симметричны относительно прямой y = x. Оси имеют одинаковый масштаб.</desc>
+      <rect x="25" y="12" width="217" height="203" rx="4" fill="#fff"/>
+      <path d="M42 207H242 M42 207V13 M42 131H232 M42 55H232 M118 17V207 M194 17V207" fill="none" stroke="#d5dfec"/>
+      <path d="M42 207H242 M42 207V13" fill="none" stroke="#52677f"/>
+      <path d="M42 207L232 17" fill="none" stroke="#52677f" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <path d="M42 207Q83.8 207 125.6 23.08" fill="none" stroke="#205bb3" stroke-width="3"/>
+      <path d="M42 207Q42 165.2 225.92 123.4" fill="none" stroke="#087861" stroke-width="3"/>
+      <circle cx="118" cy="55" r="4.5" fill="#205bb3"/><circle cx="194" cy="131" r="4.5" fill="#087861"/>
+      <g fill="#344b67" font-family="system-ui,sans-serif" font-size="13">
+        <text x="245" y="207">x</text><text x="28" y="22">y</text>
+        <text x="113" y="226">2</text><text x="189" y="226">4</text><text x="27" y="135">2</text><text x="27" y="59">4</text>
+        <text x="126" y="58">(2, 4)</text><text x="173" y="150">(4, 2)</text><text x="185" y="51">y = x</text>
+      </g>
+    </svg>
+    <div class="flow" aria-label="Обмен горизонтального и вертикального шагов">
+      <span>У <i>f</i>: наклон <math><mfrac><mrow><mi>Δ</mi><mi>y</mi></mrow><mrow><mi>Δ</mi><mi>x</mi></mrow></mfrac></math></span> ↔ <span>У <i>g</i>: наклон <math><mfrac><mrow><mi>Δ</mi><mi>x</mi></mrow><mrow><mi>Δ</mi><mi>y</mi></mrow></mfrac></math></span>
+    </div>
+    <figcaption>При переходе к обратной функции вход и выход меняются местами. Геометрически графики отражаются относительно прямой <i>y</i> = <i>x</i>.</figcaption>
+  </figure>
+  <p>Если <i>f</i> непрерывна и строго монотонна в интервале вокруг <i>x</i><sub>0</sub>, у неё на этом интервале есть непрерывная обратная. Если также существует <i>f</i>′(<i>x</i><sub>0</sub>) ≠ 0, получаем:</p>
+  <div class="formula"><i>g</i>′(<i>y</i><sub>0</sub>) = <math><mfrac><mrow><mn>1</mn></mrow><mrow><mi>f</mi><mo>′</mo><mrow><mo>(</mo><msub><mi>x</mi><mrow><mn>0</mn></mrow></msub><mo>)</mo></mrow></mrow></mfrac></math>, где <i>y</i><sub>0</sub> = <i>f</i>(<i>x</i><sub>0</sub>).</div>
+  <p>Действительно, если Δ<i>y</i> → 0, то Δ<i>x</i> → 0 по непрерывности обратной. Строгая монотонность гарантирует, что Δ<i>x</i> и Δ<i>y</i> ненулевые одновременно. Отношение <math><mfrac><mrow><mi>Δ</mi><mi>x</mi></mrow><mrow><mi>Δ</mi><mi>y</mi></mrow></mfrac></math> есть обратное к <math><mfrac><mrow><mi>Δ</mi><mi>y</mi></mrow><mrow><mi>Δ</mi><mi>x</mi></mrow></mfrac></math>, а последнее стремится к ненулевому наклону <i>f</i>′(<i>x</i><sub>0</sub>). Для корня при <i>y</i><sub>0</sub> = 4 получаем <math><mfrac><mrow><mn>1</mn></mrow><mrow><mi>f</mi><mo>′</mo><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow></mrow></mfrac></math> = <math><mfrac><mrow><mn>1</mn></mrow><mrow><mn>4</mn></mrow></mfrac></math>.</p>
+  <p class="note">Сначала найди главную операцию в выражении. У композиции умножь внешний наклон на внутренний. У обратной функции бери обратное число к наклону прямой функции в соответствующей точке.</p>
+</section>
+<section id="practice">
+  <h2>Задачи для тетради</h2>
+  <ol class="steps">
+    <li>Найди производную 4<i>x</i>³ − 2<i>x</i> + 7.</li>
+    <li>Найди производную <i>x</i>² cos <i>x</i>.</li>
+    <li>Найди производную <math><mfrac><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow><mrow><mi>x</mi><mo>+</mo><mn>2</mn></mrow></mfrac></math>.</li>
+    <li>Найди производную (2<i>x</i> − 1)<sup>6</sup>.</li>
+    <li>Найди производную sin(3<i>x</i>²).</li>
+    <li>Найди производную √(1 + <i>x</i>²).</li>
+    <li>Найди производную ln(2<i>x</i> + 1) и укажи область.</li>
+    <li>Найди производную <i>e</i><sup>−<i>x</i>²</sup>.</li>
+    <li>Найди производную (<i>x</i>² + 1)<sup>3</sup> sin <i>x</i>.</li>
+    <li>Пусть <i>f</i>(<i>x</i>) = <i>x</i>³. Найди производную обратной функции в точке 8.</li>
+    <li>Найди производную arctg(2<i>x</i>).</li>
+    <li>Найди производную ln(1 + sin² <i>x</i>). Назови слои.</li>
+  </ol>
+  <details><summary>Подсказки по номерам</summary><ol class="steps">
+    <li>Начни с суммы.</li>
+    <li>Произведение двух меняющихся функций.</li>
+    <li>Сохрани порядок слагаемых в числителе правила частного.</li>
+    <li>Внутренний наклон 2.</li>
+    <li>После внешнего косинуса нужен множитель от 3<i>x</i>².</li>
+    <li>Сначала производная корня, затем внутренней суммы.</li>
+    <li>Аргумент логарифма должен быть положительным.</li>
+    <li>Производная показателя равна −2<i>x</i>.</li>
+    <li>Начни с произведения, затем используй цепочку.</li>
+    <li>Сначала найди <i>x</i>, который переходит в 8.</li>
+    <li>Возьми производную арктангенса по аргументу.</li>
+    <li>Внутри логарифма есть квадрат синуса.</li>
+  </ol></details>
+  <details><summary>Ответы для сверки</summary><ol class="steps">
+    <li>12<i>x</i>² − 2.</li>
+    <li>2<i>x</i> cos <i>x</i> − <i>x</i>² sin <i>x</i>.</li>
+    <li><math><mfrac><mrow><mn>3</mn></mrow><mrow><msup><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac></math> при <i>x</i> ≠ −2.</li>
+    <li>12(2<i>x</i> − 1)<sup>5</sup>.</li>
+    <li>6<i>x</i> cos(3<i>x</i>²).</li>
+    <li><math><mfrac><mrow><mi>x</mi></mrow><mrow><msqrt><mrow><mn>1</mn><mo>+</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow></msqrt></mrow></mfrac></math>.</li>
+    <li><math><mfrac><mrow><mn>2</mn></mrow><mrow><mn>2</mn><mi>x</mi><mo>+</mo><mn>1</mn></mrow></mfrac></math>, <i>x</i> &gt; −<math><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math>.</li>
+    <li>−2<i>x</i><i>e</i><sup>−<i>x</i>²</sup>.</li>
+    <li>6<i>x</i>(<i>x</i>² + 1)² sin <i>x</i> + (<i>x</i>² + 1)<sup>3</sup> cos <i>x</i>.</li>
+    <li><math><mfrac><mrow><mn>1</mn></mrow><mrow><mi>f</mi><mo>′</mo><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow></mrow></mfrac></math> = <math><mfrac><mrow><mn>1</mn></mrow><mrow><mn>12</mn></mrow></mfrac></math>.</li>
+    <li><math><mfrac><mrow><mn>2</mn></mrow><mrow><mn>1</mn><mo>+</mo><mn>4</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow></mfrac></math>.</li>
+    <li><math><mfrac><mrow><mn>2</mn><mi>sin</mi><mi>x</mi><mi>cos</mi><mi>x</mi></mrow><mrow><mn>1</mn><mo>+</mo><msup><mi>sin</mi><mrow><mn>2</mn></mrow></msup><mi>x</mi></mrow></mfrac></math>. Слои от входа: синус, квадрат, прибавление 1, логарифм.</li>
+  </ol></details>
+  <h3>Устная проверка</h3>
+  <ul>    <li>Сформулируй правила произведения, частного и сложной функции. Как узнаёшь, с какого начать?</li>
+    <li>Когда применима формула для производной обратной функции? В каких точках берутся два наклона?</li></ul>
+</section>
+    <p class="source">По экзаменационной программе БГУИР для ПИ, раздел «Дифференциальное исчисление функций одной переменной».</p>
+    <p class="lesson-nav"><a href="10-proizvodnaya.html">Лекция 10. Производная, касательная и скорость</a><a href="12-differentsial-i-vysshie-proizvodnye.html">Лекция 12. Дифференциал и производные высших порядков</a></p>
+  </main>
+</div>
+<script>
+const demo = document.getElementById('chain-demo');
+const actions = demo.querySelector('.demo-actions');
+const buttons = Array.from(actions.querySelectorAll('button'));
+const format = x => String(x).replace('-', '−');
+function showChain(button) {
+  const x = Number(button.dataset.x), u = x ** 2 + 1;
+  const inner = 2 * x, outer = 3 * u ** 2;
+  document.getElementById('chain-x').textContent = format(x);
+  document.getElementById('chain-u').textContent = u;
+  document.getElementById('chain-y').textContent = u ** 3;
+  demo.querySelector('output').value = 'Внутренний наклон ' + format(inner) + ', внешний наклон ' + outer + ', итог ' + format(inner * outer) + '.';
+  buttons.forEach(control => control.setAttribute('aria-pressed', String(control === button)));
+}
+buttons.forEach(button => button.addEventListener('click', () => showChain(button)));
+showChain(buttons.at(-1));
+actions.hidden = false;
+</script>
+</body>
+</html>

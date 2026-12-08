@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Самостоятельная · Пределы и непрерывность</title>
+<style>
+  :root { color-scheme: light; font: <math><mfrac><mrow><mn>17</mn><mi>px</mi></mrow><mrow><mn>1.6</mn></mrow></mfrac></math> system-ui, sans-serif; color: #16253b; background: #f3f6fb; }
+  * { box-sizing: border-box; }
+  body { margin: 0; overflow-wrap: break-word; }
+  .wrap { width: min(48rem, 100% - 2.4rem); margin-inline: auto; }
+  a { color: #174a96; text-underline-offset: .2em; }
+  :focus-visible { outline: 3px solid #205bb3; outline-offset: 4px; }
+  header { background: #10243f; color: #fff; padding: 1.2rem 0 2rem; }
+  header a { color: #dbeaff; }
+  header a:focus-visible { outline-color: #aef6df; }
+  h1 { font: 700 clamp<math><mfrac><mrow><mn>1.8</mn><mi>rem</mi><mi>,</mi><mn>5.6</mn><mi>vw</mi><mi>,</mi><mn>3.5</mn><mi>rem</mi></mrow><mrow><mn>1.12</mn></mrow></mfrac></math> Georgia, serif; margin: .35rem 0 .7rem; }
+  h2 { font: 700 <math><mfrac><mrow><mn>1.65</mn><mi>rem</mi></mrow><mrow><mn>1.2</mn></mrow></mfrac></math> Georgia, serif; margin: 0 0 1rem; }
+  .placement { margin: 1.2rem 0 0; color: #aef6df; font-size: .93rem; font-weight: 650; }
+  .generated { margin: 0; color: #dce8f7; font-size: .95rem; }
+  main { padding-block: 1.6rem 2.5rem; }
+  section { background: #fff; border: 1px solid #d5dfec; border-radius: .85rem; padding: clamp(1rem, 4vw, 2rem); }
+  p { margin: .65rem 0; }
+  ol { padding-left: 1.65rem; margin: 1.05rem 0 0; }
+  li + li { margin-top: .65rem; }
+  li::marker { font-weight: 700; color: #174a96; }
+  .tasks li { padding-block: .12rem; }
+  math { font-size: 1.16em; vertical-align: middle; }
+  .limit-op { vertical-align: middle; }
+  details { margin-top: 1.45rem; border: 1px solid #d5dfec; border-radius: .55rem; padding: .7rem .85rem; }
+  summary { color: #174a96; cursor: pointer; font-weight: 650; }
+  nav { display: flex; flex-wrap: wrap; gap: .55rem 1.35rem; margin-block: 1.15rem 0; }
+  @media print {
+    :root { color: #000; background: #fff; font-size: 11pt; }
+    header { color: #000; background: #fff; padding: 0; }
+    header a, nav, details { display: none !important; }
+    .placement, .generated { color: #000; margin: 0; }
+    .wrap { width: 100%; }
+    main { padding: .7rem 0 0; }
+    section { padding: 0; border: 0; }
+    h1 { font-size: 23pt; }
+    li { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a href="index.html">Все лекции</a>
+  <p class="placement">Самостоятельная работа · после лекции 9</p>
+  <h1>Пределы и непрерывность</h1>
+  <p class="generated">Сгенерировано ИИ.</p>
+</div></header>
+<main class="wrap">
+  <section aria-labelledby="tasks">
+    <h2 id="tasks">10 заданий для тетради</h2>
+    <p>Реши задачи без конспекта. Записывай преобразования и условия применения теорем. Открой ответы, когда закончишь.</p>
+    <ol class="tasks">
+    <li>Докажи по определению, что <math class="limit-op"><munder><mi mathvariant="normal">lim</mi><mrow><mi>n</mi><mo>→</mo><mo>+</mo><mo>∞</mo></mrow></munder></math>&nbsp;<math><mfrac><mrow><mn>3</mn></mrow><mrow><mi>n</mi></mrow></mfrac></math> = 0. Подбери номер <i>N</i> для ε = 0,06, если условие должно выполняться для всех <i>n</i> ≥ <i>N</i>.</li>
+    <li>Вычисли <math class="limit-op"><munder><mi mathvariant="normal">lim</mi><mrow><mi>n</mi><mo>→</mo><mo>+</mo><mo>∞</mo></mrow></munder></math>&nbsp;<math><mfrac><mrow><mn>5</mn><msup><mi>n</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>2</mn><mi>n</mi></mrow><mrow><mn>2</mn><msup><mi>n</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>1</mn></mrow></mfrac></math>.</li>
+    <li>Пусть <i>f</i>(<i>x</i>) = <math><mfrac><mrow><mo>|</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo>|</mo></mrow><mrow><mi>x</mi><mo>−</mo><mn>2</mn></mrow></mfrac></math>. Найди <math class="limit-op"><munder><mi mathvariant="normal">lim</mi><mrow><mi>x</mi><mo>→</mo><msup><mn>2</mn><mo>−</mo></msup></mrow></munder></math>&nbsp;<i>f</i>(<i>x</i>) и <math class="limit-op"><munder><mi mathvariant="normal">lim</mi><mrow><mi>x</mi><mo>→</mo><msup><mn>2</mn><mo>+</mo></msup></mrow></munder></math>&nbsp;<i>f</i>(<i>x</i>). Существует ли двусторонний предел?</li>
+    <li>Вычисли <math class="limit-op"><munder><mi mathvariant="normal">lim</mi><mrow><mi>x</mi><mo>→</mo><mn>2</mn></mrow></munder></math>&nbsp;<math><mfrac><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mi>x</mi><mo>−</mo><mn>6</mn></mrow><mrow><mi>x</mi><mo>−</mo><mn>2</mn></mrow></mfrac></math>. Объясни, где можно сокращать.</li>
+    <li>Вычисли <math class="limit-op"><munder><mi mathvariant="normal">lim</mi><mrow><mi>x</mi><mo>→</mo><mo>+</mo><mo>∞</mo></mrow></munder></math>&nbsp;(√(<i>x</i>² + 8<i>x</i>) − <i>x</i>).</li>
+    <li>Вычисли <math class="limit-op"><munder><mi mathvariant="normal">lim</mi><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder></math>&nbsp;<i>x</i>² cos(<math><mfrac><mrow><mn>2</mn></mrow><mrow><mi>x</mi></mrow></mfrac></math>) с помощью теоремы о зажатой функции.</li>
+    <li>Вычисли <math class="limit-op"><munder><mi mathvariant="normal">lim</mi><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder></math>&nbsp;<math><mfrac><mrow><mi>sin</mi><mrow><mo>(</mo><mn>4</mn><mi>x</mi><mo>)</mo></mrow></mrow><mrow><mn>3</mn><mi>x</mi></mrow></mfrac></math>.</li>
+    <li>Вычисли <math class="limit-op"><munder><mi mathvariant="normal">lim</mi><mrow><mi>x</mi><mo>→</mo><mo>+</mo><mo>∞</mo></mrow></munder></math>&nbsp;(1 + <math><mfrac><mrow><mn>3</mn></mrow><mrow><mi>x</mi></mrow></mfrac></math>)<sup>2<i>x</i></sup>.</li>
+    <li>Функция равна <i>x</i> + 1 при <i>x</i> &lt; 2, равна <i>a</i> в точке 2 и равна <i>x</i>² − 1 при <i>x</i> &gt; 2. Найди <i>a</i>, при котором она непрерывна в 2.</li>
+    <li>Докажи, что уравнение <i>x</i>³ + <i>x</i> − 1 = 0 имеет корень в (0, 1), используя непрерывность.</li>
+    </ol>
+    <details><summary>Ответы для сверки</summary>
+      <ol>
+    <li>Для любого ε &gt; 0 возьми целое <i>N</i> &gt; <math><mfrac><mrow><mn>3</mn></mrow><mrow><mi>ε</mi></mrow></mfrac></math>. Тогда при <i>n</i> ≥ <i>N</i> имеем |<math><mfrac><mrow><mn>3</mn></mrow><mrow><mi>n</mi></mrow></mfrac></math>| ≤ <math><mfrac><mrow><mn>3</mn></mrow><mrow><mi>N</mi></mrow></mfrac></math> &lt; ε. При ε = 0,06 условие равносильно <i>n</i> &gt; 50. Минимальный <i>N</i> = 51.</li>
+    <li><math><mfrac><mrow><mn>5</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math>. После деления на <i>n</i>² остаётся <math><mfrac><mrow><mn>5</mn><mo>−</mo><mrow><mfrac><mrow><mn>2</mn></mrow><mrow><mi>n</mi></mrow></mfrac></mrow></mrow><mrow><mn>2</mn><mo>+</mo><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mi>n</mi><mrow><mn>2</mn></mrow></msup></mrow></mfrac></mrow></mrow></mfrac></math>.</li>
+    <li><math class="limit-op"><munder><mi mathvariant="normal">lim</mi><mrow><mi>x</mi><mo>→</mo><msup><mn>2</mn><mo>−</mo></msup></mrow></munder></math>&nbsp;<i>f</i>(<i>x</i>) = −1, <math class="limit-op"><munder><mi mathvariant="normal">lim</mi><mrow><mi>x</mi><mo>→</mo><msup><mn>2</mn><mo>+</mo></msup></mrow></munder></math>&nbsp;<i>f</i>(<i>x</i>) = 1. Двустороннего предела нет.</li>
+    <li>5. Числитель равен (<i>x</i> − 2)(<i>x</i> + 3). Сокращаем при <i>x</i> ≠ 2.</li>
+    <li>4. Домножение на сопряжённое выражение и деление на <i>x</i> дают <math><mfrac><mrow><mn>8</mn></mrow><mrow><msqrt><mrow><mn>1</mn><mo>+</mo><mrow><mfrac><mrow><mn>8</mn></mrow><mrow><mi>x</mi></mrow></mfrac></mrow></mrow></msqrt><mo>+</mo><mn>1</mn></mrow></mfrac></math>.</li>
+    <li>0. Для ненулевых <i>x</i> произведение зажато между −<i>x</i>² и <i>x</i>².</li>
+    <li><math><mfrac><mrow><mn>4</mn></mrow><mrow><mn>3</mn></mrow></mfrac></math>. Запиши дробь как (<math><mfrac><mrow><mn>4</mn></mrow><mrow><mn>3</mn></mrow></mfrac></math>) · <math><mfrac><mrow><mi>sin</mi><mrow><mo>(</mo><mn>4</mn><mi>x</mi><mo>)</mo></mrow></mrow><mrow><mn>4</mn><mi>x</mi></mrow></mfrac></math>.</li>
+    <li><i>e</i><sup>6</sup>. При <i>u</i> = <math><mfrac><mrow><mn>3</mn></mrow><mrow><mi>x</mi></mrow></mfrac></math> показатель 2<i>x</i> = <math><mfrac><mrow><mn>6</mn></mrow><mrow><mi>u</mi></mrow></mfrac></math>, поэтому берём шестую степень предела <math class="limit-op"><munder><mi mathvariant="normal">lim</mi><mrow><mi>u</mi><mo>→</mo><mn>0</mn></mrow></munder></math>&nbsp;(1 + <i>u</i>)<sup><math><mfrac><mrow><mn>1</mn></mrow><mrow><mi>u</mi></mrow></mfrac></math></sup> = <i>e</i>.</li>
+    <li>Оба односторонних предела равны 3, поэтому нужно взять <i>a</i> = 3. При других <i>a</i> разрыв устранимый.</li>
+    <li>Многочлен непрерывен на [0, 1]. В точке 0 он равен −1, а в точке 1 равен 1. По теореме о промежуточных значениях где-то внутри он равен нулю.</li>
+      </ol>
+    </details>
+  </section>
+  <nav aria-label="Соседние лекции">
+    <a href="09-nepreryvnost.html">Лекция 9. Непрерывность</a>
+    <a href="10-proizvodnaya.html">Лекция 10. Производная</a>
+  </nav>
+</main>
+</body>
+</html>

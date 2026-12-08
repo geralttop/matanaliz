@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Как скорость изменения возникает из предела. Секущая, касательная, скорость движения и первая производная по определению.">
+<title>Производная, касательная и скорость · Лекция 10</title>
+<style>
+  :root {
+    color-scheme: light;
+    font: 17px/1.65 system-ui, sans-serif;
+    color: #16253b;
+    background: #f3f6fb;
+    --navy: #10243f;
+    --blue: #205bb3;
+    --mint: #aef6df;
+    --dim: #465972;
+    --line: #d5dfec;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-padding-top: 1rem; }
+  body { margin: 0; }
+  a { color: #174a96; text-underline-offset: .2em; }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+  .wrap { width: min(69rem, 100% - 2.4rem); margin-inline: auto; }
+  .hero { color: white; background: var(--navy); padding: 1.2rem 0 2.8rem; }
+  .hero a { color: #dbeaff; }
+  .hero a:focus-visible { outline-color: var(--mint); }
+  .hero-grid { display: grid; grid-template-columns: 1.75fr 1fr; gap: 2rem; align-items: end; margin-top: 2rem; }
+  .eyebrow { color: var(--mint); font-size: .88rem; font-weight: 700; }
+  h1, h2 { font-family: Georgia, serif; line-height: 1.13; }
+  h1 { font-size: clamp(1.85rem, 5.4vw, 3.65rem); margin: .55rem 0 .85rem; }
+  h2 { font-size: clamp(1.65rem, 4vw, 2.25rem); margin: 0 0 1rem; }
+  h3 { font-size: 1.1rem; margin: 1.5rem 0 .55rem; line-height: 1.35; }
+  p, ul, ol { margin: .7rem 0; }
+  .intro { color: #dce8f7; max-width: 37rem; }
+  .opening { display: grid; gap: .3rem; border-left: 2px solid var(--mint); padding: .45rem 0 .45rem 1.15rem; }
+  .opening strong { font: 2rem/1.25 Georgia, serif; }
+  .opening span { font-size: .93rem; color: #dce8f7; }
+  .layout { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: clamp(1.3rem, 4vw, 3rem); padding-block: 2rem 3rem; }
+  nav { align-self: start; position: sticky; top: 1rem; font-size: .93rem; }
+  nav ul { list-style: none; padding: 0; display: grid; gap: .55rem; }
+  nav a { display: inline-block; padding-block: .12rem; }
+  section { background: #fff; border: 1px solid var(--line); border-radius: .9rem; padding: clamp(1rem, 4vw, 2rem); margin-bottom: 1.2rem; }
+  section > :last-child { margin-bottom: 0; }
+  .formula { padding: .6rem .85rem; background: #edf3fb; border-radius: .4rem; overflow-x: auto; }
+  math { font-size: 1.18em; }
+  math[display="block"] { margin: .2rem 0; }
+  .note { border-left: .2rem solid #00856e; padding: .35rem .8rem; background: #eaf8f3; }
+  .plot-card { margin: 1.1rem 0; padding: .85rem; border: 1px solid var(--line); border-radius: .7rem; }
+  .plot { display: block; width: min(100%, 29rem); height: auto; margin-inline: auto; }
+  .plot-card figcaption { color: var(--dim); font-size: .92rem; margin-top: .5rem; }
+  .controls { display: grid; gap: .5rem; max-width: 29rem; margin-inline: auto; }
+  .controls label { font-size: .94rem; }
+  .range { display: grid; grid-template-columns: 3.1rem minmax(0, 1fr); align-items: center; gap: .5rem; }
+  input { accent-color: var(--blue); }
+  button { font: inherit; font-size: .9rem; justify-self: start; background: #edf3fb; color: #174a96; padding: .3rem .65rem; border: 1px solid #9eb2cc; border-radius: .35rem; cursor: pointer; }
+  .steps { padding-left: 1.45rem; }
+  .steps li + li { margin-top: .9rem; }
+  .steps li::marker { color: #174a96; font-weight: 700; }
+  details { border: 1px solid var(--line); border-radius: .45rem; padding: .65rem .85rem; margin-top: .7rem; }
+  summary { color: #174a96; font-weight: 650; cursor: pointer; }
+  .source { margin-inline: .2rem; color: var(--dim); font-size: .9rem; }
+  @media (max-width: 45rem) {
+    .hero-grid, .layout { grid-template-columns: minmax(0, 1fr); }
+    .hero-grid { gap: 1rem; }
+    nav { position: static; }
+    nav ul { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
+  }
+  @media print {
+    :root { font-size: 11pt; background: #fff; }
+    .wrap { width: 100%; }
+    .hero, section { background: #fff; color: #000; }
+    .hero { padding: 0 0 .5rem; }
+    .hero-grid { display: block; margin: 0; }
+    .hero a, nav, .controls, .skip-print { display: none !important; }
+    .hero span, .hero .intro { color: #000; }
+    .layout { display: block; padding: 0; }
+    section { padding: .5rem 0; border: none; }
+    h2, h3 { break-after: avoid; }
+    .formula, figure { break-inside: avoid; }
+    figure .plot { width: 16rem; }
+  }
+  .lesson-nav { display: flex; flex-wrap: wrap; gap: .65rem 1.5rem; margin: 1.2rem .2rem; }
+
+
+  h1, h2 { overflow-wrap: anywhere; hyphens: auto; }
+  .plot-card figcaption strong { display: block; margin-bottom: .35rem; }
+  .controls select { width: fit-content; max-width: 100%; padding: .25rem .45rem; border: 1px solid #9eb2cc; border-radius: .35rem; background: white; color: inherit; font: inherit; }
+  .controls input, .controls button, .controls select { min-height: 1.6rem; }
+
+  main { min-width: 0; }
+  .table-scroll { overflow-x: auto; }
+  .values { border-collapse: collapse; margin: .65rem 0; text-align: left; width: 100%; }
+  .values th, .values td { padding: .35rem .55rem; border-bottom: 1px solid var(--line); }
+  .values th { background: #edf3fb; }
+  .lesson-demo { margin: .9rem 0; padding: .8rem; border: 1px solid var(--line); border-radius: .65rem; background: #f4f8fd; }
+  .lesson-demo svg { display: block; width: min(100%, 26rem); height: auto; margin: auto; }
+  .lesson-demo figcaption { margin-top: .6rem; color: var(--dim); }
+  .demo-actions { display: flex; flex-wrap: wrap; gap: .4rem; margin-block: .6rem; }
+  .demo-actions button[aria-pressed="true"] { background: #205bb3; color: white; }
+  .lesson-demo output { display: block; font-weight: 650; }
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
+  .flow span { padding: .3rem .5rem; border-radius: .35rem; border: 1px solid var(--line); background: white; }
+  .nowrap { display: inline-block; white-space: nowrap; }
+  @media print { .demo-actions { display: none; } }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <a href="index.html">Все лекции</a>
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Лекция 10 · Производная</span>
+        <h1>Производная, касательная и скорость</h1>
+        <p class="intro">Как скорость изменения возникает из предела. Секущая, касательная, скорость движения и первая производная по определению.</p>
+      </div>
+      <div class="opening"><strong><i>f</i>′(1) = 2</strong><span>Как измерить наклон кривой в одной точке?</span></div>
+    </div>
+  </div>
+</header>
+<div class="layout wrap">
+  <nav aria-label="Оглавление">
+    <strong>В этой лекции</strong>
+    <ul>
+      <li><a href="#secant">От секущей к касательной</a></li>
+      <li><a href="#definition">Определение и расчёт</a></li>
+      <li><a href="#speed">Физический смысл</a></li>
+      <li><a href="#corner">Когда производной нет</a></li>
+      <li><a href="#practice">Задачи</a></li>
+    </ul>
+  </nav>
+  <main>
+<section id="secant">
+  <h2>Как измерить наклон параболы в точке?</h2>
+  <p>Возьмём график <i>y</i> = <i>x</i>² и точку <i>P</i> = (1, 1). Выберем на том же графике точку <i>Q</i> чуть правее. Если <i>Q</i> = (2, 4), шаг по горизонтали равен 1, а по вертикали — 3. Наклон прямой через эти две точки равен <math><mfrac><mrow><mn>3</mn></mrow><mrow><mn>1</mn></mrow></mfrac></math> = 3. Такую прямую называют <strong>секущей</strong>.</p>
+  <p>Запишем шаг по горизонтали буквой <i>h</i>. Тогда у <i>Q</i> координаты (1 + <i>h</i>, (1 + <i>h</i>)²). Отрицательный <i>h</i> сдвигает точку влево. Пока <i>h</i> ≠ 0, наклон секущей равен разности высот, делённой на горизонтальный шаг.</p>
+  <figure class="lesson-demo" id="secant-demo">
+    <svg viewBox="0 0 320 245" role="img" aria-labelledby="secant-title secant-desc">
+      <title id="secant-title">Секущая и касательная у параболы y = x²</title>
+      <desc id="secant-desc">Парабола, точка P при x = 1, точка Q и прямая, проходящая через них. Пунктир показывает положение касательной.</desc>
+      <defs><clipPath id="secant-window"><rect x="32" y="16" width="269" height="204"/></clipPath></defs>
+      <rect x="31" y="15" width="270" height="205" rx="5" fill="#fff"/>
+      <path d="M32 205H302 M48 220V16 M48 167H300 M48 129H300 M48 91H300 M48 53H300 M148 17V220 M248 17V220" stroke="#d5dfec" fill="none"/>
+      <path d="M32 205H302 M48 220V16" stroke="#52677f" fill="none"/>
+      <g clip-path="url(#secant-window)">
+        <path d="M48 205 Q173 205 298 -32.5" stroke="#205bb3" fill="none" stroke-width="3"/>
+        <line x1="48" y1="243" x2="298" y2="53" stroke="#087861" stroke-width="2.5" stroke-dasharray="6 4"/>
+        <line id="secant-line" x1="48" y1="281" x2="298" y2="-4" stroke="#994b1c" stroke-width="2.5"/>
+        <circle cx="148" cy="167" r="5" fill="#14273e"/>
+        <circle id="secant-q" cx="248" cy="53" r="5" fill="#994b1c"/>
+      </g>
+      <g fill="#344b67" font-size="13" font-family="system-ui,sans-serif">
+        <text x="307" y="202">x</text><text x="54" y="24">y</text><text x="143" y="236">1</text><text x="244" y="236">2</text>
+        <text x="34" y="172">1</text><text x="34" y="57">4</text><text x="134" y="157">P</text>
+        <text id="secant-label" x="254" y="47">Q</text>
+      </g>
+    </svg>
+    <div class="demo-actions" hidden>
+      <button type="button" data-h="-1">h = −1</button><button type="button" data-h="-0.25">h = −0,25</button>
+      <button type="button" data-h="0.25">h = 0,25</button><button type="button" data-h="1">Сброс · h = 1</button>
+    </div>
+    <figcaption><output aria-live="polite">При h = 1 наклон секущей равен 3.</output> Коричневая прямая через <i>P</i> и <i>Q</i> — секущая. Зелёный пунктир — касательная. Сравни, как секущая поворачивается, когда <i>Q</i> приближается к <i>P</i> слева и справа.</figcaption>
+  </figure>
+  <p>Для выбранной параболы уже можно объяснить, что видно на графике. При <i>h</i> ≠ 0 наклон секущей равен</p>
+  <div class="formula"><math><mfrac><mrow><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mi>h</mi><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>1</mn></mrow><mrow><mi>h</mi></mrow></mfrac></math> = <math><mfrac><mrow><mn>2</mn><mi>h</mi><mo>+</mo><msup><mi>h</mi><mrow><mn>2</mn></mrow></msup></mrow><mrow><mi>h</mi></mrow></mfrac></math> = 2 + <i>h</i>.</div>
+  <p>Например, при <i>h</i> = −0,25 наклон 1,75, а при <i>h</i> = 0,25 он равен 2,25. При <i>h</i> → 0 с обеих сторон наклон приближается к 2. Это наклон касательной в точке <i>P</i>.</p>
+</section>
+<section id="definition">
+  <h2>Что именно называется производной</h2>
+  <p>Пусть <i>f</i>(<i>x</i>) — функция, <i>x</i><sub>0</sub> — точка, в которой ищем производную, а <i>h</i> — приращение аргумента. Приращение значения функции равно Δ<i>y</i> = <i>f</i>(<i>x</i><sub>0</sub> + <i>h</i>) − <i>f</i>(<i>x</i><sub>0</sub>). Если конечный предел отношения <math><mfrac><mrow><mi>Δ</mi><mi>y</mi></mrow><mrow><mi>h</mi></mrow></mfrac></math> существует, он называется <strong>производной в точке</strong>.</p>
+  <div class="formula"><i>f</i>′(<i>x</i><sub>0</sub>) = lim<sub><i>h</i>→0</sub> <math><mfrac><mrow><mi>f</mi><mrow><mo>(</mo><msub><mi>x</mi><mrow><mn>0</mn></mrow></msub><mo>+</mo><mi>h</mi><mo>)</mo></mrow><mo>−</mo><mi>f</mi><mrow><mo>(</mo><msub><mi>x</mi><mrow><mn>0</mn></mrow></msub><mo>)</mo></mrow></mrow><mrow><mi>h</mi></mrow></mfrac></math>.</div>
+  <h3>Типовая задача. Производная квадрата в произвольной точке</h3>
+  <ol class="steps">
+    <li>Пусть <i>f</i>(<i>x</i>) = <i>x</i>². В точке <i>x</i><sub>0</sub> приращение равно (<i>x</i><sub>0</sub> + <i>h</i>)² − <i>x</i><sub>0</sub>² = 2<i>x</i><sub>0</sub><i>h</i> + <i>h</i>².</li>
+    <li>Сокращаем дробь на <i>h</i>, пока <i>h</i> ≠ 0. Остаётся 2<i>x</i><sub>0</sub> + <i>h</i>.</li>
+    <li>Теперь берём предел и получаем <i>f</i>′(<i>x</i><sub>0</sub>) = 2<i>x</i><sub>0</sub>. Поскольку <i>x</i><sub>0</sub> был произвольным, производная как функция имеет вид <i>f</i>′(<i>x</i>) = 2<i>x</i>.</li>
+  </ol>
+  <p>Зная наклон <i>f</i>′(<i>x</i><sub>0</sub>) и точку (<i>x</i><sub>0</sub>, <i>f</i>(<i>x</i><sub>0</sub>)), записываем касательную как <i>y</i> − <i>f</i>(<i>x</i><sub>0</sub>) = <i>f</i>′(<i>x</i><sub>0</sub>)(<i>x</i> − <i>x</i><sub>0</sub>). Для параболы в точке (1, 1) это <i>y</i> − 1 = 2(<i>x</i> − 1), то есть <i>y</i> = 2<i>x</i> − 1.</p>
+</section>
+<section id="speed">
+  <h2>Как получить мгновенную скорость</h2>
+  <p>Представим точку, движущуюся по прямой. <i>t</i> — время в секундах, <i>s</i>(<i>t</i>) — её координата в метрах. Пусть численно <i>s</i>(<i>t</i>) = <i>t</i>². При <i>t</i> = 2 с координата равна 4 м. За следующую секунду она меняется с 4 до 9 м, средняя скорость равна <math><mfrac><mrow><mn>9</mn><mo>−</mo><mn>4</mn></mrow><mrow><mn>1</mn></mrow></mfrac></math> = 5 м/с.</p>
+  <p>За интервал длины <i>h</i> от момента 2 средняя скорость равна <math><mfrac><mrow><msup><mrow><mo>(</mo><mn>2</mn><mo>+</mo><mi>h</mi><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>4</mn></mrow><mrow><mi>h</mi></mrow></mfrac></math> = 4 + <i>h</i> м/с. При <i>h</i> → 0 получаем мгновенную скорость <i>s</i>′(2) = <strong>4 м/с</strong>. Единица измерения получилась делением метров на секунды. Если производная координаты отрицательна, точка движется в сторону убывания координаты.</p>
+</section>
+<section id="corner">
+  <h2>Что происходит в углу графика</h2>
+  <p>График <i>f</i>(<i>x</i>) = |<i>x</i>| непрерывен в нуле. Проверим наклоны секущих там: <math><mfrac><mrow><mo>|</mo><mi>h</mi><mo>|</mo><mo>−</mo><mn>0</mn></mrow><mrow><mi>h</mi></mrow></mfrac></math> = 1 при <i>h</i> &gt; 0 и −1 при <i>h</i> &lt; 0. Слева и справа вышли разные числа, поэтому общего предела и производной в нуле нет.</p>
+  <details><summary>Почему существование производной гарантирует непрерывность</summary>
+    <p>При <i>h</i> ≠ 0 приращение функции можно записать как <i>h</i> · (<math><mfrac><mrow><mi>Δ</mi><mi>y</mi></mrow><mrow><mi>h</mi></mrow></mfrac></math>). Если производная существует и конечна, первый множитель стремится к 0, а второй — к конечному числу <i>f</i>′(<i>x</i><sub>0</sub>). Значит, Δ<i>y</i> → 0 и <i>f</i>(<i>x</i><sub>0</sub> + <i>h</i>) → <i>f</i>(<i>x</i><sub>0</sub>). Это непрерывность. Пример с |<i>x</i>| показывает, что непрерывности самой по себе для производной мало.</p>
+  </details>
+  <p class="note">По определению сначала выпиши приращение, раздели на ненулевое <i>h</i>, упрости и только затем возьми предел. Для касательной тебе дополнительно нужна высота точки. Для скорости — единицы координаты и времени.</p>
+</section>
+<section id="practice">
+  <h2>Задачи для тетради</h2>
+  <ol class="steps">
+    <li>Для <i>f</i>(<i>x</i>) = <i>x</i>² найди наклон секущей между <i>x</i> = 1 и <i>x</i> = 1,2.</li>
+    <li>Для той же функции найди наклон между <i>x</i> = 1 и <i>x</i> = 0,8.</li>
+    <li>По определению найди производную <i>f</i>(<i>x</i>) = 5.</li>
+    <li>По определению найди производную <i>f</i>(<i>x</i>) = 3<i>x</i> − 4.</li>
+    <li>Найди по определению <i>f</i>′(−2) для <i>f</i>(<i>x</i>) = <i>x</i>².</li>
+    <li>Найди по определению производную <i>x</i>³ в произвольной точке <i>x</i>.</li>
+    <li>По определению найди производную <math><mfrac><mrow><mn>1</mn></mrow><mrow><mi>x</mi></mrow></mfrac></math> при <i>x</i> ≠ 0.</li>
+    <li>Запиши касательную к <i>y</i> = <i>x</i>² при <i>x</i> = −2.</li>
+    <li>Запиши касательную к <i>y</i> = <i>x</i>² при <i>x</i> = 0.</li>
+    <li>Координата точки <i>s</i>(<i>t</i>) = 8 − <i>t</i>² в метрах. Найди скорость при <i>t</i> = 3 с и объясни её знак.</li>
+    <li>Есть ли производная у <i>f</i>(<i>x</i>) = |<i>x</i> − 2| при <i>x</i> = 2?</li>
+    <li>Функция равна 0 при <i>x</i> &lt; 0 и 1 при <i>x</i> ≥ 0. Может ли у неё быть конечная производная в нуле?</li>
+  </ol>
+  <details><summary>Подсказки по номерам</summary><ol class="steps">
+    <li>Раздели разность высот на 0,2.</li>
+    <li>Если считаешь шаг от 1, в дроби оба приращения отрицательны.</li>
+    <li>Какое приращение у постоянной?</li>
+    <li>После вычитания одинаковые постоянные сокращаются.</li>
+    <li>Раскрой (−2 + <i>h</i>)².</li>
+    <li>В приращении останутся 3<i>x</i>²<i>h</i> + 3<i>xh</i>² + <i>h</i>³.</li>
+    <li>В приращении приведи дроби к общему знаменателю.</li>
+    <li>Точка касания (−2, 4), наклон −4.</li>
+    <li>Производная в нуле равна нулю.</li>
+    <li>Вычисли наклон в момент 3, сохрани единицы.</li>
+    <li>Сравни наклоны при положительном и отрицательном <i>h</i>.</li>
+    <li>Сравни непрерывность с условием существования производной.</li>
+  </ol></details>
+  <details><summary>Ответы для сверки</summary><ol class="steps">
+    <li>2,2.</li>
+    <li>1,8.</li>
+    <li>0.</li>
+    <li>3.</li>
+    <li>−4.</li>
+    <li>3<i>x</i>².</li>
+    <li>−<math><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow></mfrac></math>.</li>
+    <li><i>y</i> = −4<i>x</i> − 4.</li>
+    <li><i>y</i> = 0.</li>
+    <li>−6 м/с, координата убывает.</li>
+    <li>Нет. Слева −1, справа 1.</li>
+    <li>Нет, потому что в нуле есть скачок.</li>
+  </ol></details>
+  <h3>Устная проверка</h3>
+  <ul>    <li>Дай определение производной и объясни, почему в дроби <i>h</i> ≠ 0.</li>
+    <li>Как производная связана с касательной и скоростью? Приведи пример непрерывной функции без производной в точке.</li></ul>
+</section>
+    <p class="source">По экзаменационной программе БГУИР для ПИ, раздел «Дифференциальное исчисление функций одной переменной».</p>
+    <p class="lesson-nav"><a href="09-nepreryvnost.html">Лекция 9. Непрерывность</a> <a href="samostoyatelnaya-predely-i-nepreryvnost.html">Самостоятельная по лекциям 5–9</a> <a href="11-pravila-differentsirovaniya.html">Лекция 11. Правила дифференцирования</a></p>
+  </main>
+</div>
+<script>
+const demo = document.getElementById('secant-demo');
+const actions = demo.querySelector('.demo-actions');
+const buttons = Array.from(actions.querySelectorAll('button'));
+const line = document.getElementById('secant-line');
+const q = document.getElementById('secant-q');
+const label = document.getElementById('secant-label');
+const text = demo.querySelector('output');
+const format = x => String(x).replace('-', '−').replace('.', ',');
+function showSecant(button) {
+  const h = Number(button.dataset.h), slope = 2 + h;
+  const x = 48 + 100 * (1 + h), y = 205 - 38 * (1 + h) ** 2;
+  line.setAttribute('y1', 167 + 38 * slope);
+  line.setAttribute('y2', 167 - 57 * slope);
+  q.setAttribute('cx', x);
+  q.setAttribute('cy', y);
+  label.setAttribute('x', x - (Math.abs(h) < 0.5 && h < 0 ? 16 : -6));
+  label.setAttribute('y', y - 6);
+  text.value = 'При h = ' + format(h) + ' наклон секущей равен ' + format(slope) + '.';
+  buttons.forEach(control => control.setAttribute('aria-pressed', String(control === button)));
+}
+buttons.forEach(button => button.addEventListener('click', () => showSecant(button)));
+showSecant(buttons.at(-1));
+actions.hidden = false;
+</script>
+</body>
+</html>

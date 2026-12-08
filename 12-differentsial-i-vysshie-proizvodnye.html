@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Линейное приближение, производные и дифференциалы высших порядков">
+<title>Дифференциал и производные высших порядков · Лекция 12</title>
+<style>
+  :root {
+    color-scheme: light;
+    font: 17px/1.65 system-ui, sans-serif;
+    color: #16253b;
+    background: #f3f6fb;
+    --navy: #10243f;
+    --blue: #205bb3;
+    --mint: #aef6df;
+    --dim: #465972;
+    --line: #d5dfec;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-padding-top: 1rem; }
+  body { margin: 0; }
+  a { color: #174a96; text-underline-offset: .2em; }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+  .wrap { width: min(69rem, 100% - 2.4rem); margin-inline: auto; }
+  .hero { color: white; background: var(--navy); padding: 1.2rem 0 2.8rem; }
+  .hero a { color: #dbeaff; }
+  .hero a:focus-visible { outline-color: var(--mint); }
+  .hero-grid { display: grid; grid-template-columns: 1.75fr 1fr; gap: 2rem; align-items: end; margin-top: 2rem; }
+  .eyebrow { color: var(--mint); font-size: .88rem; font-weight: 700; }
+  h1, h2 { font-family: Georgia, serif; line-height: 1.13; }
+  h1 { font-size: clamp(1.85rem, 5.4vw, 3.65rem); margin: .55rem 0 .85rem; }
+  h2 { font-size: clamp(1.65rem, 4vw, 2.25rem); margin: 0 0 1rem; }
+  h3 { font-size: 1.1rem; margin: 1.5rem 0 .55rem; line-height: 1.35; }
+  p, ul, ol { margin: .7rem 0; }
+  .intro { color: #dce8f7; max-width: 37rem; }
+  .opening { display: grid; gap: .3rem; border-left: 2px solid var(--mint); padding: .45rem 0 .45rem 1.15rem; }
+  .opening strong { font: 2rem/1.25 Georgia, serif; }
+  .opening span { font-size: .93rem; color: #dce8f7; }
+  .layout { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: clamp(1.3rem, 4vw, 3rem); padding-block: 2rem 3rem; }
+  nav { align-self: start; position: sticky; top: 1rem; font-size: .93rem; }
+  nav ul { list-style: none; padding: 0; display: grid; gap: .55rem; }
+  nav a { display: inline-block; padding-block: .12rem; }
+  section { background: #fff; border: 1px solid var(--line); border-radius: .9rem; padding: clamp(1rem, 4vw, 2rem); margin-bottom: 1.2rem; }
+  section > :last-child { margin-bottom: 0; }
+  .formula { padding: .6rem .85rem; background: #edf3fb; border-radius: .4rem; overflow-x: auto; }
+  math { font-size: 1.18em; }
+  math[display="block"] { margin: .2rem 0; }
+  .note { border-left: .2rem solid #00856e; padding: .35rem .8rem; background: #eaf8f3; }
+  .plot-card { margin: 1.1rem 0; padding: .85rem; border: 1px solid var(--line); border-radius: .7rem; }
+  .plot { display: block; width: min(100%, 29rem); height: auto; margin-inline: auto; }
+  .plot-card figcaption { color: var(--dim); font-size: .92rem; margin-top: .5rem; }
+  .controls { display: grid; gap: .5rem; max-width: 29rem; margin-inline: auto; }
+  .controls label { font-size: .94rem; }
+  .range { display: grid; grid-template-columns: 3.1rem minmax(0, 1fr); align-items: center; gap: .5rem; }
+  input { accent-color: var(--blue); }
+  button { font: inherit; font-size: .9rem; justify-self: start; background: #edf3fb; color: #174a96; padding: .3rem .65rem; border: 1px solid #9eb2cc; border-radius: .35rem; cursor: pointer; }
+  .steps { padding-left: 1.45rem; }
+  .steps li + li { margin-top: .9rem; }
+  .steps li::marker { color: #174a96; font-weight: 700; }
+  details { border: 1px solid var(--line); border-radius: .45rem; padding: .65rem .85rem; margin-top: .7rem; }
+  summary { color: #174a96; font-weight: 650; cursor: pointer; }
+  .source { margin-inline: .2rem; color: var(--dim); font-size: .9rem; }
+  @media (max-width: 45rem) {
+    .hero-grid, .layout { grid-template-columns: minmax(0, 1fr); }
+    .hero-grid { gap: 1rem; }
+    nav { position: static; }
+    nav ul { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
+  }
+  @media print {
+    :root { font-size: 11pt; background: #fff; }
+    .wrap { width: 100%; }
+    .hero, section { background: #fff; color: #000; }
+    .hero { padding: 0 0 .5rem; }
+    .hero-grid { display: block; margin: 0; }
+    .hero a, nav, .controls, .skip-print { display: none !important; }
+    .hero span, .hero .intro { color: #000; }
+    .layout { display: block; padding: 0; }
+    section { padding: .5rem 0; border: none; }
+    h2, h3 { break-after: avoid; }
+    .formula, figure { break-inside: avoid; }
+    figure .plot { width: 16rem; }
+  }
+  .lesson-nav { display: flex; flex-wrap: wrap; gap: .65rem 1.5rem; margin: 1.2rem .2rem; }
+
+
+  h1, h2 { overflow-wrap: anywhere; hyphens: auto; }
+  .plot-card figcaption strong { display: block; margin-bottom: .35rem; }
+  .controls select { width: fit-content; max-width: 100%; padding: .25rem .45rem; border: 1px solid #9eb2cc; border-radius: .35rem; background: white; color: inherit; font: inherit; }
+  .controls input, .controls button, .controls select { min-height: 1.6rem; }
+
+  main { min-width: 0; }
+  .table-scroll { overflow-x: auto; }
+  .values { border-collapse: collapse; margin: .65rem 0; text-align: left; width: 100%; }
+  .values th, .values td { padding: .35rem .55rem; border-bottom: 1px solid var(--line); }
+  .values th { background: #edf3fb; }
+  .lesson-demo { margin: .9rem 0; padding: .8rem; border: 1px solid var(--line); border-radius: .65rem; background: #f4f8fd; }
+  .lesson-demo svg { display: block; width: min(100%, 26rem); height: auto; margin: auto; }
+  .lesson-demo figcaption { margin-top: .6rem; color: var(--dim); }
+  .demo-actions { display: flex; flex-wrap: wrap; gap: .4rem; margin-block: .6rem; }
+  .demo-actions button[aria-pressed="true"] { background: #205bb3; color: white; }
+  .lesson-demo output { display: block; font-weight: 650; }
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
+  .flow span { padding: .3rem .5rem; border-radius: .35rem; border: 1px solid var(--line); background: white; }
+  .nowrap { display: inline-block; white-space: nowrap; }
+  @media screen and (max-width: 40rem) {
+    .values, .values tbody { display: block; }
+    .values thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .values tr { display: block; margin-bottom: .65rem; border: 1px solid var(--line); border-radius: .45rem; }
+    .values td { display: block; }
+    .values td:last-child { border-bottom: 0; }
+    .values td::before { content: attr(data-label); display: block; font-size: .85rem; font-weight: 700; color: var(--dim); }
+  }
+  @media print { .demo-actions { display: none; } }
+
+  .sign { display: block; width: min(100%, 29rem); overflow-x: auto; margin: .8rem auto; }
+  .sign table { border-collapse: collapse; text-align: center; width: 100%; }
+  .sign th, .sign td { border-bottom: 1px solid var(--line); padding: .45rem .3rem; min-width: 2.4rem; }
+  .sign th { background: #edf3fb; }
+  .tasks { padding-left: 1.4rem; }
+  .tasks > li { margin-bottom: 1.15rem; }
+  .tasks > li::marker { color: #174a96; font-weight: 700; }
+  .tasks details { padding: .3rem .55rem; margin-top: .35rem; }
+  .tasks details p { margin: .4rem 0; }
+  .tasks li { overflow-wrap: anywhere; }
+  .opening math { font-size: 1.32rem; }
+  @media print {
+    .tasks details { display: none; }
+    .comparison .plot-card[hidden] { display: block !important; }
+    .plot-card, .tasks li { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <a href="index.html">Все лекции</a>
+  <div class="hero-grid"><div>
+    <span class="eyebrow">Лекция 12 · Дифференциальное исчисление</span>
+    <h1>Дифференциал и производные высших порядков</h1>
+    <p class="intro">Линейное приближение, производные и дифференциалы высших порядков.</p>
+  </div><div class="opening"><strong><math><msqrt><mrow><mn>4,04</mn></mrow></msqrt></math></strong><span>Как прикинуть корень по касательной?</span></div></div>
+</div></header>
+<div class="layout wrap">
+<nav aria-label="Оглавление"><strong>В этой лекции</strong><ul><li><a href="#increment">От приращения к дифференциалу</a></li><li><a href="#approximation">Как приблизить значение функции</a></li><li><a href="#higher">Что измеряют высшие производные</a></li><li><a href="#practice">Задачи для тетради</a></li></ul></nav>
+<main>
+<section id="increment">
+<h2>От приращения к дифференциалу</h2>
+<p>Возьмём <math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></math> и начнём в точке <math><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn></math>. Сдвиг по горизонтали обозначим <math><mi>Δ</mi><mi>x</mi></math>. На графике мы переходим из точки с координатой <math><mn>1</mn></math> в точку с координатой <math><mn>1</mn><mo>+</mo><mi>Δ</mi><mi>x</mi></math>. Реальный подъём графика называется <strong>приращением функции</strong> и обозначается <math><mi>Δ</mi><mi>y</mi></math>.</p>
+<div class="formula"><math display="block"><mi>Δ</mi><mi>y</mi><mo>=</mo><mi>f</mi><mo>(</mo><mn>1</mn><mo>+</mo><mi>Δ</mi><mi>x</mi><mo>)</mo><mo>−</mo><mi>f</mi><mo>(</mo><mn>1</mn><mo>)</mo></math></div>
+<div class="formula"><math display="block"><mi>Δ</mi><mi>y</mi><mo>=</mo><mo>(</mo><mn>1</mn><mo>+</mo><mi>Δ</mi><mi>x</mi><msup><mo>)</mo><mn>2</mn></msup><mo>−</mo><mn>1</mn></math><math display="block"><mo>=</mo><mn>2</mn><mi>Δ</mi><mi>x</mi><mo>+</mo><mo>(</mo><mi>Δ</mi><mi>x</mi><msup><mo>)</mo><mn>2</mn></msup><mo>.</mo></math></div>
+<p>Рядом с начальной точкой можно идти по её касательной. Наклон касательной равен <math><mi>f</mi><mo>′</mo><mo>(</mo><mn>1</mn><mo>)</mo><mo>=</mo><mn>2</mn></math>. Поэтому тот же горизонтальный шаг даёт на касательной подъём <math><mn>2</mn><mi>Δ</mi><mi>x</mi></math>. Это <strong>дифференциал</strong> <math><mi mathvariant="normal">d</mi><mi>y</mi></math> в нашем примере. При <math><mi>Δ</mi><mi>x</mi><mo>=</mo><mn>0,2</mn></math> получаем <math><mi mathvariant="normal">d</mi><mi>y</mi><mo>=</mo><mn>0,4</mn></math>, а реальное приращение <math><mi>Δ</mi><mi>y</mi><mo>=</mo><mn>0,44</mn></math>.</p>
+<p>Предскажи, какой будет ошибка при уменьшении шага с <math><mn>0,5</mn></math> до <math><mn>0,2</mn></math>. Затем сверь числа на рисунках.</p>
+<div class="comparison"><div class="demo-actions" hidden><button type="button" aria-controls="view-0" aria-pressed="true">Δx = 0,5</button><button type="button" aria-controls="view-1" aria-pressed="false">Δx = 0,2</button></div><figure id="view-0" class="plot-card"><svg class="plot" viewBox="0 0 410 236" role="img" aria-label="Парабола, касательная и ошибка 0,25" font-family="system-ui, sans-serif" font-size="14"><rect x="36" y="25" width="348" height="180" rx="4" fill="#f2f6fc"/><path d="M63.23478260869565 205V25" stroke="#677b93"/><text x="68.23478260869565" y="20">y</text><path d="M36 185.85106382978722H384" stroke="#677b93"/><text x="390" y="180.85106382978722">x</text><path d="M214.53913043478258 25V205" stroke="#889bb2" stroke-dasharray="4 4"/><text x="214.53913043478258" y="224" text-anchor="middle">1</text><path d="M290.1913043478261 25V205" stroke="#889bb2" stroke-dasharray="4 4"/><text x="290.1913043478261" y="224" text-anchor="middle">1.5</text><path d="M36.00,184.61 L37.93,184.78 L39.87,184.94 L41.80,185.08 L43.73,185.21 L45.67,185.33 L47.60,185.44 L49.53,185.54 L51.47,185.62 L53.40,185.69 L55.33,185.75 L57.27,185.79 L59.20,185.82 L61.13,185.84 L63.07,185.85 L65.00,185.85 L66.93,185.83 L68.87,185.80 L70.80,185.76 L72.73,185.70 L74.67,185.63 L76.60,185.55 L78.53,185.46 L80.47,185.35 L82.40,185.24 L84.33,185.11 L86.27,184.96 L88.20,184.81 L90.13,184.64 L92.07,184.46 L94.00,184.27 L95.93,184.06 L97.87,183.84 L99.80,183.61 L101.73,183.37 L103.67,183.12 L105.60,182.85 L107.53,182.57 L109.47,182.28 L111.40,181.97 L113.33,181.65 L115.27,181.32 L117.20,180.98 L119.13,180.62 L121.07,180.26 L123.00,179.88 L124.93,179.48 L126.87,179.08 L128.80,178.66 L130.73,178.23 L132.67,177.79 L134.60,177.33 L136.53,176.86 L138.47,176.38 L140.40,175.89 L142.33,175.38 L144.27,174.87 L146.20,174.34 L148.13,173.79 L150.07,173.24 L152.00,172.67 L153.93,172.09 L155.87,171.50 L157.80,170.89 L159.73,170.27 L161.67,169.64 L163.60,169.00 L165.53,168.34 L167.47,167.68 L169.40,167.00 L171.33,166.30 L173.27,165.60 L175.20,164.88 L177.13,164.15 L179.07,163.41 L181.00,162.65 L182.93,161.88 L184.87,161.10 L186.80,160.31 L188.73,159.50 L190.67,158.68 L192.60,157.85 L194.53,157.01 L196.47,156.16 L198.40,155.29 L200.33,154.41 L202.27,153.51 L204.20,152.61 L206.13,151.69 L208.07,150.76 L210.00,149.82 L211.93,148.86 L213.87,147.89 L215.80,146.91 L217.73,145.92 L219.67,144.91 L221.60,143.90 L223.53,142.86 L225.47,141.82 L227.40,140.77 L229.33,139.70 L231.27,138.62 L233.20,137.52 L235.13,136.42 L237.07,135.30 L239.00,134.17 L240.93,133.03 L242.87,131.87 L244.80,130.70 L246.73,129.52 L248.67,128.33 L250.60,127.12 L252.53,125.90 L254.47,124.67 L256.40,123.43 L258.33,122.17 L260.27,120.91 L262.20,119.63 L264.13,118.33 L266.07,117.03 L268.00,115.71 L269.93,114.38 L271.87,113.03 L273.80,111.68 L275.73,110.31 L277.67,108.93 L279.60,107.54 L281.53,106.13 L283.47,104.71 L285.40,103.28 L287.33,101.84 L289.27,100.38 L291.20,98.91 L293.13,97.43 L295.07,95.94 L297.00,94.43 L298.93,92.91 L300.87,91.38 L302.80,89.84 L304.73,88.28 L306.67,86.72 L308.60,85.14 L310.53,83.54 L312.47,81.94 L314.40,80.32 L316.33,78.69 L318.27,77.04 L320.20,75.39 L322.13,73.72 L324.07,72.04 L326.00,70.34 L327.93,68.64 L329.87,66.92 L331.80,65.19 L333.73,63.45 L335.67,61.69 L337.60,59.92 L339.53,58.14 L341.47,56.35 L343.40,54.54 L345.33,52.72 L347.27,50.89 L349.20,49.05 L351.13,47.19 L353.07,45.32 L355.00,43.44 L356.93,41.55 L358.87,39.64 L360.80,37.72 L362.73,35.79 L364.67,33.85 L366.60,31.89 L368.53,29.92 L370.47,27.94 L372.40,25.95" fill="none" stroke="#205bb3" stroke-width="2.6" stroke-linecap="round" /><path d="M101.06,205.00 L102.63,204.20 L104.20,203.41 L105.78,202.61 L107.35,201.82 L108.92,201.02 L110.49,200.23 L112.06,199.43 L113.64,198.63 L115.21,197.84 L116.78,197.04 L118.35,196.25 L119.92,195.45 L121.50,194.66 L123.07,193.86 L124.64,193.06 L126.21,192.27 L127.78,191.47 L129.35,190.68 L130.93,189.88 L132.50,189.09 L134.07,188.29 L135.64,187.49 L137.21,186.70 L138.79,185.90 L140.36,185.11 L141.93,184.31 L143.50,183.51 L145.07,182.72 L146.65,181.92 L148.22,181.13 L149.79,180.33 L151.36,179.54 L152.93,178.74 L154.50,177.94 L156.08,177.15 L157.65,176.35 L159.22,175.56 L160.79,174.76 L162.36,173.97 L163.94,173.17 L165.51,172.37 L167.08,171.58 L168.65,170.78 L170.22,169.99 L171.80,169.19 L173.37,168.40 L174.94,167.60 L176.51,166.80 L178.08,166.01 L179.66,165.21 L181.23,164.42 L182.80,163.62 L184.37,162.83 L185.94,162.03 L187.51,161.23 L189.09,160.44 L190.66,159.64 L192.23,158.85 L193.80,158.05 L195.37,157.26 L196.95,156.46 L198.52,155.66 L200.09,154.87 L201.66,154.07 L203.23,153.28 L204.81,152.48 L206.38,151.69 L207.95,150.89 L209.52,150.09 L211.09,149.30 L212.66,148.50 L214.24,147.71 L215.81,146.91 L217.38,146.11 L218.95,145.32 L220.52,144.52 L222.10,143.73 L223.67,142.93 L225.24,142.14 L226.81,141.34 L228.38,140.54 L229.96,139.75 L231.53,138.95 L233.10,138.16 L234.67,137.36 L236.24,136.57 L237.81,135.77 L239.39,134.97 L240.96,134.18 L242.53,133.38 L244.10,132.59 L245.67,131.79 L247.25,131.00 L248.82,130.20 L250.39,129.40 L251.96,128.61 L253.53,127.81 L255.11,127.02 L256.68,126.22 L258.25,125.43 L259.82,124.63 L261.39,123.83 L262.96,123.04 L264.54,122.24 L266.11,121.45 L267.68,120.65 L269.25,119.86 L270.82,119.06 L272.40,118.26 L273.97,117.47 L275.54,116.67 L277.11,115.88 L278.68,115.08 L280.26,114.29 L281.83,113.49 L283.40,112.69 L284.97,111.90 L286.54,111.10 L288.12,110.31 L289.69,109.51 L291.26,108.71 L292.83,107.92 L294.40,107.12 L295.97,106.33 L297.55,105.53 L299.12,104.74 L300.69,103.94 L302.26,103.14 L303.83,102.35 L305.41,101.55 L306.98,100.76 L308.55,99.96 L310.12,99.17 L311.69,98.37 L313.27,97.57 L314.84,96.78 L316.41,95.98 L317.98,95.19 L319.55,94.39 L321.12,93.60 L322.70,92.80 L324.27,92.00 L325.84,91.21 L327.41,90.41 L328.98,89.62 L330.56,88.82 L332.13,88.03 L333.70,87.23 L335.27,86.43 L336.84,85.64 L338.42,84.84 L339.99,84.05 L341.56,83.25 L343.13,82.46 L344.70,81.66 L346.27,80.86 L347.85,80.07 L349.42,79.27 L350.99,78.48 L352.56,77.68 L354.13,76.89 L355.71,76.09 L357.28,75.29 L358.85,74.50 L360.42,73.70 L361.99,72.91 L363.57,72.11 L365.14,71.31 L366.71,70.52 L368.28,69.72 L369.85,68.93 L371.42,68.13 L373.00,67.34 L374.57,66.54 L376.14,65.74 L377.71,64.95 L379.28,64.15 L380.86,63.36 L382.43,62.56 L384.00,61.77" fill="none" stroke="#00856e" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="7 5"/><path d="M214.54,147.55L290.19,147.55" fill="none" stroke="#00856e" stroke-width="2.8"/><path d="M290.19,147.55L290.19,109.26" fill="none" stroke="#00856e" stroke-width="2.8"/><path d="M290.19,109.26L290.19,99.68" fill="none" stroke="#ae482b" stroke-width="2.8"/><circle cx="214.54" cy="147.55" r="4" fill="#10243f" stroke="white"/><text x="195.54" y="139.55">A</text><circle cx="290.19" cy="99.68" r="4" fill="#10243f" stroke="white"/><text x="298.19" y="89.68">график</text><circle cx="290.19" cy="109.26" r="4" fill="#10243f" stroke="white"/><text x="298.19" y="130.26">касательная</text></svg><figcaption><strong>Δx = 0,5.</strong> Из точки A идём вправо. Касательная поднимается на <math><mi mathvariant="normal">d</mi><mi>y</mi><mo>=</mo><mn>1</mn></math>, а парабола на <math><mi>Δ</mi><mi>y</mi><mo>=</mo><mn>1,25</mn></math>. Ошибка равна <math><mn>0,25</mn></math>.</figcaption></figure><figure id="view-1" class="plot-card"><svg class="plot" viewBox="0 0 410 236" role="img" aria-label="Увеличенный участок параболы и касательной" font-family="system-ui, sans-serif" font-size="14"><rect x="36" y="25" width="348" height="180" rx="4" fill="#f2f6fc"/><path d="M116.78571428571429 25V205" stroke="#889bb2" stroke-dasharray="4 4"/><text x="116.78571428571429" y="224" text-anchor="middle">1</text><path d="M241.07142857142858 25V205" stroke="#889bb2" stroke-dasharray="4 4"/><text x="241.07142857142858" y="224" text-anchor="middle">1.2</text><path d="M36.00,185.25 L37.93,184.57 L39.87,183.88 L41.80,183.20 L43.73,182.51 L45.67,181.81 L47.60,181.12 L49.53,180.42 L51.47,179.72 L53.40,179.02 L55.33,178.31 L57.27,177.61 L59.20,176.90 L61.13,176.19 L63.07,175.47 L65.00,174.76 L66.93,174.04 L68.87,173.31 L70.80,172.59 L72.73,171.86 L74.67,171.14 L76.60,170.40 L78.53,169.67 L80.47,168.93 L82.40,168.20 L84.33,167.45 L86.27,166.71 L88.20,165.96 L90.13,165.22 L92.07,164.47 L94.00,163.71 L95.93,162.96 L97.87,162.20 L99.80,161.44 L101.73,160.67 L103.67,159.91 L105.60,159.14 L107.53,158.37 L109.47,157.60 L111.40,156.82 L113.33,156.05 L115.27,155.26 L117.20,154.48 L119.13,153.70 L121.07,152.91 L123.00,152.12 L124.93,151.33 L126.87,150.53 L128.80,149.74 L130.73,148.94 L132.67,148.13 L134.60,147.33 L136.53,146.52 L138.47,145.71 L140.40,144.90 L142.33,144.09 L144.27,143.27 L146.20,142.45 L148.13,141.63 L150.07,140.81 L152.00,139.98 L153.93,139.15 L155.87,138.32 L157.80,137.49 L159.73,136.65 L161.67,135.81 L163.60,134.97 L165.53,134.13 L167.47,133.28 L169.40,132.43 L171.33,131.58 L173.27,130.73 L175.20,129.87 L177.13,129.02 L179.07,128.16 L181.00,127.29 L182.93,126.43 L184.87,125.56 L186.80,124.69 L188.73,123.82 L190.67,122.94 L192.60,122.06 L194.53,121.18 L196.47,120.30 L198.40,119.42 L200.33,118.53 L202.27,117.64 L204.20,116.75 L206.13,115.85 L208.07,114.96 L210.00,114.06 L211.93,113.15 L213.87,112.25 L215.80,111.34 L217.73,110.43 L219.67,109.52 L221.60,108.61 L223.53,107.69 L225.47,106.77 L227.40,105.85 L229.33,104.93 L231.27,104.00 L233.20,103.07 L235.13,102.14 L237.07,101.21 L239.00,100.27 L240.93,99.33 L242.87,98.39 L244.80,97.45 L246.73,96.50 L248.67,95.55 L250.60,94.60 L252.53,93.65 L254.47,92.70 L256.40,91.74 L258.33,90.78 L260.27,89.81 L262.20,88.85 L264.13,87.88 L266.07,86.91 L268.00,85.94 L269.93,84.96 L271.87,83.99 L273.80,83.01 L275.73,82.02 L277.67,81.04 L279.60,80.05 L281.53,79.06 L283.47,78.07 L285.40,77.08 L287.33,76.08 L289.27,75.08 L291.20,74.08 L293.13,73.07 L295.07,72.07 L297.00,71.06 L298.93,70.05 L300.87,69.03 L302.80,68.02 L304.73,67.00 L306.67,65.98 L308.60,64.95 L310.53,63.93 L312.47,62.90 L314.40,61.87 L316.33,60.83 L318.27,59.80 L320.20,58.76 L322.13,57.72 L324.07,56.67 L326.00,55.63 L327.93,54.58 L329.87,53.53 L331.80,52.48 L333.73,51.42 L335.67,50.36 L337.60,49.30 L339.53,48.24 L341.47,47.17 L343.40,46.11 L345.33,45.04 L347.27,43.96 L349.20,42.89 L351.13,41.81 L353.07,40.73 L355.00,39.65 L356.93,38.57 L358.87,37.48 L360.80,36.39 L362.73,35.30 L364.67,34.20 L366.60,33.11 L368.53,32.01 L370.47,30.90 L372.40,29.80 L374.33,28.69 L376.27,27.58 L378.20,26.47 L380.13,25.36" fill="none" stroke="#205bb3" stroke-width="2.6" stroke-linecap="round" /><path d="M36.00,187.38 L37.93,186.59 L39.87,185.81 L41.80,185.03 L43.73,184.24 L45.67,183.46 L47.60,182.68 L49.53,181.90 L51.47,181.11 L53.40,180.33 L55.33,179.55 L57.27,178.76 L59.20,177.98 L61.13,177.20 L63.07,176.41 L65.00,175.63 L66.93,174.85 L68.87,174.06 L70.80,173.28 L72.73,172.50 L74.67,171.71 L76.60,170.93 L78.53,170.15 L80.47,169.36 L82.40,168.58 L84.33,167.80 L86.27,167.01 L88.20,166.23 L90.13,165.45 L92.07,164.66 L94.00,163.88 L95.93,163.10 L97.87,162.31 L99.80,161.53 L101.73,160.75 L103.67,159.97 L105.60,159.18 L107.53,158.40 L109.47,157.62 L111.40,156.83 L113.33,156.05 L115.27,155.27 L117.20,154.48 L119.13,153.70 L121.07,152.92 L123.00,152.13 L124.93,151.35 L126.87,150.57 L128.80,149.78 L130.73,149.00 L132.67,148.22 L134.60,147.43 L136.53,146.65 L138.47,145.87 L140.40,145.08 L142.33,144.30 L144.27,143.52 L146.20,142.73 L148.13,141.95 L150.07,141.17 L152.00,140.38 L153.93,139.60 L155.87,138.82 L157.80,138.03 L159.73,137.25 L161.67,136.47 L163.60,135.69 L165.53,134.90 L167.47,134.12 L169.40,133.34 L171.33,132.55 L173.27,131.77 L175.20,130.99 L177.13,130.20 L179.07,129.42 L181.00,128.64 L182.93,127.85 L184.87,127.07 L186.80,126.29 L188.73,125.50 L190.67,124.72 L192.60,123.94 L194.53,123.15 L196.47,122.37 L198.40,121.59 L200.33,120.80 L202.27,120.02 L204.20,119.24 L206.13,118.45 L208.07,117.67 L210.00,116.89 L211.93,116.10 L213.87,115.32 L215.80,114.54 L217.73,113.76 L219.67,112.97 L221.60,112.19 L223.53,111.41 L225.47,110.62 L227.40,109.84 L229.33,109.06 L231.27,108.27 L233.20,107.49 L235.13,106.71 L237.07,105.92 L239.00,105.14 L240.93,104.36 L242.87,103.57 L244.80,102.79 L246.73,102.01 L248.67,101.22 L250.60,100.44 L252.53,99.66 L254.47,98.87 L256.40,98.09 L258.33,97.31 L260.27,96.52 L262.20,95.74 L264.13,94.96 L266.07,94.17 L268.00,93.39 L269.93,92.61 L271.87,91.83 L273.80,91.04 L275.73,90.26 L277.67,89.48 L279.60,88.69 L281.53,87.91 L283.47,87.13 L285.40,86.34 L287.33,85.56 L289.27,84.78 L291.20,83.99 L293.13,83.21 L295.07,82.43 L297.00,81.64 L298.93,80.86 L300.87,80.08 L302.80,79.29 L304.73,78.51 L306.67,77.73 L308.60,76.94 L310.53,76.16 L312.47,75.38 L314.40,74.59 L316.33,73.81 L318.27,73.03 L320.20,72.24 L322.13,71.46 L324.07,70.68 L326.00,69.90 L327.93,69.11 L329.87,68.33 L331.80,67.55 L333.73,66.76 L335.67,65.98 L337.60,65.20 L339.53,64.41 L341.47,63.63 L343.40,62.85 L345.33,62.06 L347.27,61.28 L349.20,60.50 L351.13,59.71 L353.07,58.93 L355.00,58.15 L356.93,57.36 L358.87,56.58 L360.80,55.80 L362.73,55.01 L364.67,54.23 L366.60,53.45 L368.53,52.66 L370.47,51.88 L372.40,51.10 L374.33,50.31 L376.27,49.53 L378.20,48.75 L380.13,47.97 L382.07,47.18 L384.00,46.40" fill="none" stroke="#00856e" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="7 5"/><path d="M116.79,154.65L241.07,154.65" fill="none" stroke="#00856e" stroke-width="2.8"/><path d="M241.07,154.65L241.07,104.30" fill="none" stroke="#00856e" stroke-width="2.8"/><path d="M241.07,104.30L241.07,99.27" fill="none" stroke="#ae482b" stroke-width="2.8"/><circle cx="116.79" cy="154.65" r="4" fill="#10243f" stroke="white"/><text x="96.79" y="147.65">A</text><circle cx="241.07" cy="99.27" r="4" fill="#10243f" stroke="white"/><text x="252.07" y="89.27">график</text><circle cx="241.07" cy="104.30" r="4" fill="#10243f" stroke="white"/><text x="251.07" y="125.30">касательная</text></svg><figcaption><strong>Δx = 0,2.</strong> Масштаб увеличен. Теперь <math><mi mathvariant="normal">d</mi><mi>y</mi><mo>=</mo><mn>0,4</mn></math>, <math><mi>Δ</mi><mi>y</mi><mo>=</mo><mn>0,44</mn></math> и ошибка равна <math><mn>0,04</mn></math>. Пунктир — касательная. Сплошная горизонталь показывает шаг, вертикаль — подъём по касательной и оставшуюся ошибку.</figcaption></figure></div>
+<h3>Определение в произвольной точке</h3>
+<p>У независимой переменной <math><mi>x</mi></math> обозначаем горизонтальный шаг через <math><mi mathvariant="normal">d</mi><mi>x</mi><mo>=</mo><mi>Δ</mi><mi>x</mi></math>. Если в точке <math><msub><mi>x</mi><mn>0</mn></msub></math> существует конечная производная, дифференциал функции в этой точке равен</p>
+<div class="formula"><math display="block"><mi mathvariant="normal">d</mi><mi>y</mi><mo>=</mo><mi>f</mi><mo>′</mo><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo><mi mathvariant="normal">d</mi><mi>x</mi><mo>.</mo></math></div>
+<p>Это линейная по шагу часть приращения. Запишем <math><mi>r</mi><mo>(</mo><mi>Δ</mi><mi>x</mi><mo>)</mo><mo>=</mo><mi>Δ</mi><mi>y</mi><mo>−</mo><mi>f</mi><mo>′</mo><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo><mi>Δ</mi><mi>x</mi></math>. Если разделить ошибку <math><mi>r</mi><mo>(</mo><mi>Δ</mi><mi>x</mi><mo>)</mo></math> на ненулевой шаг, получится разность между наклоном секущей и наклоном касательной.</p>
+<div class="formula"><math display="block"><mfrac><mrow><mi>r</mi><mo>(</mo><mi>Δ</mi><mi>x</mi><mo>)</mo></mrow><mrow><mi>Δ</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>Δ</mi><mi>y</mi></mrow><mrow><mi>Δ</mi><mi>x</mi></mrow></mfrac><mo>−</mo><mi>f</mi><mo>′</mo><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo></math></div>
+<div class="formula"><math display="block"><munder><mo movablelimits="false">lim</mo><mrow><mi>Δ</mi><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mi>r</mi><mo>(</mo><mi>Δ</mi><mi>x</mi><mo>)</mo></mrow><mrow><mi>Δ</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mn>0</mn><mo>.</mo></math></div>
+<p>Последняя строка следует из определения производной. Для параболы в примере <math><mi>r</mi><mo>(</mo><mi>Δ</mi><mi>x</mi><mo>)</mo><mo>=</mo><mo>(</mo><mi>Δ</mi><mi>x</mi><msup><mo>)</mo><mn>2</mn></msup></math>, так что отношение ошибки к шагу равно самому <math><mi>Δ</mi><mi>x</mi></math>.</p>
+</section>
+<section id="approximation">
+<h2>Как приблизить значение функции</h2>
+<p>У <math><msqrt><mrow><mn>4,04</mn></mrow></msqrt></math> под корнем число рядом с <math><mn>4</mn></math>, а <math><msqrt><mrow><mn>4</mn></mrow></msqrt><mo>=</mo><mn>2</mn></math> вычисляется точно. Берём <math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msqrt><mrow><mi>x</mi></mrow></msqrt></math>, стартовую точку <math><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mn>4</mn></math> и шаг <math><mi mathvariant="normal">d</mi><mi>x</mi><mo>=</mo><mn>0,04</mn></math>. Прибавим к известной высоте графика подъём по касательной.</p>
+<ol class="steps">
+<li>Вычисляем наклон при <math><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mn>4</mn></math>.
+<div class="formula"><math display="block"><mi>f</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn><msqrt><mrow><mi>x</mi></mrow></msqrt></mrow></mfrac><mo>,</mo><mi>f</mi><mo>′</mo><mo>(</mo><mn>4</mn><mo>)</mo><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>4</mn></mrow></mfrac></math></div></li>
+<li>Находим линейную поправку.
+<div class="formula"><math display="block"><mi mathvariant="normal">d</mi><mi>y</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>4</mn></mrow></mfrac><mo>·</mo><mn>0,04</mn><mo>=</mo><mn>0,01</mn></math></div></li>
+<li>Добавляем её к исходному значению.
+<div class="formula"><math display="block"><msqrt><mrow><mn>4,04</mn></mrow></msqrt><mo>≈</mo><mn>2</mn><mo>+</mo><mn>0,01</mn><mo>=</mo><mn>2,01</mn></math></div></li>
+</ol>
+<p>Проверка знака ошибки: <math><msup><mn>2,01</mn><mn>2</mn></msup><mo>=</mo><mn>4,0401</mn></math>, поэтому <math><mn>2,01</mn></math> чуть больше искомого корня. Метод удобен, когда рядом есть точка с простым значением функции и конечной производной. Мы пользуемся формулой <math><mi>f</mi><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>+</mo><mi mathvariant="normal">d</mi><mi>x</mi><mo>)</mo><mo>≈</mo><mi>f</mi><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo><mo>+</mo><mi>f</mi><mo>′</mo><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo><mi mathvariant="normal">d</mi><mi>x</mi></math> при малом шаге. Точность зависит от функции, точки и размера шага.</p>
+</section>
+<section id="higher">
+<h2>Что измеряют высшие производные</h2>
+<p>Производная <math><mi>f</mi><mo>′</mo></math> сама может зависеть от <math><mi>x</mi></math>. Дифференцируем её ещё раз и получаем вторую производную <math><mi>f</mi><mo>″</mo><mo>=</mo><mo>(</mo><mi>f</mi><mo>′</mo><mo>)</mo><mo>′</mo></math>. Третья производная <math><mi>f</mi><mo>‴</mo><mo>=</mo><mo>(</mo><mi>f</mi><mo>″</mo><mo>)</mo><mo>′</mo></math> показывает, как меняется вторая. Производную порядка <math><mi>n</mi></math> обозначают <math><msup><mi>f</mi><mrow><mo>(</mo><mi>n</mi><mo>)</mo></mrow></msup></math>. Она определяется последовательным дифференцированием до этого порядка, когда все нужные производные существуют.</p>
+<p>Например, положение тела на прямой задано формулой <math><mi>s</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msup><mi>t</mi><mn>3</mn></msup><mo>−</mo><mn>3</mn><msup><mi>t</mi><mn>2</mn></msup></math>, где положение в метрах, а время в секундах. Сначала из положения получаем скорость <math><mi>v</mi></math>, затем из скорости ускорение <math><mi>a</mi></math>.</p>
+<div class="formula"><math display="block"><mi>v</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mi>s</mi><mo>′</mo><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>3</mn><msup><mi>t</mi><mn>2</mn></msup><mo>−</mo><mn>6</mn><mi>t</mi></math></div>
+<div class="formula"><math display="block"><mi>a</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mi>v</mi><mo>′</mo><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mi>s</mi><mo>″</mo><mo>(</mo><mi>t</mi><mo>)</mo></math><math display="block"><mo>=</mo><mn>6</mn><mi>t</mi><mo>−</mo><mn>6</mn><mo>.</mo></math></div>
+<p>При <math><mi>t</mi><mo>=</mo><mn>2</mn></math> секунд скорость равна нулю, а ускорение равно <math><mn>6</mn></math> м/с². В этот момент тело остановилось и скорость растёт от отрицательной к положительной.</p>
+<h3>Дифференциалы высших порядков</h3>
+<p>Второй дифференциал <math><msup><mi mathvariant="normal">d</mi><mn>2</mn></msup><mi>y</mi></math> получается дифференцированием <math><mi mathvariant="normal">d</mi><mi>y</mi></math>. Считаем <math><mi>x</mi></math> независимой переменной и при вычислении держим шаг <math><mi mathvariant="normal">d</mi><mi>x</mi></math> фиксированным. Дифференцируем только коэффициент <math><mi>f</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo></math>, а в определении дифференциала появляется ещё один множитель <math><mi mathvariant="normal">d</mi><mi>x</mi></math>.</p>
+<div class="formula"><math display="block"><msup><mi mathvariant="normal">d</mi><mn>2</mn></msup><mi>y</mi><mo>=</mo><mi mathvariant="normal">d</mi><mo>(</mo><mi mathvariant="normal">d</mi><mi>y</mi><mo>)</mo></math><math display="block"><mo>=</mo><mi mathvariant="normal">d</mi><mo>(</mo><mi>f</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo><mi mathvariant="normal">d</mi><mi>x</mi><mo>)</mo></math><math display="block"><mo>=</mo><mi>f</mi><mo>″</mo><mo>(</mo><mi>x</mi><mo>)</mo><mo>(</mo><mi mathvariant="normal">d</mi><mi>x</mi><msup><mo>)</mo><mn>2</mn></msup><mo>.</mo></math></div>
+<div class="formula"><math display="block"><msup><mi mathvariant="normal">d</mi><mi>n</mi></msup><mi>y</mi><mo>=</mo><msup><mi>f</mi><mrow><mo>(</mo><mi>n</mi><mo>)</mo></mrow></msup><mo>(</mo><mi>x</mi><mo>)</mo><mo>(</mo><mi mathvariant="normal">d</mi><mi>x</mi><msup><mo>)</mo><mi>n</mi></msup></math></div>
+<p>Квадрат первого дифференциала читается иначе: <math><mo>(</mo><mi mathvariant="normal">d</mi><mi>y</mi><msup><mo>)</mo><mn>2</mn></msup><mo>=</mo><mo>(</mo><mi>f</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo><msup><mo>)</mo><mn>2</mn></msup><mo>(</mo><mi mathvariant="normal">d</mi><mi>x</mi><msup><mo>)</mo><mn>2</mn></msup></math>. Например, для <math><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>3</mn></msup></math> коэффициент у <math><mo>(</mo><mi mathvariant="normal">d</mi><mi>x</mi><msup><mo>)</mo><mn>2</mn></msup></math> во втором дифференциале равен <math><mn>6</mn><mi>x</mi></math>, а в квадрате первого — <math><mn>9</mn><msup><mi>x</mi><mn>4</mn></msup></math>.</p>
+<p class="note">Если просят оценить значение рядом с известным, найди <math><mi>f</mi><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo></math> и прибавь <math><mi mathvariant="normal">d</mi><mi>y</mi></math>. Если просят производную порядка <math><mi>n</mi></math>, дифференцируй <math><mi>n</mi></math> раз. Для дифференциала порядка <math><mi>n</mi></math> дополнительно умножь результат на <math><mo>(</mo><mi mathvariant="normal">d</mi><mi>x</mi><msup><mo>)</mo><mi>n</mi></msup></math>, когда <math><mi>x</mi></math> независима.</p>
+</section><section id="practice"><h2>Задачи для тетради</h2><p>Запиши ход решения, затем открой ответ для сверки. Подсказки доступны отдельно.</p><ol class="tasks"><li>Для <math><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></math> при <math><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mn>3</mn></math> и <math><mi mathvariant="normal">d</mi><mi>x</mi><mo>=</mo><mn>0,1</mn></math> найди <math><mi>Δ</mi><mi>y</mi></math> и <math><mi mathvariant="normal">d</mi><mi>y</mi></math>.<details><summary>Подсказка</summary><p>Подставь <math><mn>3,1</mn></math> и <math><mn>3</mn></math> для приращения. Для дифференциала вычисли наклон в <math><mn>3</mn></math>.</p></details><details><summary>Ответ</summary><p><math><mi>Δ</mi><mi>y</mi><mo>=</mo><mn>0,61</mn></math>, <math><mi mathvariant="normal">d</mi><mi>y</mi><mo>=</mo><mn>0,6</mn></math>, ошибка <math><mn>0,01</mn></math>.</p></details></li>
+<li>Для <math><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>3</mn></msup></math> при <math><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mn>2</mn></math> и <math><mi mathvariant="normal">d</mi><mi>x</mi><mo>=</mo><mo>−</mo><mn>0,1</mn></math> найди <math><mi>Δ</mi><mi>y</mi></math> и <math><mi mathvariant="normal">d</mi><mi>y</mi></math>.<details><summary>Подсказка</summary><p>Для реального приращения подставь <math><mn>1,9</mn></math>. Знак <math><mi mathvariant="normal">d</mi><mi>x</mi></math> сохраняется.</p></details><details><summary>Ответ</summary><p><math><mi>Δ</mi><mi>y</mi><mo>=</mo><msup><mn>1,9</mn><mn>3</mn></msup><mo>−</mo><mn>8</mn><mo>=</mo><mo>−</mo><mn>1,141</mn></math>, <math><mi mathvariant="normal">d</mi><mi>y</mi><mo>=</mo><mn>12</mn><mo>·</mo><mo>(</mo><mo>−</mo><mn>0,1</mn><mo>)</mo><mo>=</mo><mo>−</mo><mn>1,2</mn></math>.</p></details></li>
+<li>Оцени <math><msqrt><mrow><mn>9,06</mn></mrow></msqrt></math> через дифференциал.<details><summary>Подсказка</summary><p>Удобная точка находится рядом с <math><mn>9,06</mn></math>.</p></details><details><summary>Ответ</summary><p><math><mi mathvariant="normal">d</mi><mi>y</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>6</mn></mrow></mfrac><mo>·</mo><mn>0,06</mn><mo>=</mo><mn>0,01</mn></math>, поэтому <math><msqrt><mrow><mn>9,06</mn></mrow></msqrt><mo>≈</mo><mn>3,01</mn></math>.</p></details></li>
+<li>Оцени <math><mfrac><mrow><mn>1</mn></mrow><mrow><mn>1,02</mn></mrow></mfrac></math> через дифференциал.<details><summary>Подсказка</summary><p>Возьми <math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msup><mi>x</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></math> и <math><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn></math>.</p></details><details><summary>Ответ</summary><p><math><mi>f</mi><mo>′</mo><mo>(</mo><mn>1</mn><mo>)</mo><mo>=</mo><mo>−</mo><mn>1</mn></math>, так что <math><mi>f</mi><mo>(</mo><mn>1,02</mn><mo>)</mo><mo>≈</mo><mn>0,98</mn></math>.</p></details></li>
+<li>Запиши <math><mi mathvariant="normal">d</mi><mi>y</mi></math> для <math><mi>y</mi><mo>=</mo><mi mathvariant="normal">ln</mi><mo>(</mo><mn>1</mn><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup><mo>)</mo></math>.<details><summary>Подсказка</summary><p>Сначала правило цепочки, затем умножение на <math><mi mathvariant="normal">d</mi><mi>x</mi></math>.</p></details><details><summary>Ответ</summary><p><math><mi mathvariant="normal">d</mi><mi>y</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>x</mi></mrow><mrow><mn>1</mn><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac><mi mathvariant="normal">d</mi><mi>x</mi></math>.</p></details></li>
+<li>Найди <math><mi>f</mi><mo>‴</mo><mo>(</mo><mi>x</mi><mo>)</mo></math> для <math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msup><mi>x</mi><mn>5</mn></msup><mo>−</mo><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn></math>.<details><summary>Подсказка</summary><p>Запиши <math><mi>f</mi><mo>′</mo></math> и <math><mi>f</mi><mo>″</mo></math> отдельными строками.</p></details><details><summary>Ответ</summary><p><math><mi>f</mi><mo>′</mo><mo>=</mo><mn>5</mn><msup><mi>x</mi><mn>4</mn></msup><mo>−</mo><mn>4</mn><mi>x</mi></math>, <math><mi>f</mi><mo>″</mo><mo>=</mo><mn>20</mn><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo><mn>4</mn></math>, <math><mi>f</mi><mo>‴</mo><mo>=</mo><mn>60</mn><msup><mi>x</mi><mn>2</mn></msup></math>.</p></details></li>
+<li>Найди <math><msup><mi>f</mi><mrow><mo>(</mo><mn>4</mn><mo>)</mo></mrow></msup><mo>(</mo><mi>x</mi><mo>)</mo></math> для <math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi mathvariant="normal">sin</mi><mo>(</mo><mn>2</mn><mi>x</mi><mo>)</mo></math>.<details><summary>Подсказка</summary><p>Каждый шаг даёт дополнительный множитель <math><mn>2</mn></math>.</p></details><details><summary>Ответ</summary><p><math><mi>f</mi><mo>″</mo><mo>=</mo><mo>−</mo><mn>4</mn><mi mathvariant="normal">sin</mi><mo>(</mo><mn>2</mn><mi>x</mi><mo>)</mo></math>, <math><msup><mi>f</mi><mrow><mo>(</mo><mn>4</mn><mo>)</mo></mrow></msup><mo>=</mo><mn>16</mn><mi mathvariant="normal">sin</mi><mo>(</mo><mn>2</mn><mi>x</mi><mo>)</mo></math>.</p></details></li>
+<li>Найди <math><msup><mi mathvariant="normal">d</mi><mn>2</mn></msup><mi>y</mi></math> для <math><mi>y</mi><mo>=</mo><msup><mi mathvariant="normal">e</mi><mrow><mn>3</mn><mi>x</mi></mrow></msup></math>.<details><summary>Подсказка</summary><p>После двух дифференцирований оставь множитель <math><mo>(</mo><mi mathvariant="normal">d</mi><mi>x</mi><msup><mo>)</mo><mn>2</mn></msup></math>.</p></details><details><summary>Ответ</summary><p><math><msup><mi mathvariant="normal">d</mi><mn>2</mn></msup><mi>y</mi><mo>=</mo><mn>9</mn><msup><mi mathvariant="normal">e</mi><mrow><mn>3</mn><mi>x</mi></mrow></msup><mo>(</mo><mi mathvariant="normal">d</mi><mi>x</mi><msup><mo>)</mo><mn>2</mn></msup></math>.</p></details></li>
+<li>Сравни <math><msup><mi mathvariant="normal">d</mi><mn>2</mn></msup><mi>y</mi></math> и <math><mo>(</mo><mi mathvariant="normal">d</mi><mi>y</mi><msup><mo>)</mo><mn>2</mn></msup></math> при <math><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>3</mn></msup></math>, <math><mi>x</mi><mo>=</mo><mn>2</mn></math>.<details><summary>Подсказка</summary><p>В первом случае бери вторую производную, во втором возводи в квадрат первую.</p></details><details><summary>Ответ</summary><p><math><msup><mi mathvariant="normal">d</mi><mn>2</mn></msup><mi>y</mi><mo>=</mo><mn>12</mn><mo>(</mo><mi mathvariant="normal">d</mi><mi>x</mi><msup><mo>)</mo><mn>2</mn></msup></math>, <math><mo>(</mo><mi mathvariant="normal">d</mi><mi>y</mi><msup><mo>)</mo><mn>2</mn></msup><mo>=</mo><mn>144</mn><mo>(</mo><mi mathvariant="normal">d</mi><mi>x</mi><msup><mo>)</mo><mn>2</mn></msup></math>.</p></details></li>
+<li>Положение тела <math><mi>s</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>2</mn><msup><mi>t</mi><mn>3</mn></msup><mo>−</mo><mn>9</mn><msup><mi>t</mi><mn>2</mn></msup></math> в метрах. Найди скорость и ускорение при <math><mi>t</mi><mo>=</mo><mn>2</mn></math> с.<details><summary>Подсказка</summary><p>Дважды продифференцируй по времени и подставь.</p></details><details><summary>Ответ</summary><p><math><mi>v</mi><mo>(</mo><mn>2</mn><mo>)</mo><mo>=</mo><mo>−</mo><mn>12</mn></math> м/с, <math><mi>a</mi><mo>(</mo><mn>2</mn><mo>)</mo><mo>=</mo><mn>6</mn></math> м/с².</p></details></li>
+<li>Найди ошибку линейного приближения <math><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>3</mn></msup></math> в точке <math><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn></math> при произвольном шаге <math><mi mathvariant="normal">d</mi><mi>x</mi></math>.<details><summary>Подсказка</summary><p>Раскрой куб и вычти постоянную и линейную части.</p></details><details><summary>Ответ</summary><p><math><mi>Δ</mi><mi>y</mi><mo>−</mo><mi mathvariant="normal">d</mi><mi>y</mi><mo>=</mo><mn>3</mn><mo>(</mo><mi mathvariant="normal">d</mi><mi>x</mi><msup><mo>)</mo><mn>2</mn></msup><mo>+</mo><mo>(</mo><mi mathvariant="normal">d</mi><mi>x</mi><msup><mo>)</mo><mn>3</mn></msup></math>.</p></details></li>
+<li>Оцени <math><msqrt><mrow><mn>15,92</mn></mrow></msqrt></math>, затем определи знак ошибки, возведя приближение в квадрат.<details><summary>Подсказка</summary><p>Стартуй с <math><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mn>16</mn></math>.</p></details><details><summary>Ответ</summary><p><math><mn>4</mn><mo>−</mo><mn>0,01</mn><mo>=</mo><mn>3,99</mn></math>. Квадрат равен <math><mn>15,9201</mn></math>, поэтому приближение немного больше корня.</p></details></li>
+</ol><h3>Устная проверка</h3><ol><li>Как увидеть <math><mi mathvariant="normal">d</mi><mi>x</mi></math>, <math><mi mathvariant="normal">d</mi><mi>y</mi></math> и <math><mi>Δ</mi><mi>y</mi></math> на рисунке с касательной? Как ошибка относится к шагу, когда шаг стремится к нулю?</li><li>Как получить производную порядка <math><mi>n</mi></math> и дифференциал порядка <math><mi>n</mi></math> для независимой переменной?</li></ol></section>
+<p class="source">По экзаменационной программе БГУИР для ПИ, раздел «Дифференциальное исчисление функций одной переменной».</p>
+<p class="lesson-nav"><a href="11-pravila-differentsirovaniya.html">Лекция 11. Правила дифференцирования</a><a href="13-pravilo-lopitalya.html">Лекция 13. Правило Лопиталя</a></p>
+</main></div>
+<script>
+const comparison = document.querySelector('.comparison');
+if (comparison) {
+  const actions = comparison.querySelector('.demo-actions');
+  const buttons = [...actions.querySelectorAll('button')];
+  const views = buttons.map(button => document.getElementById(button.getAttribute('aria-controls')));
+  function select(index) {
+    buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+    views.forEach((view, i) => { view.hidden = i !== index; });
+  }
+  buttons.forEach((button, index) => button.addEventListener('click', () => select(index)));
+  select(0);
+  actions.hidden = false;
+}
+</script>
+</body>
+</html>

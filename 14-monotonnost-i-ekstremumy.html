@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Таблица знаков производной, локальные экстремумы, максимум и минимум на отрезке">
+<title>Монотонность, экстремумы и значения на отрезке · Лекция 14</title>
+<style>
+  :root {
+    color-scheme: light;
+    font: 17px/1.65 system-ui, sans-serif;
+    color: #16253b;
+    background: #f3f6fb;
+    --navy: #10243f;
+    --blue: #205bb3;
+    --mint: #aef6df;
+    --dim: #465972;
+    --line: #d5dfec;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-padding-top: 1rem; }
+  body { margin: 0; }
+  a { color: #174a96; text-underline-offset: .2em; }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+  .wrap { width: min(69rem, 100% - 2.4rem); margin-inline: auto; }
+  .hero { color: white; background: var(--navy); padding: 1.2rem 0 2.8rem; }
+  .hero a { color: #dbeaff; }
+  .hero a:focus-visible { outline-color: var(--mint); }
+  .hero-grid { display: grid; grid-template-columns: 1.75fr 1fr; gap: 2rem; align-items: end; margin-top: 2rem; }
+  .eyebrow { color: var(--mint); font-size: .88rem; font-weight: 700; }
+  h1, h2 { font-family: Georgia, serif; line-height: 1.13; }
+  h1 { font-size: clamp(1.85rem, 5.4vw, 3.65rem); margin: .55rem 0 .85rem; }
+  h2 { font-size: clamp(1.65rem, 4vw, 2.25rem); margin: 0 0 1rem; }
+  h3 { font-size: 1.1rem; margin: 1.5rem 0 .55rem; line-height: 1.35; }
+  p, ul, ol { margin: .7rem 0; }
+  .intro { color: #dce8f7; max-width: 37rem; }
+  .opening { display: grid; gap: .3rem; border-left: 2px solid var(--mint); padding: .45rem 0 .45rem 1.15rem; }
+  .opening strong { font: 2rem/1.25 Georgia, serif; }
+  .opening span { font-size: .93rem; color: #dce8f7; }
+  .layout { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: clamp(1.3rem, 4vw, 3rem); padding-block: 2rem 3rem; }
+  nav { align-self: start; position: sticky; top: 1rem; font-size: .93rem; }
+  nav ul { list-style: none; padding: 0; display: grid; gap: .55rem; }
+  nav a { display: inline-block; padding-block: .12rem; }
+  section { background: #fff; border: 1px solid var(--line); border-radius: .9rem; padding: clamp(1rem, 4vw, 2rem); margin-bottom: 1.2rem; }
+  section > :last-child { margin-bottom: 0; }
+  .formula { padding: .6rem .85rem; background: #edf3fb; border-radius: .4rem; overflow-x: auto; }
+  math { font-size: 1.18em; }
+  math[display="block"] { margin: .2rem 0; }
+  .note { border-left: .2rem solid #00856e; padding: .35rem .8rem; background: #eaf8f3; }
+  .plot-card { margin: 1.1rem 0; padding: .85rem; border: 1px solid var(--line); border-radius: .7rem; }
+  .plot { display: block; width: min(100%, 29rem); height: auto; margin-inline: auto; }
+  .plot-card figcaption { color: var(--dim); font-size: .92rem; margin-top: .5rem; }
+  .controls { display: grid; gap: .5rem; max-width: 29rem; margin-inline: auto; }
+  .controls label { font-size: .94rem; }
+  .range { display: grid; grid-template-columns: 3.1rem minmax(0, 1fr); align-items: center; gap: .5rem; }
+  input { accent-color: var(--blue); }
+  button { font: inherit; font-size: .9rem; justify-self: start; background: #edf3fb; color: #174a96; padding: .3rem .65rem; border: 1px solid #9eb2cc; border-radius: .35rem; cursor: pointer; }
+  .steps { padding-left: 1.45rem; }
+  .steps li + li { margin-top: .9rem; }
+  .steps li::marker { color: #174a96; font-weight: 700; }
+  details { border: 1px solid var(--line); border-radius: .45rem; padding: .65rem .85rem; margin-top: .7rem; }
+  summary { color: #174a96; font-weight: 650; cursor: pointer; }
+  .source { margin-inline: .2rem; color: var(--dim); font-size: .9rem; }
+  @media (max-width: 45rem) {
+    .hero-grid, .layout { grid-template-columns: minmax(0, 1fr); }
+    .hero-grid { gap: 1rem; }
+    nav { position: static; }
+    nav ul { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
+  }
+  @media print {
+    :root { font-size: 11pt; background: #fff; }
+    .wrap { width: 100%; }
+    .hero, section { background: #fff; color: #000; }
+    .hero { padding: 0 0 .5rem; }
+    .hero-grid { display: block; margin: 0; }
+    .hero a, nav, .controls, .skip-print { display: none !important; }
+    .hero span, .hero .intro { color: #000; }
+    .layout { display: block; padding: 0; }
+    section { padding: .5rem 0; border: none; }
+    h2, h3 { break-after: avoid; }
+    .formula, figure { break-inside: avoid; }
+    figure .plot { width: 16rem; }
+  }
+  .lesson-nav { display: flex; flex-wrap: wrap; gap: .65rem 1.5rem; margin: 1.2rem .2rem; }
+
+
+  h1, h2 { overflow-wrap: anywhere; hyphens: auto; }
+  .plot-card figcaption strong { display: block; margin-bottom: .35rem; }
+  .controls select { width: fit-content; max-width: 100%; padding: .25rem .45rem; border: 1px solid #9eb2cc; border-radius: .35rem; background: white; color: inherit; font: inherit; }
+  .controls input, .controls button, .controls select { min-height: 1.6rem; }
+
+  main { min-width: 0; }
+  .table-scroll { overflow-x: auto; }
+  .values { border-collapse: collapse; margin: .65rem 0; text-align: left; width: 100%; }
+  .values th, .values td { padding: .35rem .55rem; border-bottom: 1px solid var(--line); }
+  .values th { background: #edf3fb; }
+  .lesson-demo { margin: .9rem 0; padding: .8rem; border: 1px solid var(--line); border-radius: .65rem; background: #f4f8fd; }
+  .lesson-demo svg { display: block; width: min(100%, 26rem); height: auto; margin: auto; }
+  .lesson-demo figcaption { margin-top: .6rem; color: var(--dim); }
+  .demo-actions { display: flex; flex-wrap: wrap; gap: .4rem; margin-block: .6rem; }
+  .demo-actions button[aria-pressed="true"] { background: #205bb3; color: white; }
+  .lesson-demo output { display: block; font-weight: 650; }
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
+  .flow span { padding: .3rem .5rem; border-radius: .35rem; border: 1px solid var(--line); background: white; }
+  .nowrap { display: inline-block; white-space: nowrap; }
+  @media screen and (max-width: 40rem) {
+    .values, .values tbody { display: block; }
+    .values thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .values tr { display: block; margin-bottom: .65rem; border: 1px solid var(--line); border-radius: .45rem; }
+    .values td { display: block; }
+    .values td:last-child { border-bottom: 0; }
+    .values td::before { content: attr(data-label); display: block; font-size: .85rem; font-weight: 700; color: var(--dim); }
+  }
+  @media print { .demo-actions { display: none; } }
+
+  .sign { display: block; width: min(100%, 29rem); overflow-x: auto; margin: .8rem auto; }
+  .sign table { border-collapse: collapse; text-align: center; width: 100%; }
+  .sign th, .sign td { border-bottom: 1px solid var(--line); padding: .45rem .3rem; min-width: 2.4rem; }
+  .sign th { background: #edf3fb; }
+  .tasks { padding-left: 1.4rem; }
+  .tasks > li { margin-bottom: 1.15rem; }
+  .tasks > li::marker { color: #174a96; font-weight: 700; }
+  .tasks details { padding: .3rem .55rem; margin-top: .35rem; }
+  .tasks details p { margin: .4rem 0; }
+  .tasks li { overflow-wrap: anywhere; }
+  .opening math { font-size: 1.32rem; }
+  @media print {
+    .tasks details { display: none; }
+    .comparison .plot-card[hidden] { display: block !important; }
+    .plot-card, .tasks li { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <a href="index.html">Все лекции</a>
+  <div class="hero-grid"><div>
+    <span class="eyebrow">Лекция 14 · Дифференциальное исчисление</span>
+    <h1>Монотонность, экстремумы и значения на отрезке</h1>
+    <p class="intro">Таблица знаков производной, локальные экстремумы, максимум и минимум на отрезке.</p>
+  </div><div class="opening"><strong><math><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo><mn>3</mn><mi>x</mi></math></strong><span>Где график поднимается, где спускается и где находится его верхняя точка на отрезке?</span></div></div>
+</div></header>
+<div class="layout wrap">
+<nav aria-label="Оглавление"><strong>В этой лекции</strong><ul><li><a href="#monotonicity">От знака производной к направлению графика</a></li><li><a href="#extrema">Как найти локальные экстремумы</a></li><li><a href="#closed">Как сравнить значения на отрезке</a></li><li><a href="#practice">Задачи для тетради</a></li></ul></nav>
+<main>
+<section id="monotonicity">
+<h2>От знака производной к направлению графика</h2>
+<p>Рассмотри <math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo><mn>3</mn><mi>x</mi></math>. Если двигаться по графику вправо, сначала поднимаешься к вершине, потом спускаешься в низину и снова поднимаешься. Как найти границы этих участков по формуле?</p>
+<figure class="plot-card"><svg class="plot" viewBox="0 0 410 236" role="img" aria-label="Кубическая функция с максимумом при минус одном и минимумом при одном" font-family="system-ui, sans-serif" font-size="14"><rect x="36" y="25" width="348" height="180" rx="4" fill="#f2f6fc"/><path d="M210.0 205V25" stroke="#677b93"/><text x="215.0" y="20">y</text><path d="M36 115.0H384" stroke="#677b93"/><text x="390" y="110.0">x</text><path d="M135.95744680851064 25V205" stroke="#889bb2" stroke-dasharray="4 4"/><text x="135.95744680851064" y="224" text-anchor="middle">-1</text><path d="M210.0 25V205" stroke="#889bb2" stroke-dasharray="4 4"/><text x="210.0" y="224" text-anchor="middle">0</text><path d="M284.04255319148933 25V205" stroke="#889bb2" stroke-dasharray="4 4"/><text x="284.04255319148933" y="224" text-anchor="middle">1</text><path d="M49.88,203.18 L50.44,201.18 L50.99,199.19 L51.55,197.22 L52.10,195.27 L52.66,193.34 L53.21,191.43 L53.77,189.53 L54.33,187.65 L54.88,185.78 L55.44,183.94 L55.99,182.11 L56.55,180.30 L57.10,178.50 L57.66,176.72 L58.21,174.96 L58.77,173.22 L59.32,171.49 L59.88,169.78 L60.43,168.09 L60.99,166.41 L61.54,164.75 L62.10,163.10 L62.66,161.47 L63.21,159.86 L63.77,158.27 L64.32,156.69 L64.88,155.12 L65.43,153.58 L65.99,152.05 L66.54,150.53 L67.10,149.03 L67.65,147.55 L68.21,146.08 L68.76,144.63 L69.32,143.19 L69.87,141.77 L70.43,140.37 L70.99,138.98 L71.54,137.60 L72.10,136.24 L72.65,134.90 L73.21,133.57 L73.76,132.26 L74.32,130.96 L74.87,129.68 L75.43,128.41 L75.98,127.16 L76.54,125.92 L77.09,124.69 L77.65,123.49 L78.20,122.29 L78.76,121.11 L79.31,119.95 L79.87,118.80 L80.43,117.66 L80.98,116.54 L81.54,115.43 L82.09,114.34 L82.65,113.26 L83.20,112.19 L83.76,111.14 L84.31,110.11 L84.87,109.08 L85.42,108.08 L85.98,107.08 L86.53,106.10 L87.09,105.13 L87.64,104.18 L88.20,103.24 L88.76,102.31 L89.31,101.40 L89.87,100.50 L90.42,99.61 L90.98,98.74 L91.53,97.88 L92.09,97.03 L92.64,96.19 L93.20,95.37 L93.75,94.56 L94.31,93.77 L94.86,92.99 L95.42,92.22 L95.97,91.46 L96.53,90.72 L97.09,89.98 L97.64,89.27 L98.20,88.56 L98.75,87.86 L99.31,87.18 L99.86,86.51 L100.42,85.85 L100.97,85.21 L101.53,84.58 L102.08,83.95 L102.64,83.34 L103.19,82.75 L103.75,82.16 L104.30,81.59 L104.86,81.03 L105.41,80.48 L105.97,79.94 L106.53,79.41 L107.08,78.89 L107.64,78.39 L108.19,77.90 L108.75,77.41 L109.30,76.94 L109.86,76.48 L110.41,76.04 L110.97,75.60 L111.52,75.17 L112.08,74.76 L112.63,74.35 L113.19,73.96 L113.74,73.58 L114.30,73.20 L114.86,72.84 L115.41,72.49 L115.97,72.15 L116.52,71.82 L117.08,71.50 L117.63,71.19 L118.19,70.89 L118.74,70.60 L119.30,70.32 L119.85,70.05 L120.41,69.79 L120.96,69.55 L121.52,69.31 L122.07,69.08 L122.63,68.86 L123.19,68.65 L123.74,68.45 L124.30,68.26 L124.85,68.08 L125.41,67.90 L125.96,67.74 L126.52,67.59 L127.07,67.44 L127.63,67.31 L128.18,67.18 L128.74,67.07 L129.29,66.96 L129.85,66.86 L130.40,66.77 L130.96,66.69 L131.51,66.62 L132.07,66.56 L132.63,66.50 L133.18,66.46 L133.74,66.42 L134.29,66.39 L134.85,66.37 L135.40,66.36 L135.96,66.35" fill="none" stroke="#205bb3" stroke-width="2.6" stroke-linecap="round" /><path d="M135.96,66.35 L136.78,66.36 L137.60,66.39 L138.43,66.43 L139.25,66.49 L140.07,66.57 L140.89,66.67 L141.72,66.78 L142.54,66.91 L143.36,67.06 L144.18,67.22 L145.01,67.40 L145.83,67.59 L146.65,67.80 L147.48,68.03 L148.30,68.27 L149.12,68.52 L149.94,68.79 L150.77,69.08 L151.59,69.37 L152.41,69.69 L153.23,70.02 L154.06,70.36 L154.88,70.71 L155.70,71.08 L156.52,71.46 L157.35,71.85 L158.17,72.26 L158.99,72.68 L159.82,73.11 L160.64,73.56 L161.46,74.01 L162.28,74.48 L163.11,74.96 L163.93,75.45 L164.75,75.96 L165.57,76.47 L166.40,76.99 L167.22,77.53 L168.04,78.07 L168.87,78.63 L169.69,79.20 L170.51,79.77 L171.33,80.36 L172.16,80.95 L172.98,81.55 L173.80,82.17 L174.62,82.79 L175.45,83.42 L176.27,84.06 L177.09,84.70 L177.91,85.36 L178.74,86.02 L179.56,86.69 L180.38,87.37 L181.21,88.05 L182.03,88.74 L182.85,89.44 L183.67,90.15 L184.50,90.86 L185.32,91.58 L186.14,92.30 L186.96,93.03 L187.79,93.76 L188.61,94.51 L189.43,95.25 L190.26,96.00 L191.08,96.76 L191.90,97.52 L192.72,98.28 L193.55,99.05 L194.37,99.82 L195.19,100.60 L196.01,101.38 L196.84,102.16 L197.66,102.95 L198.48,103.74 L199.30,104.53 L200.13,105.33 L200.95,106.13 L201.77,106.93 L202.60,107.73 L203.42,108.53 L204.24,109.34 L205.06,110.14 L205.89,110.95 L206.71,111.76 L207.53,112.57 L208.35,113.38 L209.18,114.19 L210.00,115.00 L210.82,115.81 L211.65,116.62 L212.47,117.43 L213.29,118.24 L214.11,119.05 L214.94,119.86 L215.76,120.66 L216.58,121.47 L217.40,122.27 L218.23,123.07 L219.05,123.87 L219.87,124.67 L220.70,125.47 L221.52,126.26 L222.34,127.05 L223.16,127.84 L223.99,128.62 L224.81,129.40 L225.63,130.18 L226.45,130.95 L227.28,131.72 L228.10,132.48 L228.92,133.24 L229.74,134.00 L230.57,134.75 L231.39,135.49 L232.21,136.24 L233.04,136.97 L233.86,137.70 L234.68,138.42 L235.50,139.14 L236.33,139.85 L237.15,140.56 L237.97,141.26 L238.79,141.95 L239.62,142.63 L240.44,143.31 L241.26,143.98 L242.09,144.64 L242.91,145.30 L243.73,145.94 L244.55,146.58 L245.38,147.21 L246.20,147.83 L247.02,148.45 L247.84,149.05 L248.67,149.64 L249.49,150.23 L250.31,150.80 L251.13,151.37 L251.96,151.93 L252.78,152.47 L253.60,153.01 L254.43,153.53 L255.25,154.04 L256.07,154.55 L256.89,155.04 L257.72,155.52 L258.54,155.99 L259.36,156.44 L260.18,156.89 L261.01,157.32 L261.83,157.74 L262.65,158.15 L263.48,158.54 L264.30,158.92 L265.12,159.29 L265.94,159.64 L266.77,159.98 L267.59,160.31 L268.41,160.63 L269.23,160.92 L270.06,161.21 L270.88,161.48 L271.70,161.73 L272.52,161.97 L273.35,162.20 L274.17,162.41 L274.99,162.60 L275.82,162.78 L276.64,162.94 L277.46,163.09 L278.28,163.22 L279.11,163.33 L279.93,163.43 L280.75,163.51 L281.57,163.57 L282.40,163.61 L283.22,163.64 L284.04,163.65" fill="none" stroke="#ae482b" stroke-width="2.6" stroke-linecap="round" /><path d="M284.04,163.65 L284.60,163.64 L285.15,163.63 L285.71,163.61 L286.26,163.58 L286.82,163.54 L287.37,163.50 L287.93,163.44 L288.49,163.38 L289.04,163.31 L289.60,163.23 L290.15,163.14 L290.71,163.04 L291.26,162.93 L291.82,162.82 L292.37,162.69 L292.93,162.56 L293.48,162.41 L294.04,162.26 L294.59,162.10 L295.15,161.92 L295.70,161.74 L296.26,161.55 L296.81,161.35 L297.37,161.14 L297.93,160.92 L298.48,160.69 L299.04,160.45 L299.59,160.21 L300.15,159.95 L300.70,159.68 L301.26,159.40 L301.81,159.11 L302.37,158.81 L302.92,158.50 L303.48,158.18 L304.03,157.85 L304.59,157.51 L305.14,157.16 L305.70,156.80 L306.26,156.42 L306.81,156.04 L307.37,155.65 L307.92,155.24 L308.48,154.83 L309.03,154.40 L309.59,153.96 L310.14,153.52 L310.70,153.06 L311.25,152.59 L311.81,152.10 L312.36,151.61 L312.92,151.11 L313.47,150.59 L314.03,150.06 L314.59,149.52 L315.14,148.97 L315.70,148.41 L316.25,147.84 L316.81,147.25 L317.36,146.66 L317.92,146.05 L318.47,145.42 L319.03,144.79 L319.58,144.15 L320.14,143.49 L320.69,142.82 L321.25,142.14 L321.80,141.44 L322.36,140.73 L322.91,140.02 L323.47,139.28 L324.03,138.54 L324.58,137.78 L325.14,137.01 L325.69,136.23 L326.25,135.44 L326.80,134.63 L327.36,133.81 L327.91,132.97 L328.47,132.12 L329.02,131.26 L329.58,130.39 L330.13,129.50 L330.69,128.60 L331.24,127.69 L331.80,126.76 L332.36,125.82 L332.91,124.87 L333.47,123.90 L334.02,122.92 L334.58,121.92 L335.13,120.92 L335.69,119.89 L336.24,118.86 L336.80,117.81 L337.35,116.74 L337.91,115.66 L338.46,114.57 L339.02,113.46 L339.57,112.34 L340.13,111.20 L340.69,110.05 L341.24,108.89 L341.80,107.71 L342.35,106.51 L342.91,105.31 L343.46,104.08 L344.02,102.84 L344.57,101.59 L345.13,100.32 L345.68,99.04 L346.24,97.74 L346.79,96.43 L347.35,95.10 L347.90,93.76 L348.46,92.40 L349.01,91.02 L349.57,89.63 L350.13,88.23 L350.68,86.81 L351.24,85.37 L351.79,83.92 L352.35,82.45 L352.90,80.97 L353.46,79.47 L354.01,77.95 L354.57,76.42 L355.12,74.88 L355.68,73.31 L356.23,71.73 L356.79,70.14 L357.34,68.53 L357.90,66.90 L358.46,65.25 L359.01,63.59 L359.57,61.91 L360.12,60.22 L360.68,58.51 L361.23,56.78 L361.79,55.04 L362.34,53.28 L362.90,51.50 L363.45,49.70 L364.01,47.89 L364.56,46.06 L365.12,44.22 L365.67,42.35 L366.23,40.47 L366.79,38.57 L367.34,36.66 L367.90,34.73 L368.45,32.78 L369.01,30.81 L369.56,28.82 L370.12,26.82" fill="none" stroke="#205bb3" stroke-width="2.6" stroke-linecap="round" /><circle cx="135.96" cy="66.35" r="4" fill="#10243f" stroke="white"/><text x="73.96" y="54.35">максимум</text><circle cx="284.04" cy="163.65" r="4" fill="#10243f" stroke="white"/><text x="274.04" y="188.65">минимум</text></svg><figcaption>Читай график слева направо. До <math><mo>−</mo><mn>1</mn></math> функция растёт, от <math><mo>−</mo><mn>1</mn></math> до <math><mn>1</mn></math> убывает, после <math><mn>1</mn></math> снова растёт. Под каждой границей у таблицы знаков есть точка на оси.</figcaption></figure>
+<p>Функция <strong>строго возрастает</strong> на промежутке, если для любых его точек <math><msub><mi>x</mi><mn>1</mn></msub><mo>&lt;</mo><msub><mi>x</mi><mn>2</mn></msub></math> выполняется <math><mi>f</mi><mo>(</mo><msub><mi>x</mi><mn>1</mn></msub><mo>)</mo><mo>&lt;</mo><mi>f</mi><mo>(</mo><msub><mi>x</mi><mn>2</mn></msub><mo>)</mo></math>. При строгом убывании выполняется <math><mi>f</mi><mo>(</mo><msub><mi>x</mi><mn>1</mn></msub><mo>)</mo><mo>&gt;</mo><mi>f</mi><mo>(</mo><msub><mi>x</mi><mn>2</mn></msub><mo>)</mo></math>. Если допускается равенство, говорят «не убывает» и «не возрастает» соответственно.</p>
+<p>Если функция дифференцируема на промежутке и всюду <math><mi>f</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo><mo>&gt;</mo><mn>0</mn></math>, она строго возрастает. При <math><mi>f</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo><mo>&lt;</mo><mn>0</mn></math> она строго убывает. Если всюду <math><mi>f</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo><mo>≥</mo><mn>0</mn></math>, функция не убывает. При <math><mi>f</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo><mo>≤</mo><mn>0</mn></math> она не возрастает.</p>
+<details><summary>Почему одного знака на всём промежутке достаточно</summary>
+<p>Возьмём две точки <math><msub><mi>x</mi><mn>1</mn></msub><mo>&lt;</mo><msub><mi>x</mi><mn>2</mn></msub></math>. Теорема Лагранжа о среднем говорит: если функция непрерывна на отрезке между ними и дифференцируема внутри, найдётся точка <math><mi>c</mi></math> внутри отрезка, в которой наклон касательной равен наклону секущей. У нас условия выполнены по дифференцируемости.</p>
+<div class="formula"><math display="block"><mi>f</mi><mo>(</mo><msub><mi>x</mi><mn>2</mn></msub><mo>)</mo><mo>−</mo><mi>f</mi><mo>(</mo><msub><mi>x</mi><mn>1</mn></msub><mo>)</mo></math><math display="block"><mo>=</mo><mi>f</mi><mo>′</mo><mo>(</mo><mi>c</mi><mo>)</mo><mo>(</mo><msub><mi>x</mi><mn>2</mn></msub><mo>−</mo><msub><mi>x</mi><mn>1</mn></msub><mo>)</mo><mo>.</mo></math></div>
+<p>Число <math><msub><mi>x</mi><mn>2</mn></msub><mo>−</mo><msub><mi>x</mi><mn>1</mn></msub></math> положительно. Поэтому знак разности значений функции определяется знаком <math><mi>f</mi><mo>′</mo><mo>(</mo><mi>c</mi><mo>)</mo></math>. Например, если на всём промежутке производная положительна, то и <math><mi>f</mi><mo>(</mo><msub><mi>x</mi><mn>2</mn></msub><mo>)</mo><mo>&gt;</mo><mi>f</mi><mo>(</mo><msub><mi>x</mi><mn>1</mn></msub><mo>)</mo></math> для любой пары точек.</p>
+</details>
+<p>У дифференцируемой строго возрастающей функции возможен нулевой наклон в отдельных точках. Пример: <math><msup><mi>x</mi><mn>3</mn></msup></math> строго возрастает на всей прямой, хотя <math><mi>f</mi><mo>′</mo><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mn>0</mn></math>. Необходимое условие для дифференцируемой возрастающей функции — <math><mi>f</mi><mo>′</mo><mo>≥</mo><mn>0</mn></math>. Это видно по разностному отношению в определении производной: числитель и знаменатель имеют одинаковый знак.</p>
+</section>
+<section id="extrema">
+<h2>Как найти локальные экстремумы</h2>
+<p><strong>Локальный максимум</strong> в точке <math><mi>c</mi></math> значит, что для всех достаточно близких <math><mi>x</mi></math> из области определения выполняется <math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>≤</mo><mi>f</mi><mo>(</mo><mi>c</mi><mo>)</mo></math>. У локального минимума знак обратный. Если неравенство строго при <math><mi>x</mi><mo>≠</mo><mi>c</mi></math>, экстремум строгий.</p>
+<p><strong>Необходимое условие.</strong> Если во внутренней точке <math><mi>c</mi></math> есть локальный экстремум и производная существует, то <math><mi>f</mi><mo>′</mo><mo>(</mo><mi>c</mi><mo>)</mo><mo>=</mo><mn>0</mn></math>. Например, в максимуме приращение по обе стороны неположительно. Разностное отношение слева неотрицательно, справа неположительно. Если оба предела совпадают, общее значение может быть только нулём. Для минимума знаки меняются местами.</p>
+<p><strong>Достаточное условие.</strong> Пусть функция непрерывна в <math><mi>c</mi></math> и по обе стороны от неё дифференцируема. Если производная меняет знак с <math><mo>+</mo></math> на <math><mo>−</mo></math>, график сначала растёт до <math><mi>c</mi></math>, потом убывает, поэтому в <math><mi>c</mi></math> строгий максимум. Переход с <math><mo>−</mo></math> на <math><mo>+</mo></math> даёт строгий минимум. При одинаковом строгом знаке с обеих сторон график проходит через точку без экстремума. У <math><mo>|</mo><mi>x</mi><mo>|</mo></math> минимум в нуле существует при отсутствии производной, поэтому такие точки тоже проверяем.</p>
+<h3>Пример с таблицей знаков</h3>
+<ol class="steps">
+<li>Находим область определения: все действительные числа. Вычисляем производную.
+<div class="formula"><math display="block"><mi>f</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>3</mn></math><math display="block"><mo>=</mo><mn>3</mn><mo>(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>.</mo></math></div></li>
+<li>Приравниваем её к нулю. Получаем <math><mi>x</mi><mo>=</mo><mo>−</mo><mn>1</mn></math> и <math><mi>x</mi><mo>=</mo><mn>1</mn></math>. Производная существует всюду, поэтому других точек для разбиения нет.</li>
+<li>На каждом из трёх интервалов множители сохраняют знаки. Подставляем по одному числу: <math><mo>−</mo><mn>2</mn></math>, <math><mn>0</mn></math>, <math><mn>2</mn></math>.
+<div class="sign"><table aria-label="Таблица знаков производной"><thead><tr><th scope="col">Интервал</th><th scope="col"><math><mo>(</mo><mo>−</mo><mo>∞</mo><mo>;</mo><mo>−</mo><mn>1</mn><mo>)</mo></math></th><th scope="col"><math><mo>(</mo><mo>−</mo><mn>1</mn><mo>;</mo><mn>1</mn><mo>)</mo></math></th><th scope="col"><math><mo>(</mo><mn>1</mn><mo>;</mo><mo>+</mo><mo>∞</mo><mo>)</mo></math></th></tr></thead><tbody><tr><th scope="row">Знак <math><mi>f</mi><mo>′</mo></math></th><td>+</td><td>−</td><td>+</td></tr><tr><th scope="row"><math><mi>f</mi></math></th><td>растёт</td><td>убывает</td><td>растёт</td></tr></tbody></table></div></li>
+<li>Получаем строгий локальный максимум <math><mi>f</mi><mo>(</mo><mo>−</mo><mn>1</mn><mo>)</mo><mo>=</mo><mn>2</mn></math> и строгий локальный минимум <math><mi>f</mi><mo>(</mo><mn>1</mn><mo>)</mo><mo>=</mo><mo>−</mo><mn>2</mn></math>. Координаты точек графика: <math><mo>(</mo><mo>−</mo><mn>1</mn><mo>;</mo><mn>2</mn><mo>)</mo></math> и <math><mo>(</mo><mn>1</mn><mo>;</mo><mo>−</mo><mn>2</mn><mo>)</mo></math>.</li>
+</ol>
+<p>Если <math><mi>f</mi><mo>′</mo><mo>(</mo><mi>c</mi><mo>)</mo><mo>=</mo><mn>0</mn></math> и существует <math><mi>f</mi><mo>″</mo><mo>(</mo><mi>c</mi><mo>)</mo></math>, можно применить признак по второй производной: <math><mi>f</mi><mo>″</mo><mo>(</mo><mi>c</mi><mo>)</mo><mo>&gt;</mo><mn>0</mn></math> даёт строгий минимум, <math><mi>f</mi><mo>″</mo><mo>(</mo><mi>c</mi><mo>)</mo><mo>&lt;</mo><mn>0</mn></math> — строгий максимум. Причина в том, что отношение <math><mfrac><mrow><mi>f</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo><mo>−</mo><mi>f</mi><mo>′</mo><mo>(</mo><mi>c</mi><mo>)</mo></mrow><mrow><mi>x</mi><mo>−</mo><mi>c</mi></mrow></mfrac></math> вблизи <math><mi>c</mi></math> имеет знак ненулевого предела <math><mi>f</mi><mo>″</mo><mo>(</mo><mi>c</mi><mo>)</mo></math>. При <math><mi>f</mi><mo>″</mo><mo>(</mo><mi>c</mi><mo>)</mo><mo>=</mo><mn>0</mn></math> возвращайся к знакам первой производной. У <math><msup><mi>x</mi><mn>4</mn></msup></math> в нуле минимум, у <math><msup><mi>x</mi><mn>3</mn></msup></math> экстремума нет, хотя в обоих случаях первые две производные там нулевые.</p>
+</section>
+<section id="closed">
+<h2>Как сравнить значения на отрезке</h2>
+<p>Теперь у той же функции ищем самое большое и самое маленькое значение на <math><mo>[</mo><mn>0</mn><mo>;</mo><mn>2</mn><mo>]</mo></math>. По теореме Вейерштрасса непрерывная на замкнутом отрезке функция достигает обоих значений. Если такое значение достигается внутри отрезка, в этой точке есть локальный экстремум, так что производная равна нулю или не существует. Оба конца тоже входят в список кандидатов.</p>
+<p>Из двух корней производной в отрезок попадает только <math><mn>1</mn></math>. Проверяем его и концы <math><mn>0</mn></math> и <math><mn>2</mn></math>.</p>
+<div class="formula"><math display="block"><mi>f</mi><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mn>0</mn><mo>,</mo><mi>f</mi><mo>(</mo><mn>1</mn><mo>)</mo><mo>=</mo><mo>−</mo><mn>2</mn><mo>,</mo></math><math display="block"><mi>f</mi><mo>(</mo><mn>2</mn><mo>)</mo><mo>=</mo><mn>2</mn><mo>.</mo></math></div>
+<figure class="plot-card"><svg class="plot" viewBox="0 0 410 236" role="img" aria-label="Функция x в кубе минус три x на отрезке от нуля до двух" font-family="system-ui, sans-serif" font-size="14"><rect x="36" y="25" width="348" height="180" rx="4" fill="#f2f6fc"/><path d="M70.8 205V25" stroke="#677b93"/><text x="75.8" y="20">y</text><path d="M36 115.0H384" stroke="#677b93"/><text x="390" y="110.0">x</text><path d="M70.8 25V205" stroke="#889bb2" stroke-dasharray="4 4"/><text x="70.8" y="224" text-anchor="middle">0</text><path d="M210.0 25V205" stroke="#889bb2" stroke-dasharray="4 4"/><text x="210.0" y="224" text-anchor="middle">1</text><path d="M349.2 25V205" stroke="#889bb2" stroke-dasharray="4 4"/><text x="349.2" y="224" text-anchor="middle">2</text><path d="M70.80,115.00 L72.35,116.11 L73.89,117.22 L75.44,118.33 L76.99,119.44 L78.53,120.55 L80.08,121.66 L81.63,122.76 L83.17,123.87 L84.72,124.97 L86.27,126.07 L87.81,127.16 L89.36,128.25 L90.91,129.34 L92.45,130.43 L94.00,131.51 L95.55,132.59 L97.09,133.66 L98.64,134.73 L100.19,135.80 L101.73,136.86 L103.28,137.91 L104.83,138.96 L106.37,140.00 L107.92,141.03 L109.47,142.06 L111.01,143.09 L112.56,144.10 L114.11,145.11 L115.65,146.11 L117.20,147.10 L118.75,148.08 L120.29,149.06 L121.84,150.02 L123.39,150.98 L124.93,151.93 L126.48,152.87 L128.03,153.80 L129.57,154.71 L131.12,155.62 L132.67,156.52 L134.21,157.40 L135.76,158.28 L137.31,159.14 L138.85,159.99 L140.40,160.83 L141.95,161.66 L143.49,162.47 L145.04,163.28 L146.59,164.06 L148.13,164.84 L149.68,165.60 L151.23,166.35 L152.77,167.08 L154.32,167.80 L155.87,168.50 L157.41,169.19 L158.96,169.87 L160.51,170.52 L162.05,171.16 L163.60,171.79 L165.15,172.40 L166.69,172.99 L168.24,173.57 L169.79,174.12 L171.33,174.67 L172.88,175.19 L174.43,175.69 L175.97,176.18 L177.52,176.65 L179.07,177.09 L180.61,177.52 L182.16,177.93 L183.71,178.32 L185.25,178.69 L186.80,179.04 L188.35,179.37 L189.89,179.68 L191.44,179.97 L192.99,180.23 L194.53,180.48 L196.08,180.70 L197.63,180.90 L199.17,181.08 L200.72,181.23 L202.27,181.36 L203.81,181.47 L205.36,181.56 L206.91,181.62 L208.45,181.65 L210.00,181.67 L211.55,181.65 L213.09,181.62 L214.64,181.55 L216.19,181.47 L217.73,181.35 L219.28,181.21 L220.83,181.05 L222.37,180.85 L223.92,180.63 L225.47,180.39 L227.01,180.11 L228.56,179.81 L230.11,179.48 L231.65,179.12 L233.20,178.73 L234.75,178.32 L236.29,177.87 L237.84,177.40 L239.39,176.90 L240.93,176.36 L242.48,175.80 L244.03,175.20 L245.57,174.58 L247.12,173.92 L248.67,173.24 L250.21,172.52 L251.76,171.77 L253.31,170.98 L254.85,170.17 L256.40,169.32 L257.95,168.44 L259.49,167.53 L261.04,166.58 L262.59,165.60 L264.13,164.58 L265.68,163.53 L267.23,162.45 L268.77,161.33 L270.32,160.18 L271.87,158.99 L273.41,157.76 L274.96,156.50 L276.51,155.20 L278.05,153.87 L279.60,152.50 L281.15,151.09 L282.69,149.65 L284.24,148.17 L285.79,146.65 L287.33,145.09 L288.88,143.49 L290.43,141.85 L291.97,140.18 L293.52,138.47 L295.07,136.71 L296.61,134.92 L298.16,133.09 L299.71,131.21 L301.25,129.30 L302.80,127.35 L304.35,125.35 L305.89,123.31 L307.44,121.23 L308.99,119.11 L310.53,116.95 L312.08,114.74 L313.63,112.49 L315.17,110.20 L316.72,107.87 L318.27,105.49 L319.81,103.07 L321.36,100.60 L322.91,98.09 L324.45,95.53 L326.00,92.93 L327.55,90.29 L329.09,87.59 L330.64,84.86 L332.19,82.07 L333.73,79.24 L335.28,76.37 L336.83,73.44 L338.37,70.47 L339.92,67.45 L341.47,64.39 L343.01,61.27 L344.56,58.11 L346.11,54.90 L347.65,51.64 L349.20,48.33" fill="none" stroke="#205bb3" stroke-width="2.6" stroke-linecap="round" /><circle cx="70.80" cy="115.00" r="4" fill="#10243f" stroke="white"/><text x="81.80" y="103.00">A (0, 0)</text><circle cx="210.00" cy="181.67" r="4" fill="#10243f" stroke="white"/><text x="171.00" y="205.67">B (1, −2)</text><circle cx="349.20" cy="48.33" r="4" fill="#10243f" stroke="white"/><text x="294.20" y="37.33">C (2, 2)</text></svg><figcaption>На отрезке сравниваем высоты A, B и C. Самая высокая точка здесь правый конец C.</figcaption></figure>
+<p>Минимум равен <math><mo>−</mo><mn>2</mn></math> при <math><mi>x</mi><mo>=</mo><mn>1</mn></math>, максимум равен <math><mn>2</mn></math> при <math><mi>x</mi><mo>=</mo><mn>2</mn></math>. При <math><mi>x</mi><mo>=</mo><mn>2</mn></math> производная равна <math><mn>9</mn></math>, и в рамках отрезка значение всё равно может быть наибольшим: правее <math><mn>2</mn></math> точки уже не рассматриваются.</p>
+<p class="note">Для локальных экстремумов проверяй смену знака производной. Для задачи на отрезке подставь в исходную функцию все внутренние кандидаты и оба конца, затем сравни числа.</p>
+</section><section id="practice"><h2>Задачи для тетради</h2><p>Запиши ход решения, затем открой ответ для сверки. Подсказки доступны отдельно.</p><ol class="tasks"><li>Укажи интервалы роста и убывания <math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>6</mn><mi>x</mi><mo>+</mo><mn>5</mn></math>. Где минимум?<details><summary>Подсказка</summary><p>Производную можно записать как <math><mn>2</mn><mo>(</mo><mi>x</mi><mo>−</mo><mn>3</mn><mo>)</mo></math>.</p></details><details><summary>Ответ</summary><p>Убывает на <math><mo>(</mo><mo>−</mo><mo>∞</mo><mo>;</mo><mn>3</mn><mo>)</mo></math>, растёт на <math><mo>(</mo><mn>3</mn><mo>;</mo><mo>+</mo><mo>∞</mo><mo>)</mo></math>. Минимум <math><mo>−</mo><mn>4</mn></math> при <math><mi>x</mi><mo>=</mo><mn>3</mn></math>.</p></details></li>
+<li>Найди локальные экстремумы <math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo><mn>12</mn><mi>x</mi></math>.<details><summary>Подсказка</summary><p>Нули производной разделят прямую на три интервала.</p></details><details><summary>Ответ</summary><p>Максимум <math><mn>16</mn></math> при <math><mi>x</mi><mo>=</mo><mo>−</mo><mn>2</mn></math>, минимум <math><mo>−</mo><mn>16</mn></math> при <math><mi>x</mi><mo>=</mo><mn>2</mn></math>.</p></details></li>
+<li>Исследуй знак производной у <math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><mn>1</mn></math>. Есть ли экстремум в <math><mn>0</mn></math>?<details><summary>Подсказка</summary><p>С обеих сторон <math><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>&gt;</mo><mn>0</mn></math>.</p></details><details><summary>Ответ</summary><p>Функция строго возрастает на всей прямой. Экстремума в нуле нет.</p></details></li>
+<li>Найди локальный экстремум <math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mo>|</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo>|</mo></math>.<details><summary>Подсказка</summary><p>Раскрой модуль по разные стороны от <math><mn>2</mn></math>.</p></details><details><summary>Ответ</summary><p>Слева наклон <math><mo>−</mo><mn>1</mn></math>, справа <math><mn>1</mn></math>. Строгий минимум <math><mn>0</mn></math> при <math><mi>x</mi><mo>=</mo><mn>2</mn></math>, производная там не существует.</p></details></li>
+<li>Найди максимум и минимум <math><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>x</mi><mo>+</mo><mn>5</mn></math> на <math><mo>[</mo><mn>0</mn><mo>;</mo><mn>3</mn><mo>]</mo></math>.<details><summary>Подсказка</summary><p>Сравни значения в <math><mn>0</mn></math>, <math><mn>2</mn></math>, <math><mn>3</mn></math>.</p></details><details><summary>Ответ</summary><p>Минимум <math><mn>1</mn></math> при <math><mi>x</mi><mo>=</mo><mn>2</mn></math>, максимум <math><mn>5</mn></math> при <math><mi>x</mi><mo>=</mo><mn>0</mn></math>.</p></details></li>
+<li>Найди максимум и минимум <math><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo><mn>3</mn><mi>x</mi></math> на <math><mo>[</mo><mo>−</mo><mn>2</mn><mo>;</mo><mn>2</mn><mo>]</mo></math>.<details><summary>Подсказка</summary><p>Проверь четыре точки, возможны одинаковые значения.</p></details><details><summary>Ответ</summary><p>Максимум <math><mn>2</mn></math> в <math><mo>−</mo><mn>1</mn></math> и <math><mn>2</mn></math>. Минимум <math><mo>−</mo><mn>2</mn></math> в <math><mo>−</mo><mn>2</mn></math> и <math><mn>1</mn></math>.</p></details></li>
+<li>Найди наибольшее и наименьшее значения <math><msqrt><mrow><mi>x</mi></mrow></msqrt></math> на <math><mo>[</mo><mn>0</mn><mo>;</mo><mn>4</mn><mo>]</mo></math>.<details><summary>Подсказка</summary><p>Где производная положительна? Что происходит в левом конце?</p></details><details><summary>Ответ</summary><p>Минимум <math><mn>0</mn></math> при <math><mi>x</mi><mo>=</mo><mn>0</mn></math>, максимум <math><mn>2</mn></math> при <math><mi>x</mi><mo>=</mo><mn>4</mn></math>.</p></details></li>
+<li>Исследуй на монотонность <math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>x</mi></mrow></mfrac></math> по промежуткам области определения.<details><summary>Подсказка</summary><p>Точка <math><mn>0</mn></math> разделяет область определения, производная на обоих интервалах отрицательна.</p></details><details><summary>Ответ</summary><p>Строго убывает на <math><mo>(</mo><mo>−</mo><mo>∞</mo><mo>;</mo><mn>0</mn><mo>)</mo></math> и <math><mo>(</mo><mn>0</mn><mo>;</mo><mo>+</mo><mo>∞</mo><mo>)</mo></math> по отдельности. При переходе через ноль единого интервала убывания нет.</p></details></li>
+<li>Исследуй <math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msup><mi>x</mi><mn>4</mn></msup><mo>−</mo><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup></math> на локальные экстремумы.<details><summary>Подсказка</summary><p>Разложи <math><mi>f</mi><mo>′</mo></math> на множители <math><mn>4</mn><mi>x</mi><mo>(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo>)</mo></math>.</p></details><details><summary>Ответ</summary><p>Минимумы <math><mo>−</mo><mn>1</mn></math> в <math><mo>−</mo><mn>1</mn></math> и <math><mn>1</mn></math>, максимум <math><mn>0</mn></math> в нуле.</p></details></li>
+<li>Найди локальный экстремум <math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>x</mi><msup><mi mathvariant="normal">e</mi><mrow><mo>−</mo><mi>x</mi></mrow></msup></math> по второй производной.<details><summary>Подсказка</summary><p>Первая производная имеет положительный множитель <math><msup><mi mathvariant="normal">e</mi><mrow><mo>−</mo><mi>x</mi></mrow></msup></math>.</p></details><details><summary>Ответ</summary><p><math><mi>f</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>x</mi><mo>)</mo><msup><mi mathvariant="normal">e</mi><mrow><mo>−</mo><mi>x</mi></mrow></msup></math>, <math><mi>f</mi><mo>″</mo><mo>(</mo><mn>1</mn><mo>)</mo><mo>=</mo><mo>−</mo><msup><mi mathvariant="normal">e</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></math>. Строгий максимум <math><mfrac><mrow><mn>1</mn></mrow><mrow><mi mathvariant="normal">e</mi></mrow></mfrac></math> при <math><mi>x</mi><mo>=</mo><mn>1</mn></math>.</p></details></li>
+<li>У прямоугольника периметр <math><mn>20</mn></math>. Найди стороны, при которых площадь наибольшая.<details><summary>Подсказка</summary><p>Если ширина <math><mi>x</mi></math>, длина <math><mn>10</mn><mo>−</mo><mi>x</mi></math>. Сравни вершину параболы со значениями на границах <math><mo>[</mo><mn>0</mn><mo>;</mo><mn>10</mn><mo>]</mo></math>.</p></details><details><summary>Ответ</summary><p><math><mi>A</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>x</mi><mo>(</mo><mn>10</mn><mo>−</mo><mi>x</mi><mo>)</mo></math>, <math><mi>A</mi><mo>′</mo><mo>=</mo><mn>10</mn><mo>−</mo><mn>2</mn><mi>x</mi></math>. Максимум <math><mn>25</mn></math> при сторонах <math><mn>5</mn></math> и <math><mn>5</mn></math>.</p></details></li>
+<li>Найди экстремальные значения <math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mo>|</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>|</mo><mo>−</mo><mn>2</mn><mi>x</mi></math> на отрезке <math><mo>[</mo><mn>0</mn><mo>;</mo><mn>3</mn><mo>]</mo></math>.<details><summary>Подсказка</summary><p>Проверь концы и точку излома. Обрати внимание на знаки наклона слева и справа.</p></details><details><summary>Ответ</summary><p>Кандидаты дают <math><mi>f</mi><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mn>1</mn></math>, <math><mi>f</mi><mo>(</mo><mn>1</mn><mo>)</mo><mo>=</mo><mo>−</mo><mn>2</mn></math>, <math><mi>f</mi><mo>(</mo><mn>3</mn><mo>)</mo><mo>=</mo><mo>−</mo><mn>4</mn></math>. Максимум <math><mn>1</mn></math> в <math><mn>0</mn></math>, минимум <math><mo>−</mo><mn>4</mn></math> в <math><mn>3</mn></math>. Излом находится на убывающем участке.</p></details></li>
+</ol><h3>Устная проверка</h3><ol><li>Как сформулировать необходимое условие локального экстремума и достаточный признак по смене знака производной? Приведи два примера, где проверка необходимого условия сама по себе вопрос не решает.</li><li>Почему при поиске наибольшего и наименьшего значений на отрезке нужно проверять оба конца? Какая теорема гарантирует достижение значений?</li></ol></section>
+<p class="source">По экзаменационной программе БГУИР для ПИ, раздел «Дифференциальное исчисление функций одной переменной».</p>
+<p class="lesson-nav"><a href="13-pravilo-lopitalya.html">Лекция 13. Правило Лопиталя</a><a href="15-vypuklost-i-peregib.html">Лекция 15. Выпуклость и точки перегиба</a></p>
+</main></div>
+<script>
+const comparison = document.querySelector('.comparison');
+if (comparison) {
+  const actions = comparison.querySelector('.demo-actions');
+  const buttons = [...actions.querySelectorAll('button')];
+  const views = buttons.map(button => document.getElementById(button.getAttribute('aria-controls')));
+  function select(index) {
+    buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+    views.forEach((view, i) => { view.hidden = i !== index; });
+  }
+  buttons.forEach((button, index) => button.addEventListener('click', () => select(index)));
+  select(0);
+  actions.hidden = false;
+}
+</script>
+</body>
+</html>

@@ -46,7 +46,9 @@
   section > :last-child { margin-bottom: 0; }
   .formula { padding: .6rem .85rem; background: #edf3fb; border-radius: .4rem; overflow-x: auto; }
   math { font-size: 1.18em; }
+  math.limit-op { vertical-align: middle; }
   math[display="block"] { margin: .2rem 0; }
+  .formula-equation { display: flex; flex-wrap: wrap; align-items: center; column-gap: .4rem; }
   .note { border-left: .2rem solid #00856e; padding: .35rem .8rem; background: #eaf8f3; }
   .plot-card { margin: 1.1rem 0; padding: .85rem; border: 1px solid var(--line); border-radius: .7rem; }
   .plot { display: block; width: min(100%, 29rem); height: auto; margin-inline: auto; }
@@ -101,7 +103,7 @@
         <h1>Замечательные пределы</h1>
         <p class="intro">Почему отношение sin x к x стремится к единице и откуда берётся число e в пределах степеней.</p>
       </div>
-      <div class="opening"><strong>sin&nbsp;<i>x</i> / <i>x</i></strong><span>Как геометрия помогает вычислить этот предел?</span></div>
+      <div class="opening"><strong><math><mfrac><mrow><mi>sin</mi><mi>x</mi></mrow><mrow><mi>x</mi></mrow></mfrac></math></strong><span>Как геометрия помогает вычислить этот предел?</span></div>
     </div>
   </div>
 </header>
@@ -118,8 +120,8 @@
 <section id="first">
   <h2>Первый замечательный предел</h2>
   <p>Для малого положительного угла в радианах высота точки на единичной окружности, sin&nbsp;<i>x</i>, приближается по величине к длине дуги <i>x</i>. Чтобы оценить, насколько они близки, сравним их отношение.</p>
-  <p class="formula">При <i>x</i> → 0: &nbsp; sin&nbsp;<i>x</i> / <i>x</i> → 1. &nbsp; <strong>Угол измеряем в радианах.</strong></p>
-  <p>Для угла 0 &lt; <i>x</i> &lt; π/2 обозначим центр окружности через <i>O</i>, точку справа через <i>A</i> = (1, 0). Луч под углом <i>x</i> пересекает окружность в <i>P</i> и вертикальную касательную через <i>A</i> в <i>T</i>. Сравним площади вложенных фигур.</p>
+  <p class="formula"><math class="limit-op"><munder><mi mathvariant="normal">lim</mi><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder></math>&nbsp;<math><mfrac><mrow><mi>sin</mi><mi>x</mi></mrow><mrow><mi>x</mi></mrow></mfrac></math> = 1. &nbsp; <strong>Угол измеряем в радианах.</strong></p>
+  <p>Для угла 0 &lt; <i>x</i> &lt; <math><mfrac><mrow><mi>π</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math> обозначим центр окружности через <i>O</i>, точку справа через <i>A</i> = (1, 0). Луч под углом <i>x</i> пересекает окружность в <i>P</i> и вертикальную касательную через <i>A</i> в <i>T</i>. Сравним площади вложенных фигур.</p>
   <figure class="plot-card" id="circle">
     <canvas class="plot" width="840" height="640" role="img" aria-label="Треугольник, сектор и внешний треугольник на единичной окружности" hidden></canvas>
     <div class="controls" hidden>
@@ -130,20 +132,37 @@
     <figcaption><strong data-readout>Площади: треугольник OAP ≈ 0,282, сектор OAP = 0,300, треугольник OAT ≈ 0,342.</strong> Внутренний треугольник закрашен зелёным, сектор добавляет синюю часть, внешний треугольник включает ещё светлую область. Уменьши угол и сравни границы.</figcaption>
   </figure>
   <ol class="steps">
-    <li>У треугольника <i>OAP</i> основание <i>OA</i> = 1, высота sin&nbsp;<i>x</i>. Площадь равна sin&nbsp;<i>x</i>/2. У сектора доля полного круга равна <i>x</i>/(2π), поэтому его площадь <i>x</i>/2.</li>
-    <li>У внешнего треугольника <i>OAT</i> высота <i>AT</i> = tan&nbsp;<i>x</i>, поскольку прилежащий катет равен 1. Площадь равна tan&nbsp;<i>x</i>/2. Значит, sin&nbsp;<i>x</i> ≤ <i>x</i> ≤ tan&nbsp;<i>x</i>.</li>
-    <li>Делим на положительные числа: из sin&nbsp;<i>x</i> ≤ <i>x</i> получаем верхнюю границу 1. Из <i>x</i> ≤ sin&nbsp;<i>x</i>/cos&nbsp;<i>x</i> получаем нижнюю границу cos&nbsp;<i>x</i>. Итак, cos&nbsp;<i>x</i> ≤ sin&nbsp;<i>x</i>/<i>x</i> ≤ 1.</li>
-    <li>При <i>x</i> → 0 справа cos&nbsp;<i>x</i> → 1, и отношение зажато между величинами с пределом 1. Для отрицательного угла отношение то же, что для противоположного положительного: sin(−<i>x</i>)/(−<i>x</i>) = sin&nbsp;<i>x</i>/<i>x</i>. Значит, предел двусторонний.</li>
+    <li>У треугольника <i>OAP</i> основание <i>OA</i> = 1, высота sin&nbsp;<i>x</i>. Площадь равна <math><mfrac><mrow><mi>sin</mi><mi>x</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math>. У сектора доля полного круга равна <math><mfrac><mrow><mi>x</mi></mrow><mrow><mn>2</mn><mi>π</mi></mrow></mfrac></math>, поэтому его площадь <math><mfrac><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math>.</li>
+    <li>У внешнего треугольника <i>OAT</i> высота <i>AT</i> = tan&nbsp;<i>x</i>, поскольку прилежащий катет равен 1. Площадь равна <math><mfrac><mrow><mi>tan</mi><mi>x</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math>. Значит, sin&nbsp;<i>x</i> ≤ <i>x</i> ≤ tan&nbsp;<i>x</i>.</li>
+    <li>Делим на положительные числа: из sin&nbsp;<i>x</i> ≤ <i>x</i> получаем верхнюю границу 1. Из <i>x</i> ≤ <math><mfrac><mrow><mi>sin</mi><mi>x</mi></mrow><mrow><mi>cos</mi><mi>x</mi></mrow></mfrac></math> получаем нижнюю границу cos&nbsp;<i>x</i>. Итак, cos&nbsp;<i>x</i> ≤ <math><mfrac><mrow><mi>sin</mi><mi>x</mi></mrow><mrow><mi>x</mi></mrow></mfrac></math> ≤ 1.</li>
+    <li>При <i>x</i> → 0 справа cos&nbsp;<i>x</i> → 1, и отношение зажато между величинами с пределом 1. Для отрицательного угла отношение то же, что для противоположного положительного: <math><mfrac><mrow><mi>sin</mi><mrow><mo>(</mo><mo>−</mo><mi>x</mi><mo>)</mo></mrow></mrow><mrow><mo>−</mo><mi>x</mi></mrow></mfrac></math> = <math><mfrac><mrow><mi>sin</mi><mi>x</mi></mrow><mrow><mi>x</mi></mrow></mfrac></math>. Значит, предел двусторонний.</li>
   </ol>
   <h3>Как распознать нужную подстановку</h3>
-  <p>В записи sin&nbsp;<i>u</i>/<i>u</i> аргумент синуса и знаменатель должны совпадать, а <i>u</i> должен стремиться к 0. Например, при <i>x</i> → 0:</p>
-  <p class="formula">sin(5<i>x</i>) / sin(2<i>x</i>) = [sin(5<i>x</i>)/(5<i>x</i>)] · (5/2) · [2<i>x</i>/sin(2<i>x</i>)] → 5/2.</p>
-  <p>Оба отношения с синусом стремятся к 1. У второго взято обратное отношение, что допустимо: соответствующий предел равен 1 и отделён от нуля. Полезны также tan&nbsp;<i>x</i> = sin&nbsp;<i>x</i>/cos&nbsp;<i>x</i> и 1 − cos&nbsp;<i>x</i> = 2sin²(<i>x</i>/2). Последняя формула превращает предел (1 − cos&nbsp;<i>x</i>)/<i>x</i>² в (1/2)[sin(<i>x</i>/2)/(<i>x</i>/2)]².</p>
+  <p>В записи <math><mfrac><mrow><mi>sin</mi><mi>u</mi></mrow><mrow><mi>u</mi></mrow></mfrac></math> аргумент синуса и знаменатель должны совпадать, а <i>u</i> должен стремиться к 0. Например, при <i>x</i> → 0:</p>
+  <p>Чтобы применить первый замечательный предел, ставим рядом с sin(5<i>x</i>) аргумент 5<i>x</i>, а рядом с sin(2<i>x</i>) — аргумент 2<i>x</i>. Добавленные множители компенсирует средняя дробь:</p>
+  <div class="formula formula-equation">
+    <math display="block">
+      <mfrac><mrow><mi>sin</mi><mo>(</mo><mn>5</mn><mi>x</mi><mo>)</mo></mrow><mrow><mi>sin</mi><mo>(</mo><mn>2</mn><mi>x</mi><mo>)</mo></mrow></mfrac>
+    </math>
+    <math display="block">
+      <mo>=</mo>
+      <mfrac><mrow><mi>sin</mi><mo>(</mo><mn>5</mn><mi>x</mi><mo>)</mo></mrow><mrow><mn>5</mn><mi>x</mi></mrow></mfrac>
+      <mo>·</mo><mfrac><mrow><mn>5</mn><mi>x</mi></mrow><mrow><mn>2</mn><mi>x</mi></mrow></mfrac><mo>·</mo>
+      <mfrac><mrow><mn>2</mn><mi>x</mi></mrow><mrow><mi>sin</mi><mo>(</mo><mn>2</mn><mi>x</mi><mo>)</mo></mrow></mfrac>
+    </math>
+  </div>
+  <p>Перемножь дроби для проверки. Множители 5<i>x</i> и 2<i>x</i> сократятся, и получится исходное отношение. В средней дроби сокращается <i>x</i> (при <i>x</i> ≠ 0):</p>
+  <div class="formula">
+    <math display="block"><mfrac><mrow><mn>5</mn><mi>x</mi></mrow><mrow><mn>2</mn><mi>x</mi></mrow></mfrac><mo>=</mo><mfrac><mn>5</mn><mn>2</mn></mfrac></math>
+  </div>
+  <p>Крайние дроби стремятся к 1 по первому замечательному пределу. В правой дроби отношение перевёрнуто, а обратное к числу 1 тоже равно 1. Отсюда получаем предел.</p>
+  <div class="formula"><math display="block"><munder><mi mathvariant="normal">lim</mi><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder><mspace width=".25em"/><mfrac><mrow><mi>sin</mi><mo>(</mo><mn>5</mn><mi>x</mi><mo>)</mo></mrow><mrow><mi>sin</mi><mo>(</mo><mn>2</mn><mi>x</mi><mo>)</mo></mrow></mfrac><mo>=</mo><mfrac><mn>5</mn><mn>2</mn></mfrac></math></div>
+  <p>Полезны также tan&nbsp;<i>x</i> = <math><mfrac><mrow><mi>sin</mi><mi>x</mi></mrow><mrow><mi>cos</mi><mi>x</mi></mrow></mfrac></math> и 1 − cos&nbsp;<i>x</i> = 2sin²(<math><mfrac><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math>). Последняя формула превращает предел <math><mfrac><mrow><mn>1</mn><mo>−</mo><mi>cos</mi><mi>x</mi></mrow><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow></mfrac></math> в (<math><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math>)[<math><mfrac><mrow><mi>sin</mi><mrow><mo>(</mo><mrow><mfrac><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></mfrac></mrow><mo>)</mo></mrow></mrow><mrow><mrow><mfrac><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></mrow></mfrac></math>]².</p>
 </section>
 <section id="second">
   <h2>Второй замечательный предел</h2>
-  <p>Представь единицу денег и рост на 100% за год. При начислении один раз в конце года получаем 2. Если начислять по 50% каждые полгода, получаем (1 + 1/2)² = 2,25. При <i>n</i> равных периодах результат (1 + 1/<i>n</i>)<sup><i>n</i></sup>. Эта последовательность имеет предел <i>e</i> ≈ 2,71828.</p>
-  <p class="formula">При <i>t</i> → +∞: &nbsp; (1 + 1/<i>t</i>)<sup><i>t</i></sup> → <i>e</i>.<br>При <i>u</i> → 0: &nbsp; (1 + <i>u</i>)<sup>1/<i>u</i></sup> → <i>e</i>.</p>
+  <p>Представь единицу денег и рост на 100% за год. При начислении один раз в конце года получаем 2. Если начислять по 50% каждые полгода, получаем (1 + <math><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math>)² = 2,25. При <i>n</i> равных периодах результат (1 + <math><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac></math>)<sup><i>n</i></sup>. Эта последовательность имеет предел <i>e</i> ≈ 2,71828.</p>
+  <p class="formula"><math class="limit-op"><munder><mi mathvariant="normal">lim</mi><mrow><mi>t</mi><mo>→</mo><mo>+</mo><mo>∞</mo></mrow></munder></math>&nbsp;(1 + <math><mfrac><mrow><mn>1</mn></mrow><mrow><mi>t</mi></mrow></mfrac></math>)<sup><i>t</i></sup> = <i>e</i>.<br><math class="limit-op"><munder><mi mathvariant="normal">lim</mi><mrow><mi>u</mi><mo>→</mo><mn>0</mn></mrow></munder></math>&nbsp;(1 + <i>u</i>)<sup><math><mfrac><mrow><mn>1</mn></mrow><mrow><mi>u</mi></mrow></mfrac></math></sup> = <i>e</i>.</p>
   <figure class="plot-card" id="growth">
     <canvas class="plot" width="840" height="560" role="img" aria-label="Приближение последовательности начислений к числу e" hidden></canvas>
     <div class="controls" hidden>
@@ -154,35 +173,35 @@
     <figcaption><strong data-readout>При n = 8 результат примерно 2,566. Предел e ≈ 2,71828.</strong> Сравни изменение между 1 и 2 начислениями с изменением между 20 и 40.</figcaption>
   </figure>
   <details><summary>Почему обе записи имеют один предел</summary>
-    <p>Сначала можно определить <i>e</i> как предел последовательности <i>a</i><sub><i>n</i></sub> = (1 + 1/<i>n</i>)<sup><i>n</i></sup>. Раскрытие степени даёт 1 + 1 и слагаемые с номерами <i>k</i> от 2 до <i>n</i>. У слагаемого с номером <i>k</i> стоит 1/<i>k</i>!, умноженное на (1 − 1/<i>n</i>) · … · (1 − (<i>k</i> − 1)/<i>n</i>). При увеличении <i>n</i> эти множители растут и появляется ещё одно положительное слагаемое. Значит, последовательность растёт. Она ограничена суммой 1 + 1 + 1/2 + 1/4 + … = 3, поскольку <i>k</i>! ≥ 2<sup><i>k</i>−1</sup> при <i>k</i> ≥ 2. Возрастающая ограниченная последовательность имеет предел.</p>
-    <p>Для вещественного <i>t</i> возьмём целое <i>n</i> так, что <i>n</i> ≤ <i>t</i> &lt; <i>n</i> + 1. Основание заключено между 1 + 1/(<i>n</i> + 1) и 1 + 1/<i>n</i>. Все эти числа больше 1, поэтому снизу можно взять меньшие основание и показатель, сверху — большие.</p>
-    <p class="formula">(1 + 1/(<i>n</i> + 1))<sup><i>n</i></sup> ≤ (1 + 1/<i>t</i>)<sup><i>t</i></sup> ≤ (1 + 1/<i>n</i>)<sup><i>n</i>+1</sup>.</p>
-    <p>Крайние степени отличаются от последовательностей, стремящихся к <i>e</i>, на множители 1/(1 + 1/(<i>n</i> + 1)) и 1 + 1/<i>n</i>. Оба множителя стремятся к 1. Получаем предел для вещественного <i>t</i>, а подстановка <i>u</i> = 1/<i>t</i> даёт запись при <i>u</i> → 0 справа.</p>
-    <p>Для подхода слева, при −1 &lt; <i>u</i> &lt; 0, положим <i>v</i> = −<i>u</i>/(1 + <i>u</i>). Тогда <i>v</i> → 0 справа, 1 + <i>u</i> = 1/(1 + <i>v</i>), а −1/<i>u</i> = 1/<i>v</i> + 1. Поэтому (1 + <i>u</i>)<sup>1/<i>u</i></sup> = (1 + <i>v</i>)<sup>1/<i>v</i></sup>(1 + <i>v</i>) → <i>e</i> · 1.</p>
+    <p>Сначала можно определить <i>e</i> как предел последовательности <i>a</i><sub><i>n</i></sub> = (1 + <math><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac></math>)<sup><i>n</i></sup>. Раскрытие степени даёт 1 + 1 и слагаемые с номерами <i>k</i> от 2 до <i>n</i>. У слагаемого с номером <i>k</i> стоит <math><mfrac><mrow><mn>1</mn></mrow><mrow><mi>k</mi><mo>!</mo></mrow></mfrac></math>, умноженное на (1 − <math><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac></math>) · … · (1 − <math><mfrac><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac></math>). При увеличении <i>n</i> эти множители растут и появляется ещё одно положительное слагаемое. Значит, последовательность растёт. Она ограничена суммой 1 + 1 + <math><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math> + <math><mfrac><mrow><mn>1</mn></mrow><mrow><mn>4</mn></mrow></mfrac></math> + … = 3, поскольку <i>k</i>! ≥ 2<sup><i>k</i>−1</sup> при <i>k</i> ≥ 2. Возрастающая ограниченная последовательность имеет предел.</p>
+    <p>Для вещественного <i>t</i> возьмём целое <i>n</i> так, что <i>n</i> ≤ <i>t</i> &lt; <i>n</i> + 1. Основание заключено между 1 + <math><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></mfrac></math> и 1 + <math><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac></math>. Все эти числа больше 1, поэтому снизу можно взять меньшие основание и показатель, сверху — большие.</p>
+    <p class="formula">(1 + <math><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></mfrac></math>)<sup><i>n</i></sup> ≤ (1 + <math><mfrac><mrow><mn>1</mn></mrow><mrow><mi>t</mi></mrow></mfrac></math>)<sup><i>t</i></sup> ≤ (1 + <math><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac></math>)<sup><i>n</i>+1</sup>.</p>
+    <p>Крайние степени отличаются от последовательностей, стремящихся к <i>e</i>, на множители <math><mfrac><mrow><mn>1</mn></mrow><mrow><mn>1</mn><mo>+</mo><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></mfrac></mrow></mrow></mfrac></math> и 1 + <math><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac></math>. Оба множителя стремятся к 1. Получаем предел для вещественного <i>t</i>, а подстановка <i>u</i> = <math><mfrac><mrow><mn>1</mn></mrow><mrow><mi>t</mi></mrow></mfrac></math> даёт запись при <i>u</i> → 0 справа.</p>
+    <p>Для подхода слева, при −1 &lt; <i>u</i> &lt; 0, положим <i>v</i> = −<math><mfrac><mrow><mi>u</mi></mrow><mrow><mn>1</mn><mo>+</mo><mi>u</mi></mrow></mfrac></math>. Тогда <i>v</i> → 0 справа, 1 + <i>u</i> = <math><mfrac><mrow><mn>1</mn></mrow><mrow><mn>1</mn><mo>+</mo><mi>v</mi></mrow></mfrac></math>, а −<math><mfrac><mrow><mn>1</mn></mrow><mrow><mi>u</mi></mrow></mfrac></math> = <math><mfrac><mrow><mn>1</mn></mrow><mrow><mi>v</mi></mrow></mfrac></math> + 1. Поэтому (1 + <i>u</i>)<sup><math><mfrac><mrow><mn>1</mn></mrow><mrow><mi>u</mi></mrow></mfrac></math></sup> = (1 + <i>v</i>)<sup><math><mfrac><mrow><mn>1</mn></mrow><mrow><mi>v</mi></mrow></mfrac></math></sup>(1 + <i>v</i>) → <i>e</i> · 1.</p>
   </details>
   <h3>Типовая задача с изменённым показателем</h3>
-  <p>Найдём предел (1 − 3<i>x</i>)<sup>2/<i>x</i></sup> при <i>x</i> → 0. Основание положительно возле нуля. Обозначим <i>u</i> = −3<i>x</i>. Тогда <i>u</i> → 0 и 2/<i>x</i> = −6/<i>u</i>.</p>
-  <p class="formula">(1 − 3<i>x</i>)<sup>2/<i>x</i></sup> = [(1 + <i>u</i>)<sup>1/<i>u</i></sup>]<sup>−6</sup> → <i>e</i><sup>−6</sup>.</p>
-  <p>В общем случае при <i>u</i> → 0 и <i>uv</i> → <i>L</i> получаем (1 + <i>u</i>)<sup><i>v</i></sup> → <i>e</i><sup><i>L</i></sup>. Для <i>u</i> ≠ 0 переписываем как [(1 + <i>u</i>)<sup>1/<i>u</i></sup>]<sup><i>uv</i></sup>. Если <i>u</i> = 0, значение равно 1 и <i>uv</i> = 0. Переход к пределу использует непрерывность показательной функции и логарифма при положительном основании.</p>
+  <p>Вычислим <math class="limit-op"><munder><mi mathvariant="normal">lim</mi><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder></math>&nbsp;(1 − 3<i>x</i>)<sup><math><mfrac><mrow><mn>2</mn></mrow><mrow><mi>x</mi></mrow></mfrac></math></sup>. Основание положительно возле нуля. Обозначим <i>u</i> = −3<i>x</i>. Тогда <i>u</i> → 0 и <math><mfrac><mrow><mn>2</mn></mrow><mrow><mi>x</mi></mrow></mfrac></math> = −<math><mfrac><mrow><mn>6</mn></mrow><mrow><mi>u</mi></mrow></mfrac></math>.</p>
+  <p class="formula">(1 − 3<i>x</i>)<sup><math><mfrac><mrow><mn>2</mn></mrow><mrow><mi>x</mi></mrow></mfrac></math></sup> = [(1 + <i>u</i>)<sup><math><mfrac><mrow><mn>1</mn></mrow><mrow><mi>u</mi></mrow></mfrac></math></sup>]<sup>−6</sup> → <i>e</i><sup>−6</sup>.</p>
+  <p>В общем случае при <i>u</i> → 0 и <i>uv</i> → <i>L</i> получаем (1 + <i>u</i>)<sup><i>v</i></sup> → <i>e</i><sup><i>L</i></sup>. Для <i>u</i> ≠ 0 переписываем как [(1 + <i>u</i>)<sup><math><mfrac><mrow><mn>1</mn></mrow><mrow><mi>u</mi></mrow></mfrac></math></sup>]<sup><i>uv</i></sup>. Если <i>u</i> = 0, значение равно 1 и <i>uv</i> = 0. Переход к пределу использует непрерывность показательной функции и логарифма при положительном основании.</p>
 </section>
 <section id="practice">
   <h2>Задачи для тетради</h2>
   <p>В № 1–5, 8–9 и 12 переменная <i>x</i> стремится к 0. В каждой задаче выпиши, какое выражение подставляешь в замечательный предел.</p>
   <ol class="steps">
-    <li>sin(3<i>x</i>)/<i>x</i>.</li><li>sin(7<i>x</i>)/sin(2<i>x</i>).</li><li>tan(4<i>x</i>)/<i>x</i>.</li>
-    <li>(1 − cos&nbsp;<i>x</i>)/<i>x</i>².</li><li>(1 − cos(3<i>x</i>))/<i>x</i>².</li>
-    <li>sin(<i>x</i> − 2)/(<i>x</i> − 2) при <i>x</i> → 2.</li><li><i>n</i> sin(2/<i>n</i>) при <i>n</i> → ∞.</li>
-    <li>(1 + 3<i>x</i>)<sup>1/<i>x</i></sup>.</li><li>(1 − 2<i>x</i>)<sup>3/<i>x</i></sup>.</li>
-    <li>[(<i>x</i> + 4)/(<i>x</i> + 1)]<sup><i>x</i></sup> при <i>x</i> → +∞.</li>
-    <li>(1 + 2/<i>n</i>)<sup>3<i>n</i></sup> при <i>n</i> → ∞.</li>
-    <li>[sin(2<i>x</i>)/<i>x</i>] · (1 + <i>x</i>)<sup>2/<i>x</i></sup>.</li>
+    <li>Вычисли <math class="limit-op"><munder><mi mathvariant="normal">lim</mi><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder></math>&nbsp;<math><mfrac><mrow><mi>sin</mi><mrow><mo>(</mo><mn>3</mn><mi>x</mi><mo>)</mo></mrow></mrow><mrow><mi>x</mi></mrow></mfrac></math>.</li><li>Вычисли <math class="limit-op"><munder><mi mathvariant="normal">lim</mi><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder></math>&nbsp;<math><mfrac><mrow><mi>sin</mi><mrow><mo>(</mo><mn>7</mn><mi>x</mi><mo>)</mo></mrow></mrow><mrow><mi>sin</mi><mrow><mo>(</mo><mn>2</mn><mi>x</mi><mo>)</mo></mrow></mrow></mfrac></math>.</li><li>Вычисли <math class="limit-op"><munder><mi mathvariant="normal">lim</mi><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder></math>&nbsp;<math><mfrac><mrow><mi>tan</mi><mrow><mo>(</mo><mn>4</mn><mi>x</mi><mo>)</mo></mrow></mrow><mrow><mi>x</mi></mrow></mfrac></math>.</li>
+    <li>Вычисли <math class="limit-op"><munder><mi mathvariant="normal">lim</mi><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder></math>&nbsp;<math><mfrac><mrow><mn>1</mn><mo>−</mo><mi>cos</mi><mi>x</mi></mrow><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow></mfrac></math>.</li><li>Вычисли <math class="limit-op"><munder><mi mathvariant="normal">lim</mi><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder></math>&nbsp;<math><mfrac><mrow><mn>1</mn><mo>−</mo><mi>cos</mi><mrow><mo>(</mo><mn>3</mn><mi>x</mi><mo>)</mo></mrow></mrow><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow></mfrac></math>.</li>
+    <li>Вычисли <math class="limit-op"><munder><mi mathvariant="normal">lim</mi><mrow><mi>x</mi><mo>→</mo><mn>2</mn></mrow></munder></math>&nbsp;<math><mfrac><mrow><mi>sin</mi><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo>)</mo></mrow></mrow><mrow><mi>x</mi><mo>−</mo><mn>2</mn></mrow></mfrac></math>.</li><li>Вычисли <math class="limit-op"><munder><mi mathvariant="normal">lim</mi><mrow><mi>n</mi><mo>→</mo><mo>∞</mo></mrow></munder></math>&nbsp;<i>n</i> sin(<math><mfrac><mrow><mn>2</mn></mrow><mrow><mi>n</mi></mrow></mfrac></math>).</li>
+    <li>Вычисли <math class="limit-op"><munder><mi mathvariant="normal">lim</mi><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder></math>&nbsp;(1 + 3<i>x</i>)<sup><math><mfrac><mrow><mn>1</mn></mrow><mrow><mi>x</mi></mrow></mfrac></math></sup>.</li><li>Вычисли <math class="limit-op"><munder><mi mathvariant="normal">lim</mi><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder></math>&nbsp;(1 − 2<i>x</i>)<sup><math><mfrac><mrow><mn>3</mn></mrow><mrow><mi>x</mi></mrow></mfrac></math></sup>.</li>
+    <li>Вычисли <math class="limit-op"><munder><mi mathvariant="normal">lim</mi><mrow><mi>x</mi><mo>→</mo><mo>+</mo><mo>∞</mo></mrow></munder></math>&nbsp;[<math><mfrac><mrow><mi>x</mi><mo>+</mo><mn>4</mn></mrow><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow></mfrac></math>]<sup><i>x</i></sup>.</li>
+    <li>Вычисли <math class="limit-op"><munder><mi mathvariant="normal">lim</mi><mrow><mi>n</mi><mo>→</mo><mo>∞</mo></mrow></munder></math>&nbsp;(1 + <math><mfrac><mrow><mn>2</mn></mrow><mrow><mi>n</mi></mrow></mfrac></math>)<sup>3<i>n</i></sup>.</li>
+    <li>Вычисли <math class="limit-op"><munder><mi mathvariant="normal">lim</mi><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder></math>&nbsp;[<math><mfrac><mrow><mi>sin</mi><mrow><mo>(</mo><mn>2</mn><mi>x</mi><mo>)</mo></mrow></mrow><mrow><mi>x</mi></mrow></mfrac></math>] · (1 + <i>x</i>)<sup><math><mfrac><mrow><mn>2</mn></mrow><mrow><mi>x</mi></mrow></mfrac></math></sup>.</li>
   </ol>
-  <details><summary>Подсказки к № 5 и № 10</summary><p>№ 5. Запиши 1 − cos(3<i>x</i>) как 2sin²(3<i>x</i>/2). № 10. Основание равно 1 + 3/(<i>x</i> + 1). Вычисли предел произведения этой добавки на показатель <i>x</i>.</p></details>
+  <details><summary>Подсказки к № 5 и № 10</summary><p>№ 5. Запиши 1 − cos(3<i>x</i>) как 2sin²(<math><mfrac><mrow><mn>3</mn><mi>x</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math>). № 10. Основание равно 1 + <math><mfrac><mrow><mn>3</mn></mrow><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow></mfrac></math>. Вычисли предел произведения этой добавки на показатель <i>x</i>.</p></details>
   <details><summary>Ответы для сверки</summary><ol class="steps">
-    <li>3.</li><li>7/2.</li><li>4.</li><li>1/2.</li><li>9/2.</li><li>1.</li><li>2.</li><li><i>e</i><sup>3</sup>.</li><li><i>e</i><sup>−6</sup>.</li><li><i>e</i><sup>3</sup>.</li><li><i>e</i><sup>6</sup>.</li><li>2<i>e</i><sup>2</sup>.</li>
+    <li>3.</li><li><math><mfrac><mrow><mn>7</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math>.</li><li>4.</li><li><math><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math>.</li><li><math><mfrac><mrow><mn>9</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math>.</li><li>1.</li><li>2.</li><li><i>e</i><sup>3</sup>.</li><li><i>e</i><sup>−6</sup>.</li><li><i>e</i><sup>3</sup>.</li><li><i>e</i><sup>6</sup>.</li><li>2<i>e</i><sup>2</sup>.</li>
   </ol></details>
   <h3>Устная проверка</h3>
-  <ul><li>Какие три площади сравнивают в доказательстве первого предела? Зачем нужны радианы?</li><li>Как из (1 + <i>u</i>)<sup>1/<i>u</i></sup> → <i>e</i> получить предел степени с другим показателем?</li></ul>
+  <ul><li>Какие три площади сравнивают в доказательстве первого предела? Зачем нужны радианы?</li><li>Как из <math class="limit-op"><munder><mi mathvariant="normal">lim</mi><mrow><mi>u</mi><mo>→</mo><mn>0</mn></mrow></munder></math>&nbsp;(1 + <i>u</i>)<sup><math><mfrac><mrow><mn>1</mn></mrow><mrow><mi>u</mi></mrow></mfrac></math></sup> = <i>e</i> получить предел степени с другим показателем?</li></ul>
 </section>
     <p class="source">По программе БГУИР для ПИ, раздел «Предел и непрерывность».</p>
     <p class="lesson-nav"><a href="07-svoystva-i-neopredelennosti.html">Лекция 7. Свойства пределов и неопределённости</a> <a href="09-nepreryvnost.html">Лекция 9. Непрерывность</a></p>
